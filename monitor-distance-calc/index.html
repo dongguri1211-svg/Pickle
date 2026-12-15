@@ -355,8 +355,20 @@
 
 <script>
 (function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
   function sendHeight() {
-    const h = Math.ceil(document.documentElement.scrollHeight);
+    var h = contentHeight();
     window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
   }
   window.addEventListener('load', sendHeight);
