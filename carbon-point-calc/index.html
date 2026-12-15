@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탄소중립포인트 에너지 감축률·예상 인센티브 계산기</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #f6f4ef;
+    color: #26332e;
+    -webkit-text-size-adjust: 100%;
+  }
+  .cp-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 14px 20px;
+    border: 1px solid #e3ded4;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fffdf8 0%, #f8f6f0 100%);
+    box-shadow: 0 10px 26px rgba(74, 66, 48, 0.10);
+  }
+  .cp-head { text-align: center; margin-bottom: 14px; }
+  .cp-head h1 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+    color: #1f3129;
+  }
+  .cp-head p { margin: 0; font-size: 12.5px; line-height: 1.55; color: #6f7b74; }
+
+  .cp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cp-card {
+    border: 1px solid #e6e1d6;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 12px 11px;
+    box-shadow: 0 2px 6px rgba(74, 66, 48, 0.05);
+  }
+  .cp-card-head {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 9px;
+  }
+  .cp-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+  .cp-dot.elec { background: #f2b544; }
+  .cp-dot.water { background: #63a7cf; }
+  .cp-dot.gas { background: #e0794f; }
+  .cp-card-head h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+  .cp-unit { margin-left: auto; font-size: 11px; color: #8a948d; }
+
+  .cp-field { display: block; margin-bottom: 8px; }
+  .cp-field span { display: block; font-size: 11px; line-height: 1.35; color: #74807a; margin-bottom: 4px; }
+  .cp-field input {
+    width: 100%;
+    padding: 8px 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1f3129;
+    background: #fbfaf6;
+    border: 1px solid #ddd8cc;
+    border-radius: 9px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .cp-field input::-webkit-outer-spin-button,
+  .cp-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cp-field input:focus { border-color: #4c8f74; background: #ffffff; box-shadow: 0 0 0 3px rgba(76,143,116,0.12); }
+
+  .cp-rate-line {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 2px 0 6px;
+  }
+  .cp-rate { font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #2f6d57; }
+  .cp-rate.na { color: #b4bab6; font-size: 14px; }
+  .cp-band { font-size: 10.5px; color: #8a948d; text-align: right; }
+
+  .cp-bar { position: relative; height: 6px; border-radius: 99px; background: #eceae2; overflow: hidden; }
+  .cp-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: #7bb99b; transition: width .25s ease; }
+  .cp-bar i.t2 { background: #4c9a77; }
+  .cp-bar i.t3 { background: #2f7a5b; }
+  .cp-bar i.keep { background: #e4c36a; }
+  .cp-bar i.none { background: #d9d5ca; }
+
+  .cp-pt {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #46524c;
+  }
+  .cp-pt strong { font-size: 13px; color: #1f3129; }
+  .cp-pt .keepnote { display: block; margin-top: 2px; font-size: 10.5px; color: #9a8b53; }
+
+  .cp-result {
+    margin-top: 12px;
+    border: 1px solid #dfe8e1;
+    border-radius: 14px;
+    background: #f2f8f4;
+    padding: 12px 13px;
+  }
+  .cp-result h2 { margin: 0 0 9px; font-size: 13px; font-weight: 700; color: #2f6d57; letter-spacing: -0.2px; }
+  .cp-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cp-sum div {
+    background: #ffffff;
+    border: 1px solid #e3ece6;
+    border-radius: 10px;
+    padding: 8px 9px;
+  }
+  .cp-sum span { display: block; font-size: 10.5px; color: #7d8a83; margin-bottom: 3px; line-height: 1.3; }
+  .cp-sum strong { display: block; font-size: 15px; letter-spacing: -0.4px; color: #1f3129; }
+  .cp-sum strong em { font-style: normal; font-size: 11px; font-weight: 600; color: #6f7b74; }
+  .cp-break { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: #5b6862; }
+  .cp-break b { color: #2f6d57; }
+
+  .cp-note {
+    margin: 10px 2px 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #8a948d;
+  }
+  .cp-note b { color: #6f7b74; }
+
+  @media (max-width: 700px) {
+    .cp-wrap { padding: 14px 11px 16px; border-radius: 15px; }
+    .cp-grid { grid-template-columns: 1fr; gap: 9px; }
+    .cp-head h1 { font-size: 17px; }
+    .cp-card { padding: 11px 12px; }
+    .cp-sum { grid-template-columns: 1fr; gap: 6px; }
+    .cp-sum div { display: flex; align-items: baseline; justify-content: space-between; padding: 7px 10px; }
+    .cp-sum span { margin: 0; }
+    .cp-sum strong { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="cp-wrap">
+  <div class="cp-head">
+    <h1>탄소중립포인트 에너지 감축률 계산기</h1>
+    <p>직전 2년 같은 달 평균과 이번 달 사용량을 넣으면 감축률과 반기 예상 인센티브를 바로 계산합니다.</p>
+  </div>
+
+  <div class="cp-grid">
+    <div class="cp-card" data-key="elec">
+      <div class="cp-card-head">
+        <span class="cp-dot elec"></span><h2>전기</h2><span class="cp-unit">kWh</span>
+      </div>
+      <label class="cp-field"><span>기준 사용량 (2년 동월 평균)</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="300" data-role="base">
+      </label>
+      <label class="cp-field"><span>이번 달 사용량</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="264" data-role="used">
+      </label>
+      <div class="cp-rate-line"><span class="cp-rate" data-role="rate">–</span><span class="cp-band" data-role="band"></span></div>
+      <div class="cp-bar"><i data-role="bar"></i></div>
+      <div class="cp-pt" data-role="pt"></div>
+    </div>
+
+    <div class="cp-card" data-key="water">
+      <div class="cp-card-head">
+        <span class="cp-dot water"></span><h2>상수도</h2><span class="cp-unit">㎥</span>
+      </div>
+      <label class="cp-field"><span>기준 사용량 (2년 동월 평균)</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="14" data-role="base">
+      </label>
+      <label class="cp-field"><span>이번 달 사용량</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="12.9" data-role="used">
+      </label>
+      <div class="cp-rate-line"><span class="cp-rate" data-role="rate">–</span><span class="cp-band" data-role="band"></span></div>
+      <div class="cp-bar"><i data-role="bar"></i></div>
+      <div class="cp-pt" data-role="pt"></div>
+    </div>
+
+    <div class="cp-card" data-key="gas">
+      <div class="cp-card-head">
+        <span class="cp-dot gas"></span><h2>도시가스</h2><span class="cp-unit">㎥</span>
+      </div>
+      <label class="cp-field"><span>기준 사용량 (2년 동월 평균)</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="45" data-role="base">
+      </label>
+      <label class="cp-field"><span>이번 달 사용량</span>
+        <input type="number" inputmode="decimal" min="0" step="0.1" value="41.4" data-role="used">
+      </label>
+      <div class="cp-rate-line"><span class="cp-rate" data-role="rate">–</span><span class="cp-band" data-role="band"></span></div>
+      <div class="cp-bar"><i data-role="bar"></i></div>
+      <div class="cp-pt" data-role="pt"></div>
+    </div>
+  </div>
+
+  <div class="cp-result">
+    <h2>이번 반기 예상 인센티브</h2>
+    <div class="cp-sum">
+      <div><span>반기 포인트 합계</span><strong data-role="sumP">0<em> P</em></strong></div>
+      <div><span>반기 환산액</span><strong data-role="sumW">0<em> 원</em></strong></div>
+      <div><span>연간 (2회 기준)</span><strong data-role="sumY">0<em> 원</em></strong></div>
+    </div>
+    <p class="cp-break" data-role="breakdown"></p>
+  </div>
+
+  <p class="cp-note"><b>계산 기준</b> · 1포인트는 최대 2원 환산, 전기 5,000/10,000/15,000P · 상수도 750/1,500/2,000P · 도시가스 3,000/6,000/8,000P(반기, 감축률 5~10%·10~15%·15% 이상). 감축률이 0% 초과 5% 미만이면 유지 인센티브(전기 3,000P·상수도 450P·도시가스 1,800P) 가능. 실제 지급액·지급 유형은 거주 지자체 기준에 따릅니다.</p>
+</div>
+
+<script>
+(function () {
+  var SPEC = {
+    elec:  { name: '전기',     pts: [5000, 10000, 15000], keep: 3000 },
+    water: { name: '상수도',   pts: [750, 1500, 2000],    keep: 450  },
+    gas:   { name: '도시가스', pts: [3000, 6000, 8000],   keep: 1800 }
+  };
+  var BANDS = ['5% 이상~10% 미만', '10% 이상~15% 미만', '15% 이상'];
+  var cards = document.querySelectorAll('.cp-card');
+
+  function num(el) {
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) && v > 0 ? v : null;
+  }
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function pct(n) {
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+
+  function readCard(card) {
+    var base = num(card.querySelector('[data-role="base"]'));
+    var used = num(card.querySelector('[data-role="used"]'));
+    var spec = SPEC[card.getAttribute('data-key')];
+    var out = { base: base, used: used, spec: spec, rate: null, tier: 0, pts: 0, keep: false };
+    if (base === null || used === null) return out;
+    var rate = (base - used) / base * 100;
+    out.rate = rate;
+    if (rate >= 15) { out.tier = 3; out.pts = spec.pts[2]; }
+    else if (rate >= 10) { out.tier = 2; out.pts = spec.pts[1]; }
+    else if (rate >= 5) { out.tier = 1; out.pts = spec.pts[0]; }
+    else if (rate > 0) { out.keep = true; out.pts = spec.keep; }
+    return out;
+  }
+
+  function paintCard(card, r) {
+    var rateEl = card.querySelector('[data-role="rate"]');
+    var bandEl = card.querySelector('[data-role="band"]');
+    var barEl = card.querySelector('[data-role="bar"]');
+    var ptEl = card.querySelector('[data-role="pt"]');
+    var w = 0, cls = 'none';
+
+    if (r.rate === null) {
+      rateEl.textContent = '–';
+      rateEl.className = 'cp-rate na';
+      bandEl.textContent = '사용량을 입력하세요';
+      ptEl.innerHTML = '';
+      barEl.style.width = '0%';
+      barEl.className = '';
+      return;
+    }
+
+    rateEl.textContent = (r.rate >= 0 ? '-' : '+') + pct(Math.abs(r.rate)) + '%';
+    rateEl.className = 'cp-rate';
+    rateEl.style.color = r.rate >= 5 ? '#2f6d57' : (r.rate > 0 ? '#a8873a' : '#b06a60');
+
+    if (r.tier > 0) {
+      bandEl.textContent = BANDS[r.tier - 1];
+      ptEl.innerHTML = '반기 <strong>' + fmt(r.pts) + 'P</strong> · 최대 ' + fmt(r.pts * 2) + '원';
+      cls = 't' + r.tier;
+      w = Math.min(100, r.rate / 20 * 100);
+      barEl.className = cls;
+    } else if (r.keep) {
+      bandEl.textContent = '유지 인센티브 구간';
+      ptEl.innerHTML = '반기 <strong>' + fmt(r.pts) + 'P</strong> · 최대 ' + fmt(r.pts * 2) + '원' +
+        '<span class="keepnote">2회 이상 연속 감축 요건은 지자체에 확인</span>';
+      cls = 'keep';
+      w = Math.min(100, r.rate / 20 * 100);
+      barEl.className = 'keep';
+    } else {
+      bandEl.textContent = '감축 없음';
+      ptEl.innerHTML = '이번 달은 기준 사용량보다 많이 썼습니다';
+      cls = 'none';
+      w = 0;
+      barEl.className = 'none';
+    }
+    barEl.style.width = (w < 3 && w > 0 ? 3 : w) + '%';
+  }
+
+  function update() {
+    var totalP = 0, parts = [], anyKeep = false, anyValue = false;
+    cards.forEach(function (card) {
+      var r = readCard(card);
+      paintCard(card, r);
+      if (r.rate !== null) anyValue = true;
+      if (r.pts > 0) {
+        totalP += r.pts;
+        parts.push(r.spec.name + ' ' + fmt(r.pts) + 'P');
+        if (r.keep) anyKeep = true;
+      } else if (r.rate !== null) {
+        parts.push(r.spec.name + ' –');
+      }
+    });
+
+    var sumP = document.querySelector('[data-role="sumP"]');
+    var sumW = document.querySelector('[data-role="sumW"]');
+    var sumY = document.querySelector('[data-role="sumY"]');
+    var bd = document.querySelector('[data-role="breakdown"]');
+
+    sumP.innerHTML = fmt(totalP) + '<em> P</em>';
+    sumW.innerHTML = fmt(totalP * 2) + '<em> 원</em>';
+    sumY.innerHTML = fmt(totalP * 2 * 2) + '<em> 원</em>';
+
+    if (!anyValue) {
+      bd.textContent = '세 항목 중 하나 이상의 기준 사용량과 이번 달 사용량을 입력해 주세요.';
+    } else {
+      var html = '항목별 반기 산정: <b>' + parts.join(' · ') + '</b>';
+      if (anyKeep) html += '<br>유지 인센티브는 연속 감축 요건(2회 또는 4회 표기)이 지자체마다 달라 실제 적용 여부를 확인해야 합니다.';
+      bd.innerHTML = html;
+    }
+  }
+
+  cards.forEach(function (card) {
+    card.querySelectorAll('input').forEach(function (input) {
+      input.addEventListener('input', update);
+      input.addEventListener('change', update);
+    });
+  });
+  update();
+})();
+</script>
+
+<script>
+(function () {
+  function sendHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+})();
+</script>
+</body>
+</html>

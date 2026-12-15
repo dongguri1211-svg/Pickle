@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Height &amp; Viewing Distance Calculator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f4f6f7;
+    color: #1f2b31;
+    -webkit-text-size-adjust: 100%;
+  }
+  .md-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 14px 20px;
+    border: 1px solid #dee5e8;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafb 100%);
+    box-shadow: 0 10px 26px rgba(31, 60, 74, 0.09);
+  }
+  .md-head { text-align: center; margin-bottom: 14px; }
+  .md-head h1 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; letter-spacing: -0.2px; color: #16323f; }
+  .md-head p { margin: 0; font-size: 12.5px; line-height: 1.55; color: #6c7c85; }
+
+  .md-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    border: 1px solid #e2e9ec;
+    border-radius: 14px;
+    background: #fbfcfd;
+    padding: 12px;
+  }
+  .md-field span { display: block; font-size: 11px; line-height: 1.35; color: #6c7c85; margin-bottom: 4px; }
+  .md-field input, .md-field select {
+    width: 100%;
+    padding: 8px 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #16323f;
+    background: #ffffff;
+    border: 1px solid #d9e2e6;
+    border-radius: 9px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .md-field input::-webkit-outer-spin-button,
+  .md-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .md-field input:focus, .md-field select:focus {
+    border-color: #3f7f9c; box-shadow: 0 0 0 3px rgba(63,127,156,0.13);
+  }
+  .md-inline { display: flex; gap: 6px; }
+  .md-inline input { flex: 1 1 auto; min-width: 0; }
+  .md-inline select { flex: 0 0 74px; }
+
+  .md-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .md-card {
+    border: 1px solid #e2e9ec;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 11px 12px;
+    box-shadow: 0 2px 6px rgba(31,60,74,0.05);
+  }
+  .md-card h2 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #7b8b93;
+  }
+  .md-big { font-size: 21px; font-weight: 700; letter-spacing: -0.5px; color: #14506b; line-height: 1.15; }
+  .md-big small { font-size: 12px; font-weight: 600; color: #6c7c85; letter-spacing: 0; }
+  .md-sub { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: #5f717a; }
+  .md-sub b { color: #1f4453; }
+
+  .md-diagram {
+    margin-top: 11px;
+    border: 1px solid #e2e9ec;
+    border-radius: 14px;
+    background: #fbfcfd;
+    padding: 8px 8px 4px;
+  }
+  .md-diagram svg { display: block; width: 100%; height: auto; }
+
+  .md-checks { margin-top: 10px; }
+  .md-check {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 12px; line-height: 1.5;
+    color: #46595f;
+    padding: 6px 0;
+    border-top: 1px dashed #e4ebee;
+  }
+  .md-check:first-child { border-top: 0; }
+  .md-check .tag {
+    flex: 0 0 auto;
+    font-size: 10px; font-weight: 700; letter-spacing: .04em;
+    padding: 2px 6px; border-radius: 6px;
+    background: #eef4f7; color: #3f7f9c;
+    margin-top: 1px;
+  }
+  .md-check.warn .tag { background: #fdf2e8; color: #b4703a; }
+  .md-check.warn { color: #7d5a3c; }
+
+  .md-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.6; color: #86959c; }
+  .md-note b { color: #6c7c85; }
+
+  @media (max-width: 700px) {
+    .md-wrap { padding: 14px 11px 16px; border-radius: 15px; }
+    .md-head h1 { font-size: 17px; }
+    .md-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md-cards { grid-template-columns: 1fr; gap: 8px; }
+    .md-card { padding: 10px 12px; }
+    .md-card h2 { margin-bottom: 4px; }
+    .md-big { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="md-wrap">
+  <div class="md-head">
+    <h1>Monitor Height &amp; Viewing Distance Calculator</h1>
+    <p>Enter your screen size, desk depth and lens type to get the viewing distance, screen-top height and downward gaze angle that fit your setup.</p>
+  </div>
+
+  <div class="md-form">
+    <label class="md-field"><span>Monitor size (inches, diagonal)</span>
+      <input type="number" inputmode="decimal" min="10" max="60" step="1" value="27" data-role="size">
+    </label>
+    <label class="md-field"><span>Aspect ratio</span>
+      <select data-role="aspect">
+        <option value="16,9" selected>16:9</option>
+        <option value="16,10">16:10</option>
+        <option value="21,9">21:9</option>
+        <option value="4,3">4:3</option>
+      </select>
+    </label>
+    <label class="md-field"><span>Desk depth</span>
+      <div class="md-inline">
+        <input type="number" inputmode="decimal" min="10" max="150" step="0.5" value="24" data-role="depth">
+        <select data-role="unit"><option value="in" selected>in</option><option value="cm">cm</option></select>
+      </div>
+    </label>
+    <label class="md-field"><span>Glasses</span>
+      <select data-role="glasses">
+        <option value="none" selected>None / single-vision</option>
+        <option value="bifocal">Bifocal or progressive</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="md-cards">
+    <div class="md-card">
+      <h2>Viewing distance</h2>
+      <div class="md-big" data-role="dist">–</div>
+      <div class="md-sub" data-role="distSub"></div>
+    </div>
+    <div class="md-card">
+      <h2>Top of screen</h2>
+      <div class="md-big" data-role="top">–</div>
+      <div class="md-sub" data-role="topSub"></div>
+    </div>
+    <div class="md-card">
+      <h2>Downward gaze to center</h2>
+      <div class="md-big" data-role="angle">–</div>
+      <div class="md-sub" data-role="angleSub"></div>
+    </div>
+  </div>
+
+  <div class="md-diagram">
+    <svg viewBox="0 0 460 210" role="img" aria-label="Side view of eye, monitor and downward viewing angle">
+      <line x1="30" y1="104" x2="430" y2="104" stroke="#cfdbe1" stroke-width="1" stroke-dasharray="5 4"></line>
+      <text x="30" y="98" font-size="10" fill="#8b9aa2" font-family="sans-serif">eye level</text>
+      <circle cx="50" cy="104" r="5" fill="#14506b"></circle>
+      <text x="50" y="128" font-size="10" fill="#5f717a" font-family="sans-serif" text-anchor="middle">eye</text>
+      <g data-role="monitor">
+        <rect x="300" y="96" width="9" height="90" rx="3" fill="#9dc0d0"></rect>
+        <rect x="300" y="96" width="9" height="10" rx="3" fill="#3f7f9c"></rect>
+        <text x="315" y="150" font-size="10" fill="#5f717a" font-family="sans-serif">screen</text>
+      </g>
+      <line data-role="sight" x1="50" y1="104" x2="300" y2="141" stroke="#3f7f9c" stroke-width="1.6"></line>
+      <path data-role="arc" d="" stroke="#b4703a" stroke-width="1.4" fill="none"></path>
+      <text data-role="arcLabel" x="86" y="122" font-size="11" font-weight="700" fill="#b4703a" font-family="sans-serif">–</text>
+      <line data-role="arrow" x1="50" y1="188" x2="300" y2="188" stroke="#8b9aa2" stroke-width="1.2" marker-start="url(#ar1)" marker-end="url(#ar1)"></line>
+      <text data-role="arrowLabel" x="175" y="203" font-size="10" fill="#6c7c85" font-family="sans-serif" text-anchor="middle">–</text>
+      <defs>
+        <marker id="ar1" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1,1 L7,4 L1,7" fill="none" stroke="#8b9aa2" stroke-width="1.2"></path>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="md-checks" data-role="checks"></div>
+
+  <p class="md-note"><b>Basis</b> · OSHA: viewing distance 20–40 in (50–100 cm), top of screen at or slightly below eye level, screen center 15–20° below horizontal, full screen within a 60° downward angle. NIH: about 20–26 in as a practical baseline; bifocal wearers may need the monitor 2–3 in lower. Distances and heights here are starting points for your own setup, not a legal requirement.</p>
+</div>
+
+<script>
+(function () {
+  var el = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var CM = 2.54;
+  var TAN15 = Math.tan(15 * Math.PI / 180);
+  var TAN20 = Math.tan(20 * Math.PI / 180);
+
+  function nv(input, lo, hi) {
+    var v = parseFloat(String(input.value).replace(/,/g, ''));
+    if (!isFinite(v) || v <= 0) return null;
+    if (v < lo) v = lo;
+    if (v > hi) v = hi;
+    return v;
+  }
+  function r1(v) { return (Math.round(v * 10) / 10).toString(); }
+  function r0(v) { return Math.round(v).toString(); }
+
+  // comfort range by screen size (inches), derived from the OSHA 20-40 in range
+  function sizeRange(size) {
+    if (size <= 22) return [20, 26];
+    if (size <= 27) return [24, 32];
+    if (size <= 34) return [30, 40];
+    return [32, 40];
+  }
+
+  function update() {
+    var size = nv(el('size'), 10, 60) || 27;
+    var depth = nv(el('depth'), 10, 150) || 24;
+    var unit = el('unit').value;
+    var depthIn = unit === 'cm' ? depth / CM : depth;
+    var glasses = el('glasses').value;
+    var ar = el('aspect').value.split(',');
+    var a = parseFloat(ar[0]), b = parseFloat(ar[1]);
+    var hIn = size * b / Math.sqrt(a * a + b * b);
+    var sizeRangeV = sizeRange(size);
+
+    // distance the desk can actually give
+    var screenLo = Math.max(20, sizeRangeV[0]);
+    var screenHi = Math.min(40, sizeRangeV[1]);
+    var deskLimited = depthIn < screenHi;
+    var distLo = screenLo;
+    var distHi = Math.min(screenHi, Math.max(depthIn, screenLo + 2));
+    var mid = (distLo + distHi) / 2;
+
+    var distEl = el('dist');
+    distEl.innerHTML = r0(distLo) + '–' + r0(distHi) + ' <small>in</small>' +
+      ' <small>(' + r0(distLo * CM) + '–' + r0(distHi * CM) + ' cm)</small>';
+    el('distSub').innerHTML = 'Arm\'s length (NIH ~20–26 in) is the short end; 40 in is the far end of the OSHA range.' +
+      (size >= 27 ? ' A ' + r0(size) + '-inch screen looks better toward the longer end.' : '') +
+      (deskLimited ? ' Limited here by your ' + r0(depthIn) + '-inch desk.' : '');
+
+    // screen top height
+    var topStd = 'At or slightly below eye level';
+    var topLo = 0, topHi = 2;
+    if (glasses === 'bifocal') { topLo = 2; topHi = 4; }
+    el('top').innerHTML = (topLo === 0 ? '0–' + r0(topHi) : r0(topLo) + '–' + r0(topHi)) +
+      ' <small>in below eye level</small>';
+    el('topSub').innerHTML = (glasses === 'bifocal'
+      ? 'Bifocal or progressive lenses: sit the screen <b>' + r0(topLo) + '–' + r0(topHi) + ' in (' +
+        r0(topLo * CM) + '–' + r0(topHi * CM) + ' cm) lower</b> than the usual position, and tilt it slightly upward so you stop lifting your chin.'
+      : 'Top bezel at eye level or a finger-width under it (0–2 in / 0–5 cm). Never above eye level; a tilt of 10–20° toward you is enough.');
+
+    // gaze angle to screen center with top at the standard offset
+    var topOffset = glasses === 'bifocal' ? (topLo + topHi) / 2 : 0.5;
+    var centerDrop = topOffset + hIn / 2;
+    var angle = Math.atan(centerDrop / mid) * 180 / Math.PI;
+    el('angle').innerHTML = '~' + r0(angle) + '°';
+    var inBand = angle >= 15 && angle <= 20;
+    el('angleSub').innerHTML = (inBand
+      ? 'Inside the <b>15–20°</b> band OSHA suggests for the screen center.'
+      : (angle < 15
+        ? 'Shallower than 15–20°: lower the screen by an inch or two, or move it slightly closer.'
+        : (glasses === 'bifocal'
+          ? 'Steeper than 20°, which is expected once the screen sits lower for bifocals: tilt it up 10–20° so the lens meets the screen straight on.'
+          : 'Steeper than 20°: raise the screen a little or move it back, and keep the whole display inside 60°.')));
+
+    // diagram
+    var scaleX = 340 / 40;
+    var eyeX = 50, eyeY = 104;
+    var monX = eyeX + Math.min(340, mid * scaleX);
+    var scaleY = 7;
+    var topY = eyeY + topOffset * scaleY;
+    var hPx = hIn * scaleY;
+    var maxH = 86;
+    if (hPx > maxH) hPx = maxH;
+    var mon = el('monitor');
+    var rects = mon.querySelectorAll('rect');
+    rects[0].setAttribute('x', monX); rects[0].setAttribute('y', topY);
+    rects[0].setAttribute('height', hPx);
+    rects[1].setAttribute('x', monX); rects[1].setAttribute('y', topY);
+    rects[1].setAttribute('height', Math.min(10, hPx * 0.18));
+    mon.querySelector('text').setAttribute('x', monX + 15);
+    mon.querySelector('text').setAttribute('y', topY + hPx / 2 + 4);
+
+    var centerY = topY + hPx / 2;
+    var sight = el('sight');
+    sight.setAttribute('x2', monX); sight.setAttribute('y2', centerY);
+
+    var rad = Math.atan((centerY - eyeY) / (monX - eyeX));
+    var arcR = 52;
+    var ax = eyeX + Math.cos(rad) * arcR;
+    var ay = eyeY + Math.sin(rad) * arcR;
+    el('arc').setAttribute('d', 'M ' + (eyeX + arcR) + ' ' + eyeY + ' A ' + arcR + ' ' + arcR + ' 0 0 1 ' + ax.toFixed(1) + ' ' + ay.toFixed(1));
+    el('arcLabel').setAttribute('x', eyeX + arcR + 8);
+    el('arcLabel').setAttribute('y', eyeY + 16);
+    el('arcLabel').textContent = r0(angle) + '°';
+
+    var arrow = el('arrow');
+    arrow.setAttribute('x2', monX);
+    el('arrowLabel').setAttribute('x', (eyeX + monX) / 2);
+    el('arrowLabel').setAttribute('y', 203);
+    el('arrowLabel').textContent = 'eye to screen ~' + r0(mid) + ' in (' + r0(mid * CM) + ' cm)';
+
+    // checks
+    var checks = [];
+    if (depthIn < 20) {
+      checks.push(['warn', 'Desk depth ' + r0(depthIn) + ' in is under the 20-inch minimum. Add a monitor arm, a desk extension, or a corner setup so the screen can sit far enough back.']);
+    } else if (deskLimited) {
+      checks.push(['warn', 'A ' + r0(depthIn) + '-inch desk limits you to about ' + r0(depthIn) + ' in of eye-to-screen distance. Aim for ' + r0(distLo) + '–' + r0(distHi) + ' in, keep your back against the chair, and use a monitor arm if you can.']);
+    } else {
+      checks.push(['ok', 'Your ' + r0(depthIn) + '-inch desk leaves room for the whole ' + r0(distLo) + '–' + r0(distHi) + '-inch range with the backrest still usable.']);
+    }
+    if (size >= 27) {
+      checks.push(['ok', r0(size) + '-inch screens (' + r0(hIn) + ' in tall) push the top edge up: a monitor arm or a deeper desk beats simply raising the stand.']);
+    }
+    checks.push(['ok', (glasses === 'bifocal'
+      ? 'Keep the chin relaxed: look through the lower segment, not by tipping the head back. Computer-specific lenses are worth asking about.'
+      : 'Check for reflections after every tilt change, and place the screen at a right angle to windows.')]);
+
+    var html = '';
+    checks.forEach(function (c) {
+      html += '<div class="md-check ' + (c[0] === 'warn' ? 'warn' : '') + '"><span class="tag">' +
+        (c[0] === 'warn' ? 'CHECK' : 'OK') + '</span><span>' + c[1] + '</span></div>';
+    });
+    el('checks').innerHTML = html;
+
+    var note = document.querySelector('.md-note');
+    note.innerHTML = '<b>Basis</b> · OSHA: viewing distance 20–40 in (50–100 cm), top of screen at or slightly below eye level, screen center 15–20° below horizontal, full screen within a 60° downward angle. NIH: about 20–26 in as a practical baseline; bifocal wearers may need the monitor 2–3 in lower. Distances and heights here are starting points for your own setup, not a legal requirement.';
+  }
+
+  document.querySelectorAll('.md-form input, .md-form select').forEach(function (node) {
+    node.addEventListener('input', update);
+    node.addEventListener('change', update);
+  });
+  update();
+})();
+</script>
+
+<script>
+(function () {
+  function sendHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+})();
+</script>
+</body>
+</html>

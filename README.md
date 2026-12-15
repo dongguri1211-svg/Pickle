@@ -1,0 +1,14 @@
+# Pickle
+
+Embedded calculator widgets for Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger).
+
+- `carbon-point-calc/` — 탄소중립포인트 에너지 감축률·예상 인센티브 계산기 (Korean)
+- `monitor-distance-calc/` — Monitor Height & Viewing Distance Calculator (English)
+
+Served with GitHub Pages:
+
+- https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/
+- https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
+
+Each widget posts its rendered height to the parent page (`calc-widget-resize`), so an
+embedded `<iframe>` can follow the real height on desktop and mobile.
