@@ -528,10 +528,10 @@
     });
     $('[data-role="stageLabel"]').textContent = STAGES[stage];
     var r = rules(stage);
-    $('[data-item="art"]').classList.toggle('off', !r.art);
+    $('[data-item="academy"]').classList.toggle('off', !r.art);
     $('[data-item="trip"]').classList.toggle('off', !r.trip);
     $('[data-item="uniform"]').classList.toggle('off', !r.uniform);
-    var artTag = $('[data-item="art"] [data-tag]');
+    var artTag = $('[data-item="academy"] [data-tag]');
     artTag.textContent = r.art ? (stage === 'pre' ? '과목 무관 인정' : '예능·체육만') : '인정 안 됨';
     artTag.className = 'ed-tag' + (r.art ? '' : ' no');
     var tripTag = $('[data-item="trip"] [data-tag]');
