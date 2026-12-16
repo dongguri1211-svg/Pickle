@@ -327,6 +327,7 @@
     table.spec { font-size: 12px; }
     table.spec td, table.spec th { padding: 7px 6px; }
     table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
     .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
   }
 </style>
@@ -602,7 +603,7 @@
     /* ---------- table ---------- */
     var rows = [];
     rows.push(['Your height', ft + ' ft ' + inch + ' in (' + H + ' in)', 'Stature + ' + (heel ? '1 in sneaker' : 'no heel')]);
-    rows.push(['Chair seat pan height', inx(setup === 'fixed' ? seatHi : seatNatural), 'OSHA chair seat 15–22 in']);
+    rows.push(['Chair seat pan height', setup === 'fixed' ? rng(seatLo, seatHi) + ' in' : inx(seatNatural), 'OSHA chair seat 15–22 in']);
     if (setup === 'fixed') {
       rows.push(['Seated keyboard surface (top of keys)', inx(keySeatLo), 'Elbow height ±1 in']);
       rows.push(['Fixed desk top', '29 in', 'OSHA seated desk 22–30 in']);
@@ -621,7 +622,7 @@
       rows.push(['Footrest height needed', 'Not needed', 'The tray lowers the keyboard instead']);
       rows.push(['Clearance above the thighs', inx(Math.max(0, clearanceAvail)), 'OSHA min 20 in high, 17.6 in deep']);
     }
-    rows.push(['Armrest top above the seat', rng(r5(seatHi + 7), r5(Math.max(seatHi + 7.5, seatHi + 10.5))) + ' in above seat', 'OSHA 7–10.5 in above seat']);
+    rows.push(['Armrest top above the seat', '7–10.5 in above the seat', 'OSHA 7–10.5 in above seat']);
     if (setup === 'fixed') {
       rows.push(['Standing desk height, top of keys', rng(standLo, standHi) + ' in', 'OSHA standing 36–46.5 in']);
     }
