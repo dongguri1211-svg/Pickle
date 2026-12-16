@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk, Chair &amp; Footrest Height by Your Height (inches)</title>
+<meta name="description" content="Enter your height in feet and inches to get the chair seat height, seated keyboard height, standing desk height and footrest height your setup needs, checked against OSHA and Cornell ergonomics guidance.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 640px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 12px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field > label, .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { font-size: 11.5px; font-weight: 700; color: #7a8d99; }
+  .presets { display: flex; gap: 5px; margin-top: 7px; }
+  .presets button {
+    flex: 1 1 auto;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 5px 2px;
+    cursor: pointer;
+  }
+  .presets button:hover { border-color: #7fa9bd; }
+  .presets button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+  select {
+    width: 100%;
+    padding: 8px 9px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    outline: none;
+  }
+  select:focus, .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    margin-top: 14px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .card.alt { border-top-color: #b9854f; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; }
+  .sub b { color: #22495f; }
+
+  /* ---------- diagram ---------- */
+  .diagram {
+    margin-top: 13px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 6px 6px 2px;
+  }
+  .diagram svg { display: block; width: 100%; height: auto; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check b { color: #1c4358; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox[hidden] { display: none; }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 19px; }
+    .hero p { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 10px; padding: 11px; }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Fit calculator</p>
+    <h1>Desk, Chair &amp; Footrest Height by Your Height</h1>
+    <p>Type your height in feet and inches. The calculator returns the seat pan height, keyboard height, standing desk height and footrest height your body actually needs — in inches, checked against the OSHA workstation ranges and Cornell's guidance on fixed 28–30 inch desks.</p>
+    <div class="badges">
+      <span>OSHA Computer Workstations eTool</span>
+      <span>OSHA Purchasing Guide</span>
+      <span>Cornell University Ergonomics (CUergo)</span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field">
+        <label for="h-ft">Your height</label>
+        <div class="hrow">
+          <input id="h-ft" type="number" inputmode="numeric" min="4" max="7" step="1" value="5" data-role="ft" aria-label="Height in feet">
+          <span class="unit">ft</span>
+          <input id="h-in" type="number" inputmode="numeric" min="0" max="11" step="1" value="7" data-role="inch" aria-label="Height in inches">
+          <span class="unit">in</span>
+        </div>
+        <div class="presets" data-role="presets">
+          <button type="button" data-ft="5" data-in="2">5'2"</button>
+          <button type="button" data-ft="5" data-in="7">5'7"</button>
+          <button type="button" data-ft="6" data-in="1">6'1"</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="setup">Desk setup</label>
+        <select id="setup" data-role="setup">
+          <option value="fixed" selected>Standard fixed 29" desk</option>
+          <option value="standing">Adjustable standing desk</option>
+          <option value="tray">Keyboard tray under desk</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="shoe">Shoes at the desk</label>
+        <select id="shoe" data-role="shoe">
+          <option value="bare" selected>Barefoot / socks (0")</option>
+          <option value="sneaker">Sneakers (1")</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Seat pan height</h3>
+        <div class="big" data-role="c1">–</div>
+        <div class="sub" data-role="s1"></div>
+      </div>
+      <div class="card">
+        <h3>Keyboard / desk height</h3>
+        <div class="big" data-role="c2">–</div>
+        <div class="sub" data-role="s2"></div>
+      </div>
+      <div class="card alt">
+        <h3>Footrest</h3>
+        <div class="big" data-role="c3">–</div>
+        <div class="sub" data-role="s3"></div>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 520 250" role="img" aria-label="Side view of a seated person at a desk with seat, desk and footrest heights marked">
+        <defs>
+          <marker id="a2" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M1,1 L7,4 L1,7" fill="none" stroke="#9db4c0" stroke-width="1.2"></path>
+          </marker>
+        </defs>
+        <!-- floor -->
+        <line x1="24" y1="222" x2="496" y2="222" stroke="#c8d6dd" stroke-width="2"></line>
+        <text x="28" y="238" font-size="10" fill="#93a6b0" font-family="sans-serif">floor</text>
+
+        <!-- desk -->
+        <rect data-role="desk" x="392" y="120" width="12" height="102" rx="2" fill="#c3d5de"></rect>
+        <rect data-role="desktop" x="384" y="116" width="96" height="7" rx="3" fill="#5d8ba3"></rect>
+
+        <!-- chair -->
+        <rect data-role="seat" x="150" y="160" width="88" height="7" rx="3" fill="#7fa6b8"></rect>
+        <rect data-role="seatpost" x="192" y="167" width="4" height="55" fill="#c3d5de"></rect>
+
+        <!-- footrest -->
+        <rect data-role="foot" x="248" y="222" width="46" height="0" rx="3" fill="#e2b183"></rect>
+
+        <!-- body -->
+        <g stroke="#2f6f8b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line data-role="thigh" x1="196" y1="158" x2="286" y2="158"></line>
+          <line data-role="shin" x1="286" y1="158" x2="286" y2="218"></line>
+          <line data-role="footline" x1="286" y1="218" x2="310" y2="218"></line>
+        </g>
+        <g stroke="#2f6f8b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line data-role="torso" x1="196" y1="158" x2="196" y2="74"></line>
+          <line data-role="arm" x1="196" y1="80" x2="212" y2="112"></line>
+          <line data-role="forearm" x1="212" y1="112" x2="330" y2="112"></line>
+        </g>
+        <circle data-role="head" cx="196" cy="60" r="11" fill="#a9c6d4"></circle>
+        <circle data-role="keyboard" cx="346" cy="109" r="4" fill="#b9854f"></circle>
+
+        <!-- dimension: seat -->
+        <line data-role="seatdim" x1="128" y1="160" x2="128" y2="222" stroke="#9db4c0" stroke-width="1" marker-start="url(#a2)" marker-end="url(#a2)"></line>
+        <text data-role="seatlabel" x="122" y="196" font-size="10.5" font-weight="700" fill="#5d8ba3" font-family="sans-serif" text-anchor="end">–</text>
+
+        <!-- dimension: desk -->
+        <line data-role="deskdim" x1="472" y1="119" x2="472" y2="222" stroke="#9db4c0" stroke-width="1" marker-start="url(#a2)" marker-end="url(#a2)"></line>
+        <text data-role="desklabel" x="478" y="176" font-size="10.5" font-weight="700" fill="#5d8ba3" font-family="sans-serif">–</text>
+
+        <!-- dimension: footrest -->
+        <text data-role="footlabel" x="271" y="238" font-size="10.5" font-weight="700" fill="#b9854f" font-family="sans-serif" text-anchor="middle"></text>
+
+        <!-- elbow guide -->
+        <line data-role="elbowguide" x1="212" y1="112" x2="392" y2="112" stroke="#b9854f" stroke-width="1" stroke-dasharray="4 4" opacity="0.75"></line>
+        <text data-role="elbowlabel" x="300" y="104" font-size="9.5" fill="#b9854f" font-family="sans-serif" text-anchor="middle">elbow / keys</text>
+      </svg>
+    </div>
+
+    <div class="tbl-title">Your measurements, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Your setup</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="checks" data-role="checks"></div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy result
+      </button>
+      <button type="button" data-role="png">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10" r="1.6"></circle><path d="M21 16l-5-5-7 7"></path></svg>
+        PNG card
+      </button>
+      <button type="button" data-role="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        CSV · Sheets
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the numbers, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · Seat pan height follows popliteal (knee-back) height, about 0.26 × your height plus the heel of your shoes; seated elbow height about 0.125 × height above the seat; standing elbow height about 0.63 × height. OSHA's eTool asks for elbows bent 90–120°, forearms roughly parallel to the floor, thighs parallel to the floor, and feet flat on the floor or a footrest; its purchasing guide gives seated keyboard/desk 22–30 in, standing 36–46.5 in, chair seats 15–22 in, armrests 7–10.5 in above the seat, and under-desk clearance of at least 20 in high by 17.6 in deep. Cornell notes that a standard fixed desk is usually 28–30 in, which makes shorter users raise the chair and add a footrest or a keyboard tray. Everything here is a starting point for your own body — not a substitute for a hands-on fit check.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var POST_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/chair-desk-height-calc/';
+
+  function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+  function clampI(v, lo, hi) { v = Math.round(num(v)); if (!isFinite(v)) v = lo; return Math.min(hi, Math.max(lo, v)); }
+  function r5(v) { return Math.round(v * 2) / 2; }
+  function f1(v) {
+    var x = r5(v);
+    return Math.abs(x - Math.round(x)) < 0.01 ? String(Math.round(x)) : x.toFixed(1);
+  }
+  function rng(lo, hi) { return Math.abs(hi - lo) < 0.05 ? f1(lo) : f1(lo) + '–' + f1(hi); }
+  function inx(v) { return f1(v) + ' in'; }
+
+  var state = { rows: [], checks: [], summary: '', csv: '', copy: '' };
+
+  function calc() {
+    var ft = clampI(q('ft').value, 4, 7);
+    var inch = clampI(q('inch').value, 0, 11);
+    var H = ft * 12 + inch;                 // stature, inches, barefoot
+    var setup = q('setup').value;
+    var heel = q('shoe').value === 'sneaker' ? 1 : 0;
+
+    var popliteal = 0.26 * H + heel;        // seat height: floor to back of knee
+    var seatNatural = r5(popliteal);
+    var elbowRest = 0.125 * H;              // seat to elbow
+    var elbowFloor = seatNatural + elbowRest;
+    var keyLo = r5(elbowFloor - 1), keyHi = r5(elbowFloor + 1);
+    var standElbow = 0.63 * H + heel;
+    var standLo = r5(standElbow - 2), standHi = r5(standElbow - 1);
+    var thigh = 0.085 * H;                  // thigh thickness at the desk
+    var DESK = 29, KB = 1;                  // fixed desk top, keyboard thickness on it
+
+    var o = {
+      ft: ft, inch: inch, H: H, setup: setup, heel: heel,
+      seatNatural: seatNatural, elbowFloor: r5(elbowFloor),
+      keyLo: keyLo, keyHi: keyHi, standLo: standLo, standHi: standHi,
+      thigh: thigh, rows: [], checks: []
+    };
+
+    var seatLo, seatHi, footLo, footHi, keySeatLo, keySeatHi, clearanceAvail, clearanceNeed;
+
+    if (setup === 'fixed') {
+      var keyOnDesk = DESK + KB;                       // top of keys when the keyboard sits on the desk
+      var needSeatHi = r5(keyOnDesk - elbowRest);      // elbows at 90°
+      var needSeatLo = r5(keyOnDesk - elbowRest - 2);  // elbows at 120°
+      var capped = needSeatHi > 23;
+      seatLo = Math.min(needSeatLo, 22);
+      seatHi = Math.min(needSeatHi, 22);
+      footHi = r5(Math.max(0, seatHi - popliteal));
+      footLo = r5(Math.max(0, seatLo - popliteal));
+      if (footHi >= 0.5) footLo = Math.max(0.5, footLo);
+      keySeatLo = keySeatHi = keyOnDesk;
+      clearanceAvail = DESK - 1;
+      clearanceNeed = seatHi + thigh;
+      o.keyOnDesk = keyOnDesk; o.needSeatHi = needSeatHi; o.capped = capped;
+    } else if (setup === 'standing') {
+      seatLo = seatHi = seatNatural;
+      footLo = footHi = 0;
+      keySeatLo = r5(keyHi + 1);         // desk top sits one keyboard-thickness under the keys
+      keySeatHi = r5(keyHi + 1);
+      clearanceAvail = r5(keyHi + 1) - 1;
+      clearanceNeed = seatHi + thigh;
+    } else { // tray
+      seatLo = seatHi = seatNatural;
+      footLo = footHi = 0;
+      keySeatLo = r5(keyHi + 1);         // tray surface under the keys
+      keySeatHi = r5(keyHi + 1);
+      clearanceAvail = keyHi - thigh - seatHi;  // room between thigh top and the tray
+      clearanceNeed = 0;
+    }
+
+    o.seatLo = seatLo; o.seatHi = seatHi; o.footLo = footLo; o.footHi = footHi;
+
+    /* ---------- summary ---------- */
+    var c1, s1, c2, s2, c3, s3;
+
+    if (setup === 'fixed') {
+      c1 = rng(seatLo, seatHi) + ' <span class="u">in</span>';
+      s1 = o.capped
+        ? 'That is the chair at its <b>22 in maximum</b>. Your natural seat height is ' + inx(seatNatural) + ' — this desk is simply taller than your arms.'
+        : 'Your own seat height is <b>' + inx(seatNatural) + '</b>, so the chair goes up ' + f1(seatHi - seatNatural) + ' in to meet this desk' + (needSeatHi > 22 ? ', right at the chair\'s 22 in top' : '') + '.';
+      c2 = f1(keySeatLo) + ' <span class="u">in · keys</span>';
+      s2 = 'On a 29 in desk your keys sit at <b>' + inx(keySeatLo) + '</b>. Your elbow floor height is ' + inx(r5(elbowFloor)) + '. Standing: <b>' + rng(standLo, standHi) + ' in</b>.';
+    } else if (setup === 'standing') {
+      c1 = inx(seatNatural) + ' <span class="u">seat</span>';
+      s1 = 'Set the chair so your feet rest flat: <b>' + inx(seatNatural) + ' floor-to-seat</b> with ' + (heel ? 'sneakers' : 'no shoes') + '.';
+      c2 = rng(keyLo, keyHi) + ' <span class="u">in seated</span>';
+      s2 = 'Lower the desk so the keys sit at <b>' + rng(keyLo, keyHi) + ' in</b>. Standing: <b>' + rng(standLo, standHi) + ' in</b> at the top of the desk.';
+    } else {
+      c1 = inx(seatNatural) + ' <span class="u">seat</span>';
+      s1 = 'Feet flat at <b>' + inx(seatNatural) + ' floor-to-seat</b>. With a tray you do not have to raise the chair.';
+      c2 = rng(keyLo, keyHi) + ' <span class="u">in on the tray</span>';
+      s2 = 'Tray top of keys at <b>' + rng(keyLo, keyHi) + ' in</b> — about ' + f1(DESK - keyHi) + ' in below the desktop. Standing: <b>' + rng(standLo, standHi) + ' in</b> if you raise the desk later.';
+    }
+
+    if (footHi < 0.5) {
+      c3 = 'None needed';
+      s3 = setup === 'fixed'
+        ? 'Your legs reach the floor at this desk. Keep both feet flat and the knees level with the hips.'
+        : 'Heels down, feet flat, knees level with the hips.';
+    } else {
+      c3 = rng(footLo, footHi) + ' <span class="u">in</span>';
+      s3 = 'Feet on the footrest, knees level with the hips — <b>not</b> hanging or on tiptoe.';
+    }
+
+    q('c1').innerHTML = c1; q('s1').innerHTML = s1;
+    q('c2').innerHTML = c2; q('s2').innerHTML = s2;
+    q('c3').innerHTML = c3; q('s3').innerHTML = s3;
+
+    /* ---------- table ---------- */
+    var rows = [];
+    rows.push(['Your height', ft + ' ft ' + inch + ' in (' + H + ' in)', 'Stature + ' + (heel ? '1 in sneaker' : 'no heel')]);
+    rows.push(['Chair seat pan height', inx(setup === 'fixed' ? seatHi : seatNatural), 'OSHA chair seat 15–22 in']);
+    if (setup === 'fixed') {
+      rows.push(['Seated keyboard surface (top of keys)', inx(keySeatLo), 'Elbow height ±1 in']);
+      rows.push(['Fixed desk top', '29 in', 'OSHA seated desk 22–30 in']);
+      rows.push(['Footrest height needed', footHi < 0.5 ? 'Not needed' : rng(footLo, footHi) + ' in', '0 in when the feet reach the floor']);
+      rows.push(['Under-desk knee clearance', inx(clearanceAvail) + ' available / ' + inx(r5(clearanceNeed)) + ' needed', 'OSHA min 20 in high, 17.6 in deep']);
+    } else if (setup === 'standing') {
+      rows.push(['Seated keyboard surface (top of keys)', rng(keyLo, keyHi) + ' in', 'Elbow height −1 to +1 in']);
+      rows.push(['Desk top, seated setting', rng(r5(keyLo + 1), r5(keyHi + 1)) + ' in', 'Keyboard adds about 1 in']);
+      rows.push(['Desk top, standing (top of keys)', rng(standLo, standHi) + ' in', 'OSHA standing 36–46.5 in']);
+      rows.push(['Footrest height needed', 'Not needed', 'Adjust the desk, not the feet']);
+      rows.push(['Under-desk knee clearance', inx(clearanceAvail) + ' available / ' + inx(r5(clearanceNeed)) + ' needed', 'OSHA min 20 in high, 17.6 in deep']);
+    } else {
+      rows.push(['Keyboard tray top of keys', rng(keyLo, keyHi) + ' in', 'Elbow height −1 to +1 in']);
+      rows.push(['Tray drop below a 29 in desktop', f1(Math.max(0, DESK - keyHi)) + '–' + f1(Math.max(0, DESK - keyLo)) + ' in', 'Most trays drop 1–4 in']);
+      rows.push(['Fixed desk top', '29 in', 'Stays where it is']);
+      rows.push(['Footrest height needed', 'Not needed', 'The tray lowers the keyboard instead']);
+      rows.push(['Clearance above the thighs', inx(Math.max(0, clearanceAvail)), 'OSHA min 20 in high, 17.6 in deep']);
+    }
+    rows.push(['Armrest top above the seat', rng(r5(seatHi + 7), r5(Math.max(seatHi + 7.5, seatHi + 10.5))) + ' in above seat', 'OSHA 7–10.5 in above seat']);
+    if (setup === 'fixed') {
+      rows.push(['Standing desk height, top of keys', rng(standLo, standHi) + ' in', 'OSHA standing 36–46.5 in']);
+    }
+
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr><td>' + r[0] + '</td><td class="val">' + r[1] + '</td><td class="ref">' + r[2] + '</td></tr>';
+    });
+    q('rows').innerHTML = html;
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    var seatTry = setup === 'fixed' ? seatHi : seatNatural;
+    checks.push(['ok', 'Seat pan at <b>' + inx(seatTry) + '</b> lands inside the 15–22 in chair range, with the thighs parallel to the floor.']);
+
+    if (setup === 'fixed') {
+      if (o.capped) {
+        checks.push(['warn', 'A 29 in desk puts the keys at ' + inx(o.keyOnDesk) + ', above your ' + inx(r5(elbowFloor)) + ' elbow height even with the chair at 22 in. Drop the keyboard to a tray or move to an adjustable desk; a footrest will not fix this one.']);
+      } else if (footHi > 5) {
+        checks.push(['warn', 'The footrest needed here is ' + inx(footHi) + ' — taller than most footrests go (about 5 in). A keyboard tray or a lower desk is the cleaner fix.']);
+      } else if (footHi >= 0.5) {
+        checks.push(['warn', 'The chair has to rise ' + f1(seatHi - seatNatural) + ' in to meet the keys, so your feet leave the floor: add a footrest ' + rng(footLo, footHi) + ' in tall and keep the knees level with the hips.']);
+      } else {
+        checks.push(['ok', 'Your feet stay flat on the floor at this desk — no footrest needed.']);
+      }
+    } else if (setup === 'standing') {
+      checks.push(['ok', 'Sitting and standing are two different desk heights: ' + rng(r5(keyLo + 1), r5(keyHi + 1)) + ' in seated, ' + rng(standLo, standHi) + ' in standing. Change it every time you change posture.']);
+      if (standHi > 46.5) checks.push(['warn', 'Your standing height of ' + inx(standHi) + ' is above the OSHA standing desk range; check that the desk goes that high before you buy it.']);
+      if (standHi < 36) checks.push(['warn', 'Your standing height of ' + inx(standHi) + ' is below the OSHA standing range — most standing desks stop at 36 in, so expect to raise the desk and stand on nothing, not on a box.']);
+    } else {
+      checks.push(['ok', 'The tray carries the keyboard down to ' + rng(keyLo, keyHi) + ' in, so the chair stays at your natural ' + inx(seatNatural) + ' and the feet stay flat.']);
+      if (Math.max(0, clearanceAvail) < 2) checks.push(['warn', 'With the tray this low there is only ' + inx(Math.max(0, clearanceAvail)) + ' between the top of your thighs and the tray. Slide the tray forward or raise it an inch.']);
+    }
+
+    if (clearanceNeed > clearanceAvail + 0.5 && setup !== 'tray') {
+      checks.push(['warn', 'Knee clearance is tight: ' + inx(r5(clearanceNeed)) + ' needed against ' + inx(clearanceAvail) + ' under the desk. Check the 17.6 in knee depth too before you commit to this desk.']);
+    } else {
+      checks.push(['ok', 'Knee clearance works: the desk gives ' + inx(clearanceAvail) + ' of height under it against the 20 in minimum.']);
+    }
+
+    checks.push(['ok', 'Armrests, if you use them, sit 7–10.5 in above the seat — they should touch the forearms without lifting the shoulders.']);
+
+    var ch = '';
+    checks.forEach(function (c) {
+      ch += '<div class="check ' + (c[0] === 'warn' ? 'warn' : '') + '"><span class="tag">' +
+        (c[0] === 'warn' ? 'CHECK' : 'OK') + '</span><span>' + c[1] + '</span></div>';
+    });
+    q('checks').innerHTML = ch;
+
+    /* ---------- diagram ---------- */
+    var s = 3.5, floorY = 222;
+    var deskIn = setup === 'fixed' ? DESK : r5(keyHi + 1);
+    var seatIn = setup === 'fixed' ? seatHi : seatNatural;
+    var deskY = floorY - deskIn * s;
+    var seatY = floorY - seatIn * s;
+    var footPx = Math.min(46, footHi * s);
+
+    q('desk').setAttribute('y', deskY); q('desk').setAttribute('height', floorY - deskY);
+    q('desktop').setAttribute('y', deskY - 4);
+    q('seat').setAttribute('y', seatY);
+    q('seatpost').setAttribute('y', seatY + 7);
+    q('seatpost').setAttribute('height', floorY - seatY - 7);
+    q('foot').setAttribute('y', floorY - footPx);
+    q('foot').setAttribute('height', footPx);
+
+    q('thigh').setAttribute('y1', seatY - 2); q('thigh').setAttribute('y2', seatY - 2);
+    q('shin').setAttribute('y1', seatY - 2); q('shin').setAttribute('y2', floorY - footPx);
+    q('footline').setAttribute('y1', floorY - footPx); q('footline').setAttribute('y2', floorY - footPx);
+    q('torso').setAttribute('y1', seatY - 2); q('torso').setAttribute('y2', seatY - 2 - 0.28 * H * s);
+    var shoulderY = seatY - 2 - 0.28 * H * s;
+    q('arm').setAttribute('y1', shoulderY + 6); q('arm').setAttribute('y2', shoulderY + 0.19 * H * s);
+    q('forearm').setAttribute('y1', shoulderY + 0.19 * H * s);
+    q('forearm').setAttribute('y2', shoulderY + 0.19 * H * s);
+    q('head').setAttribute('cy', shoulderY - 8);
+    q('keyboard').setAttribute('cy', deskY - 8);
+
+    q('seatdim').setAttribute('y1', seatY); q('seatdim').setAttribute('y2', floorY);
+    q('seatlabel').setAttribute('y', (seatY + floorY) / 2 - 4);
+    q('seatlabel').textContent = inx(seatIn);
+    q('deskdim').setAttribute('y1', deskY - 4); q('deskdim').setAttribute('y2', floorY);
+    q('desklabel').setAttribute('y', (deskY + floorY) / 2);
+    q('desklabel').textContent = inx(deskIn);
+    q('footlabel').textContent = footHi < 0.5 ? 'feet on the floor' : 'footrest ' + rng(footLo, footHi) + ' in';
+    q('elbowguide').setAttribute('y1', shoulderY + 0.19 * H * s);
+    q('elbowguide').setAttribute('y2', shoulderY + 0.19 * H * s);
+    q('elbowlabel').setAttribute('y', shoulderY + 0.19 * H * s - 8);
+
+    /* ---------- text outputs ---------- */
+    var summaryLines = [];
+    summaryLines.push('Desk, Chair & Footrest Height — Rest & Posture Lab');
+    summaryLines.push('Height: ' + ft + "'" + inch + '" (' + H + ' in), ' + (heel ? 'sneakers 1 in' : 'barefoot') + ', ' + (setup === 'fixed' ? 'standard fixed 29 in desk' : setup === 'standing' ? 'adjustable standing desk' : 'keyboard tray'));
+    summaryLines.push('');
+    summaryLines.push('Seat pan height: ' + (setup === 'fixed' ? rng(seatLo, seatHi) : inx(seatNatural)) + ' in');
+    summaryLines.push('Seated keyboard height: ' + (setup === 'fixed' ? inx(keySeatLo) : rng(keyLo, keyHi) + ' in'));
+    summaryLines.push('Standing desk height: ' + rng(standLo, standHi) + ' in');
+    summaryLines.push('Footrest: ' + (footHi < 0.5 ? 'not needed' : rng(footLo, footHi) + ' in'));
+    summaryLines.push('Under-desk knee clearance: ' + inx(clearanceAvail) + ' available / ' + inx(r5(clearanceNeed)) + ' needed');
+    summaryLines.push('');
+    summaryLines.push('Basis: OSHA Computer Workstations eTool and Purchasing Guide; Cornell CUergo.');
+    summaryLines.push(WIDGET_URL);
+
+    state.copy = summaryLines.join('\n');
+
+    var csv = [['Measurement', 'Your setup', 'Reference']].concat(rows.map(function (r) { return [r[0], r[1], r[2]]; }));
+    state.csv = csv.map(function (r) { return r.join('\t'); }).join('\n');
+    state.rows = rows;
+    state.summary = summaryLines;
+    state.ctx = o;
+
+    q('embedcode').value =
+      '<iframe src="' + WIDGET_URL + '" title="Desk, Chair &amp; Footrest Height Calculator" ' +
+      'style="width:100%;border:0 !important;display:block" height="1080" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + POST_URL + '">Rest &amp; Posture Lab</a></p>';
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  function pngCard() {
+    var c = document.createElement('canvas');
+    c.width = 1200; c.height = 630;
+    var g = c.getContext('2d');
+    g.fillStyle = '#0b2033'; g.fillRect(0, 0, 1200, 630);
+    var grad = g.createLinearGradient(0, 0, 1200, 630);
+    grad.addColorStop(0, '#0b2033'); grad.addColorStop(0.65, '#14344e'); grad.addColorStop(1, '#1d4a68');
+    g.fillStyle = grad; g.fillRect(0, 0, 1200, 630);
+
+    g.fillStyle = '#8fc0d4';
+    g.font = 'bold 20px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    g.fillText('REST & POSTURE LAB', 70, 88);
+
+    g.fillStyle = '#ffffff';
+    g.font = 'bold 52px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    g.fillText('Your desk, sized to your height', 70, 160);
+
+    g.fillStyle = '#c9dcea';
+    g.font = '30px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    g.fillText(state.ctx.ft + "'" + state.ctx.inch + '"  ·  ' + (state.ctx.setup === 'fixed' ? 'fixed 29 in desk' : state.ctx.setup === 'standing' ? 'standing desk' : 'keyboard tray') + '  ·  ' + (state.ctx.heel ? 'sneakers' : 'barefoot'), 70, 214);
+
+    var cells = [
+      ['SEAT PAN', (state.ctx.setup === 'fixed' ? rng(state.ctx.seatLo, state.ctx.seatHi) : f1(state.ctx.seatNatural)) + ' in'],
+      ['SEATED KEYS', (state.ctx.setup === 'fixed' ? f1(state.ctx.keySeatLo) : rng(state.ctx.keyLo, state.ctx.keyHi)) + ' in'],
+      ['FOOTREST', state.ctx.footHi < 0.5 ? 'none' : rng(state.ctx.footLo, state.ctx.footHi) + ' in']
+    ];
+    var x = 70, y = 280, w = 340, h = 200;
+    cells.forEach(function (cell, i) {
+      var cx = x + i * (w + 25);
+      g.fillStyle = 'rgba(255,255,255,0.07)';
+      g.fillRect(cx, y, w, h);
+      g.fillStyle = '#7fb2c8';
+      g.font = 'bold 20px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      g.fillText(cell[0], cx + 26, y + 48);
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 56px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      g.fillText(cell[1], cx + 26, y + 128);
+    });
+
+    g.fillStyle = '#9fc1d2';
+    g.font = '24px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    g.fillText('Standing desk: ' + rng(state.ctx.standLo, state.ctx.standHi) + ' in  ·  OSHA ranges + Cornell CUergo', 70, 560);
+    g.fillStyle = '#6f93a6';
+    g.font = '22px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    g.fillText('restposturelab.blogspot.com', 70, 600);
+
+    c.toBlob(function (blob) {
+      if (!blob) { flash('Could not build the card'); return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'chair-desk-height-' + state.ctx.ft + 'ft' + state.ctx.inch + 'in.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
+      flash('Card saved');
+    }, 'image/png');
+  }
+
+  document.querySelectorAll('.panel input, .panel select').forEach(function (node) {
+    node.addEventListener('input', calc);
+    node.addEventListener('change', calc);
+  });
+  document.querySelectorAll('[data-role="presets"] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      q('ft').value = b.getAttribute('data-ft');
+      q('inch').value = b.getAttribute('data-in');
+      document.querySelectorAll('[data-role="presets"] button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      calc();
+    });
+  });
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('csv').addEventListener('click', function () { copyText(state.csv, 'Copied for Sheets'); });
+  q('png').addEventListener('click', pngCard);
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) { q('embedcode').focus(); q('embedcode').select(); }
+  });
+
+  calc();
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+})();
+</script>
+</body>
+</html>
