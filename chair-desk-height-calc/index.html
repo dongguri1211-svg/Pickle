@@ -620,7 +620,7 @@
       rows.push(['Tray drop below a 29 in desktop', f1(Math.max(0, DESK - keyHi)) + '–' + f1(Math.max(0, DESK - keyLo)) + ' in', 'Most trays drop 1–4 in']);
       rows.push(['Fixed desk top', '29 in', 'Stays where it is']);
       rows.push(['Footrest height needed', 'Not needed', 'The tray lowers the keyboard instead']);
-      rows.push(['Clearance above the thighs', inx(Math.max(0, clearanceAvail)), 'OSHA min 20 in high, 17.6 in deep']);
+      rows.push(['Clearance above the thighs', inx(Math.max(0, clearanceAvail)), 'Tray must clear the thigh top; desk knee clearance 28 in']);
     }
     rows.push(['Armrest top above the seat', '7–10.5 in above the seat', 'OSHA 7–10.5 in above seat']);
     if (setup === 'fixed') {
@@ -657,7 +657,18 @@
       if (Math.max(0, clearanceAvail) < 2) checks.push(['warn', 'With the tray this low there is only ' + inx(Math.max(0, clearanceAvail)) + ' between the top of your thighs and the tray. Slide the tray forward or raise it an inch.']);
     }
 
-    if (clearanceNeed > clearanceAvail + 0.5 && setup !== 'tray') {
+    if (setup === 'tray') {
+      var gap = Math.max(0, clearanceAvail);
+      if (gap < 1.5) {
+        checks.push(['warn', 'The tray this low leaves only ' + inx(gap) + ' above your thighs. Slide it forward or raise it an inch; the desk itself has 28 in of knee clearance.']);
+      } else {
+        checks.push(['ok', 'The tray sits ' + inx(gap) + ' above your thighs with the desk still giving 28 in of knee clearance.']);
+      }
+      var drop = Math.max(0, DESK - keyHi);
+      if (drop > 4) {
+        checks.push(['warn', 'At your height the tray has to hang ' + f1(drop) + '–' + f1(Math.max(0, DESK - keyLo)) + ' in below the desktop. Most fixed trays only drop 1–4 in, so check the tray\'s range before buying.']);
+      }
+    } else if (clearanceNeed > clearanceAvail + 0.5) {
       checks.push(['warn', 'Knee clearance is tight: ' + inx(r5(clearanceNeed)) + ' needed against ' + inx(clearanceAvail) + ' under the desk. Check the 17.6 in knee depth too before you commit to this desk.']);
     } else {
       checks.push(['ok', 'Knee clearance works: the desk gives ' + inx(clearanceAvail) + ' of height under it against the 20 in minimum.']);
