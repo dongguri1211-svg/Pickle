@@ -541,7 +541,7 @@
       seatHi = Math.min(needSeatHi, 22);
       footHi = r5(Math.max(0, seatHi - popliteal));
       footLo = r5(Math.max(0, seatLo - popliteal));
-      if (footHi >= 0.5) footLo = Math.max(0.5, footLo);
+      if (footHi >= 1) footLo = Math.max(0.5, footLo);
       keySeatLo = keySeatHi = keyOnDesk;
       clearanceAvail = DESK - 1;
       clearanceNeed = seatHi + thigh;
@@ -586,7 +586,7 @@
       s2 = 'Tray top of keys at <b>' + rng(keyLo, keyHi) + ' in</b> — about ' + f1(DESK - keyHi) + ' in below the desktop. Standing: <b>' + rng(standLo, standHi) + ' in</b> if you raise the desk later.';
     }
 
-    if (footHi < 0.5) {
+    if (footHi < 1) {
       c3 = 'None needed';
       s3 = setup === 'fixed'
         ? 'Your legs reach the floor at this desk. Keep both feet flat and the knees level with the hips.'
@@ -607,7 +607,7 @@
     if (setup === 'fixed') {
       rows.push(['Seated keyboard surface (top of keys)', inx(keySeatLo), 'Elbow height ±1 in']);
       rows.push(['Fixed desk top', '29 in', 'OSHA seated desk 22–30 in']);
-      rows.push(['Footrest height needed', footHi < 0.5 ? 'Not needed' : rng(footLo, footHi) + ' in', '0 in when the feet reach the floor']);
+      rows.push(['Footrest height needed', footHi < 1 ? 'Not needed' : rng(footLo, footHi) + ' in', '0 in when the feet reach the floor']);
       rows.push(['Under-desk knee clearance', inx(clearanceAvail) + ' available / ' + inx(r5(clearanceNeed)) + ' needed', 'OSHA min 20 in high, 17.6 in deep']);
     } else if (setup === 'standing') {
       rows.push(['Seated keyboard surface (top of keys)', rng(keyLo, keyHi) + ' in', 'Elbow height −1 to +1 in']);
@@ -643,7 +643,7 @@
         checks.push(['warn', 'A 29 in desk puts the keys at ' + inx(o.keyOnDesk) + ', above your ' + inx(r5(elbowFloor)) + ' elbow height even with the chair at 22 in. Drop the keyboard to a tray or move to an adjustable desk; a footrest will not fix this one.']);
       } else if (footHi > 5) {
         checks.push(['warn', 'The footrest needed here is ' + inx(footHi) + ' — taller than most footrests go (about 5 in). A keyboard tray or a lower desk is the cleaner fix.']);
-      } else if (footHi >= 0.5) {
+      } else if (footHi >= 1) {
         checks.push(['warn', 'The chair has to rise ' + f1(seatHi - seatNatural) + ' in to meet the keys, so your feet leave the floor: add a footrest ' + rng(footLo, footHi) + ' in tall and keep the knees level with the hips.']);
       } else {
         checks.push(['ok', 'Your feet stay flat on the floor at this desk — no footrest needed.']);
@@ -705,7 +705,7 @@
     q('deskdim').setAttribute('y1', deskY - 4); q('deskdim').setAttribute('y2', floorY);
     q('desklabel').setAttribute('y', (deskY + floorY) / 2);
     q('desklabel').textContent = inx(deskIn);
-    q('footlabel').textContent = footHi < 0.5 ? 'feet on the floor' : 'footrest ' + rng(footLo, footHi) + ' in';
+    q('footlabel').textContent = footHi < 1 ? 'feet on the floor' : 'footrest ' + rng(footLo, footHi) + ' in';
     q('elbowguide').setAttribute('y1', shoulderY + 0.19 * H * s);
     q('elbowguide').setAttribute('y2', shoulderY + 0.19 * H * s);
     q('elbowlabel').setAttribute('y', shoulderY + 0.19 * H * s - 8);
@@ -718,7 +718,7 @@
     summaryLines.push('Seat pan height: ' + (setup === 'fixed' ? rng(seatLo, seatHi) : inx(seatNatural)) + ' in');
     summaryLines.push('Seated keyboard height: ' + (setup === 'fixed' ? inx(keySeatLo) : rng(keyLo, keyHi) + ' in'));
     summaryLines.push('Standing desk height: ' + rng(standLo, standHi) + ' in');
-    summaryLines.push('Footrest: ' + (footHi < 0.5 ? 'not needed' : rng(footLo, footHi) + ' in'));
+    summaryLines.push('Footrest: ' + (footHi < 1 ? 'not needed' : rng(footLo, footHi) + ' in'));
     summaryLines.push('Under-desk knee clearance: ' + inx(clearanceAvail) + ' available / ' + inx(r5(clearanceNeed)) + ' needed');
     summaryLines.push('');
     summaryLines.push('Basis: OSHA Computer Workstations eTool and Purchasing Guide; Cornell CUergo.');
@@ -789,7 +789,7 @@
     var cells = [
       ['SEAT PAN', (state.ctx.setup === 'fixed' ? rng(state.ctx.seatLo, state.ctx.seatHi) : f1(state.ctx.seatNatural)) + ' in'],
       ['SEATED KEYS', (state.ctx.setup === 'fixed' ? f1(state.ctx.keySeatLo) : rng(state.ctx.keyLo, state.ctx.keyHi)) + ' in'],
-      ['FOOTREST', state.ctx.footHi < 0.5 ? 'none' : rng(state.ctx.footLo, state.ctx.footHi) + ' in']
+      ['FOOTREST', state.ctx.footHi < 1 ? 'none' : rng(state.ctx.footLo, state.ctx.footHi) + ' in']
     ];
     var x = 70, y = 280, w = 340, h = 200;
     cells.forEach(function (cell, i) {
