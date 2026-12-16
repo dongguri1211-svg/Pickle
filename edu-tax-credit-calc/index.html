@@ -755,7 +755,7 @@
       if (!row.amount && !row.ok) return;
       ctx.fillStyle = row.ok ? '#22344f' : '#9aa4b2';
       ctx.font = '600 27px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      ctx.fillText(row.name.length > 14 ? row.name.slice(0, 14) + '…' : row.name, 72, ty);
+      ctx.fillText(row.name.length > 18 ? row.name.slice(0, 18) + '…' : row.name, 72, ty);
       ctx.textAlign = 'right';
       ctx.fillStyle = row.ok ? '#16243a' : '#9aa4b2';
       ctx.font = '700 27px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -769,10 +769,26 @@
       ty += 46;
     });
 
-    if (c.capOver > 0) {
-      ctx.fillStyle = '#ac5b46';
+    var TIPS = {
+      pre: '취학 전은 과목과 상관없이 월 단위·주 1회 이상 교습이면 학원비도 인정됩니다.',
+      e12: '초1~2는 예능·체육만 인정되고, 국·영·수 보습학원은 공제되지 않습니다.',
+      e36: '초3부터는 학원비가 빠지고, 학교 수업료·급식비·방과후·체험학습비만 인정됩니다.',
+      mg: '교복비는 연 50만 원, 현장체험학습비는 연 30만 원까지만 인정됩니다.'
+    };
+    var notes = [];
+    if (c.capOver > 0) notes.push({ t: '1명당 연 300만 원 한도 초과분 ' + fmt(c.capOver) + '원은 공제되지 않습니다.', c: '#a9563f' });
+    notes.push({ t: TIPS[stage], c: '#6b5a2a' });
+
+    var boxY = ty + 4, boxH = 34 + 40 * notes.length;
+    if (boxY + boxH <= H - 118) {
+      ctx.fillStyle = '#fdf7ea';
+      roundRect(ctx, 72, boxY, W - 144, boxH, 18); ctx.fill();
+      ctx.strokeStyle = '#efe2c4'; ctx.lineWidth = 2; ctx.stroke();
       ctx.font = '600 21px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      ctx.fillText('※ 1명당 연 300만 원 한도 초과분 ' + fmt(c.capOver) + '원은 공제되지 않습니다.', 72, H - 168);
+      notes.forEach(function (n, i) {
+        ctx.fillStyle = n.c;
+        ctx.fillText(n.t, 96, boxY + 44 + i * 40);
+      });
     }
 
     ctx.fillStyle = '#eef2f8';
