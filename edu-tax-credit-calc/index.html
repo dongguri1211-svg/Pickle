@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자녀 교육비 세액공제 계산기 · 2026년 확대 기준</title>
+<title>자녀 교육비 세액공제 계산기 · 2026년 현행 / 2027년 개정안</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -74,6 +74,50 @@
     font-size: 10.5px; font-style: normal; font-weight: 700;
   }
   .ed-step span { font-weight: 500; color: #8b96a8; }
+
+  /* year toggle */
+  .ed-year {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background: #eef2f8;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .ed-year button {
+    padding: 9px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #4c5a72;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .ed-year button small { display: block; font-size: 9.5px; font-weight: 500; color: #8b96a8; margin-top: 2px; }
+  .ed-year button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #12294d;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .ed-year button[aria-pressed="true"] small { color: #5b7396; }
+  .ed-year-note {
+    margin: 0 0 16px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #f7f9fc;
+    border: 1px solid #e4eaf3;
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #64738a;
+  }
+  .ed-year-note b { color: #33517c; }
+  .ed-year-note.alt { background: #fdf7ea; border-color: #efe2c4; color: #7a6636; }
+  .ed-year-note.alt b { color: #8a6420; }
 
   /* presets */
   .ed-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 16px; }
@@ -316,7 +360,7 @@
 <body>
 <div class="ed-wrap">
   <header class="ed-hero">
-    <span class="ed-badge">소득세법 §59조의4 ③ · 시행령 §118조의6 (2026.1.1. 이후 지출분)</span>
+    <span class="ed-badge" data-role="badge">2026년 세제개편안 반영 · 2027.1.1. 이후 지출분 (개정안 기준)</span>
     <h1>자녀 교육비 세액공제 계산기<br><em>1명당 최대 45만 원</em>, 우리 집은 얼마?</h1>
     <p>자녀 구분과 지난 1년 지출액만 넣으면, 어떤 항목이 인정되고 어디서 잘리는지까지 표로 바로 보여 드려요.</p>
   </header>
@@ -328,7 +372,14 @@
       <button type="button" data-preset="pre"><b>3초 프리셋 ③</b>취학 전 · 어린이집 + 태권도</button>
     </div>
 
-    <div class="ed-step"><i>1</i>자녀 구분 <span>과세기간 종료일(12월 31일) 현재 기준</span></div>
+    <div class="ed-step"><i>1</i>귀속 연도 기준 <span>같은 지출도 연도에 따라 판정이 달라져요</span></div>
+    <div class="ed-year" role="group" aria-label="귀속 연도 기준">
+      <button type="button" data-year="2026" aria-pressed="false">2026년 현행<small>현행 소득세법</small></button>
+      <button type="button" data-year="2027" aria-pressed="true">2027년 개정안<small>2026년 세제개편안</small></button>
+    </div>
+    <p class="ed-year-note alt" data-role="yearNote"></p>
+
+    <div class="ed-step"><i>2</i>자녀 구분 <span>과세기간 종료일(12월 31일) 현재 기준</span></div>
     <div class="ed-seg" role="group" aria-label="자녀 구분">
       <button type="button" data-stage="pre" aria-pressed="false">취학 전<small>유치원·어린이집</small></button>
       <button type="button" data-stage="e12" aria-pressed="true">초1~2학년<small>9세 미만</small></button>
@@ -336,7 +387,7 @@
       <button type="button" data-stage="mg" aria-pressed="false">중·고등학생<small>교복 50만</small></button>
     </div>
 
-    <div class="ed-step"><i>2</i>지난 1년 지출액 <span> 본인 부담분만 (지원금·이용권 제외)</span></div>
+    <div class="ed-step"><i>3</i>지난 1년 지출액 <span> 본인 부담분만 (지원금·이용권 제외)</span></div>
     <div class="ed-grid">
       <div class="ed-card" data-item="school">
         <div class="ed-card-head"><h2>학교·돌봄·방과후</h2><span class="ed-tag" data-tag>전액 인정</span></div>
@@ -415,6 +466,7 @@
       <b>계산 기준</b> · 교육비 인정액의 15%를 산출세액에서 빼고, 취학 전 아동·초·중·고등학생은 <b>1명당 연 300만 원</b> 한도입니다.
       교복비는 중·고등학생만 연 50만 원, 현장체험학습비는 연 30만 원까지이며 모두 300만 원 한도 안에서 합산됩니다.
       초1~2학년은 <b>예능분야 학원·체육시설</b>의 월 단위(주 1회 이상) 교습 수강료만 인정되고, 국·영·수 보습학원과 초3 이상 학원비는 인정되지 않습니다.
+      <span data-role="yearRuleNote"></span>
       지자체 지원금·방과후 이용권으로 결제한 금액은 본인 부담이 아니어서 빠집니다.
       실제 공제액은 소득·세율·기본공제 요건에 따라 달라지므로, 국세청 연말정산 간소화 자료와 교육비 납입증명서로 최종 확인하세요.
       <a href="https://homelivinglab26.tistory.com" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-17
@@ -431,6 +483,21 @@
   var CAP_TRIP = 300000;
   var CAP_UNIFORM = 500000;
   var stage = 'e12';
+  var yearMode = '2027';
+  var YEAR_LABEL = { '2026': '2026년 현행', '2027': '2027년 개정안' };
+  var YEAR_SHORT = { '2026': '2026 현행', '2027': '2027 개정안' };
+  var YEAR_BADGE = {
+    '2026': '소득세법 §59조의4 ③ · 시행령 §118조의6 (2026.1.1. 이후 지출분)',
+    '2027': '2026년 세제개편안 반영 · 2027.1.1. 이후 지출분 (개정안 기준)'
+  };
+  var YEAR_NOTE = {
+    '2026': '2026년 <b>현행</b> 기준이에요. 2026년 1월 1일 이후 지출분에 적용되는 소득세법·시행령으로, <b>취학 전 아동 학원비는 과목과 상관없이</b> 월 단위·주 1회 이상 교습이면 인정됩니다.',
+    '2027': '<b>2027년 귀속 개정안</b> 기준이에요(2026년 세제개편안). 취학 전 아동 학원비는 <b>예능학원(음악·미술·무용)·요건을 갖춘 체육시설</b>만 인정되고, 보습·영어학원은 빠집니다. 최종 공포 법령·시행령 문구와 다를 수 있어요.'
+  };
+  var YEAR_RULE_NOTE = {
+    '2026': '취학 전 아동은 2026년 현행 기준으로 과목과 상관없이 월 단위·주 1회 이상 교습이면 학원비가 인정됩니다.',
+    '2027': '2027년 개정안부터는 취학 전 아동도 <b>예능학원(음악·미술·무용 등)과 요건을 갖춘 체육시설</b>만 인정되고, 보습·외국어 학원은 제외됩니다.'
+  };
   var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/edu-tax-credit-calc/';
 
   var $ = function (sel) { return document.querySelector(sel); };
@@ -448,13 +515,17 @@
   function rules(s) {
     return {
       art: s === 'pre' || s === 'e12',
-      general: s === 'pre',
+      general: s === 'pre' && yearMode === '2026',
       trip: s !== 'pre',
       uniform: s === 'mg'
     };
   }
   function artNote(s) {
-    if (s === 'pre') return '취학 전은 과목과 상관없이 월 단위·주 1회 이상 교습이면 인정돼요.';
+    if (s === 'pre') {
+      return yearMode === '2026'
+        ? '2026년 현행: 취학 전은 과목과 상관없이 월 단위·주 1회 이상 교습이면 인정돼요.'
+        : '2027년 개정안: 취학 전도 <b>예능학원(음악·미술·무용)</b>과 <b>요건을 갖춘 체육시설</b>만 인정되고, 보습·영어학원은 빠져요.';
+    }
     if (s === 'e12') return '초1~2는 <b>예능·체육만</b> 인정, 국·영·수 보습학원은 제외돼요.';
     return '초3부터는 학원·체육시설 수강료가 공제 대상이 아니에요.';
   }
@@ -475,9 +546,15 @@
     push('meal', '급식비', raw.meal, true, raw.meal > 0 ? '전액 인정' : '— 이번엔 0원이에요');
     push('art', '예능·체육 학원·시설', raw.art, r.art,
       !r.art ? '초3 이상 학원비는 제외' : (raw.art > 0 ? '월 단위·주 1회 이상 인정' : '— 이번엔 0원이에요'));
-    push('general', '일반 교과 학원(보습)', raw.general, r.general,
-      !r.general ? (stage === 'e12' ? '초1~2는 예능·체육만 인정' : '학원비는 공제 대상 아님')
-                 : (raw.general > 0 ? '취학 전은 과목 무관 인정' : '— 이번엔 0원이에요'));
+    var generalWhy;
+    if (!r.general) {
+      if (stage === 'pre') generalWhy = yearMode === '2027' ? '2027년 개정안: 취학 전 보습·어학 제외' : '공제 대상 아님';
+      else if (stage === 'e12') generalWhy = '초1~2는 예능·체육만 인정';
+      else generalWhy = '학원비는 공제 대상 아님';
+    } else {
+      generalWhy = raw.general > 0 ? '취학 전은 과목 무관 인정' : '— 이번엔 0원이에요';
+    }
+    push('general', '일반 교과 학원(보습)', raw.general, r.general, generalWhy);
 
     var tripIn = raw.trip, tripOk = r.trip ? Math.min(tripIn, CAP_TRIP) : 0;
     rows.push({
@@ -526,13 +603,21 @@
     document.querySelectorAll('[data-stage]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-stage') === stage));
     });
-    $('[data-role="stageLabel"]').textContent = STAGES[stage];
+    document.querySelectorAll('[data-year]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-year') === yearMode));
+    });
+    var yn = $('[data-role="yearNote"]');
+    yn.innerHTML = YEAR_NOTE[yearMode];
+    yn.className = 'ed-year-note' + (yearMode === '2027' ? ' alt' : '');
+    $('[data-role="badge"]').textContent = YEAR_BADGE[yearMode];
+    $('[data-role="yearRuleNote"]').innerHTML = YEAR_RULE_NOTE[yearMode];
+    $('[data-role="stageLabel"]').textContent = STAGES[stage] + ' · ' + YEAR_LABEL[yearMode];
     var r = rules(stage);
     $('[data-item="academy"]').classList.toggle('off', !r.art);
     $('[data-item="trip"]').classList.toggle('off', !r.trip);
     $('[data-item="uniform"]').classList.toggle('off', !r.uniform);
     var artTag = $('[data-item="academy"] [data-tag]');
-    artTag.textContent = r.art ? (stage === 'pre' ? '과목 무관 인정' : '예능·체육만') : '인정 안 됨';
+    artTag.textContent = r.art ? (stage === 'pre' && yearMode === '2026' ? '과목 무관 인정' : '예능·체육만') : '인정 안 됨';
     artTag.className = 'ed-tag' + (r.art ? '' : ' no');
     var tripTag = $('[data-item="trip"] [data-tag]');
     tripTag.textContent = r.trip ? '연 30만 한도' : '인정 안 됨';
@@ -543,6 +628,7 @@
     $('[data-role="acadHint"]').innerHTML = artNote(stage);
     inputs.uniform.disabled = !r.uniform;
     inputs.trip.disabled = !r.trip;
+    inputs.general.disabled = (stage === 'pre' && yearMode === '2027');
   }
 
   function render() {
@@ -609,6 +695,13 @@
     });
   });
 
+  document.querySelectorAll('[data-year]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      yearMode = b.getAttribute('data-year');
+      render();
+    });
+  });
+
   var PRESETS = {
     e12: { stage: 'e12', fee: 480000, meal: 0, art: 1800000, general: 2400000, trip: 120000, uniform: 0 },
     mg:  { stage: 'mg',  fee: 600000, meal: 480000, art: 0, general: 1000000, trip: 450000, uniform: 320000 },
@@ -649,7 +742,7 @@
 
   function summaryText() {
     var c = window.__lastResult || compute();
-    var lines = ['[자녀 교육비 세액공제 계산 결과]', '· 자녀 구분: ' + STAGES[stage]];
+    var lines = ['[자녀 교육비 세액공제 계산 결과]', '· 귀속 기준: ' + YEAR_LABEL[yearMode], '· 자녀 구분: ' + STAGES[stage]];
     c.rows.forEach(function (row) {
       if (!row.amount) return;
       lines.push('· ' + row.name + ': ' + fmt(row.amount) + '원 → 인정 ' + fmt(row.recognized) + '원 (' + row.why.replace(/<[^>]+>/g, '') + ')');
@@ -658,7 +751,9 @@
     lines.push('· 한도 초과·제외액: ' + fmt(c.outTotal) + '원');
     lines.push('· 예상 세액공제(15%): ' + fmt(c.tax) + '원');
     lines.push('');
-    lines.push('기준: 소득세법 제59조의4 제3항·시행령 제118조의6 (2026.1.1. 이후 지출분)');
+    lines.push(yearMode === '2026'
+      ? '기준: 소득세법 제59조의4 제3항·시행령 제118조의6 (2026.1.1. 이후 지출분) / 취학 전 학원비는 과목 무관 인정'
+      : '기준: 2027년 귀속 개정안(2026년 세제개편안)·현행 소득세법 제59조의4 제3항 (2027.1.1. 이후 지출분, 최종 공포 법령 확인 필요) / 취학 전은 예능학원·적격 체육시설만 인정');
     lines.push('출처: 홈리빙랩 교육비 세액공제 계산기 ' + EMBED_URL);
     return lines.join('\n');
   }
@@ -670,7 +765,8 @@
       out.push([row.name, row.amount, row.recognized, row.why.replace(/<[^>]+>/g, '')].join('\t'));
     });
     out.push(['합계', c.inputSum, c.recognized, c.recognized < c.recogSum ? '300만 원 한도 적용' : '한도 내'].join('\t'));
-    out.push(['예상 세액공제(15%)', '', c.tax, STAGES[stage]].join('\t'));
+    out.push(['예상 세액공제(15%)', '', c.tax, STAGES[stage] + ' · ' + YEAR_LABEL[yearMode]].join('\t'));
+    out.push(['귀속 기준', YEAR_LABEL[yearMode], '', yearMode === '2026' ? '2026.1.1. 이후 지출분' : '2027.1.1. 이후 지출분(개정안)'].join('\t'));
     return out.join('\n');
   }
 
@@ -701,11 +797,15 @@
     ctx.fillStyle = '#f4f6fa'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.10)';
-    roundRect(ctx, 72, 64, 470, 44, 22); ctx.fill();
-    ctx.fillStyle = '#c7d8f6';
+    var badgeText = yearMode === '2026'
+      ? '소득세법 §59조의4 ③ · 시행령 §118조의6'
+      : '2027년 귀속 개정안 · 2026년 세제개편안 기준';
     ctx.font = '600 22px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText('소득세법 §59조의4 ③ · 시행령 §118조의6', 96, 93);
+    var badgeW = Math.max(470, Math.ceil(ctx.measureText(badgeText).width) + 48);
+    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    roundRect(ctx, 72, 64, badgeW, 44, 22); ctx.fill();
+    ctx.fillStyle = '#c7d8f6';
+    ctx.fillText(badgeText, 96, 93);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 54px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -715,13 +815,15 @@
     ctx.fillText('최대 45만 원', 72, 272);
     ctx.fillStyle = '#b7c6e0';
     ctx.font = '500 26px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText('2026년 1월 1일 이후 지출분 · 1명당 연 300만 원 한도의 15%', 72, 330);
+    ctx.fillText((yearMode === '2026' ? '2026년 1월 1일 이후 지출분' : '2027년 1월 1일 이후 지출분') + ' · 1명당 연 300만 원 한도의 15%', 72, 330);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    roundRect(ctx, 72, 362, 260, 40, 20); ctx.fill();
-    ctx.fillStyle = '#ffffff';
+    var chipText = STAGES[stage] + ' · ' + YEAR_SHORT[yearMode];
     ctx.font = '700 22px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText(STAGES[stage], 96, 389);
+    var chipW = Math.ceil(ctx.measureText(chipText).width) + 48;
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    roundRect(ctx, 72, 362, chipW, 40, 20); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(chipText, 96, 389);
 
     var cards = [
       { label: '인정 교육비 합계', value: fmt(c.recognized) + '원', color: '#1c3a63' },
@@ -770,14 +872,16 @@
     });
 
     var TIPS = {
-      pre: '취학 전은 과목과 상관없이 월 단위·주 1회 이상 교습이면 학원비도 인정됩니다.',
+      pre2026: '취학 전은 과목과 상관없이 월 단위·주 1회 이상 교습이면 학원비도 인정됩니다.',
+      pre2027: '2027년 개정안부터 취학 전도 예능학원(음악·미술·무용)과 적격 체육시설만 인정됩니다.',
       e12: '초1~2는 예능·체육만 인정되고, 국·영·수 보습학원은 공제되지 않습니다.',
       e36: '초3부터는 학원비가 빠지고, 학교 수업료·급식비·방과후·체험학습비만 인정됩니다.',
       mg: '교복비는 연 50만 원, 현장체험학습비는 연 30만 원까지만 인정됩니다.'
     };
+    var tip = stage === 'pre' ? (yearMode === '2026' ? TIPS.pre2026 : TIPS.pre2027) : TIPS[stage];
     var notes = [];
     if (c.capOver > 0) notes.push({ t: '1명당 연 300만 원 한도 초과분 ' + fmt(c.capOver) + '원은 공제되지 않습니다.', c: '#a9563f' });
-    notes.push({ t: TIPS[stage], c: '#6b5a2a' });
+    notes.push({ t: tip, c: '#6b5a2a' });
 
     var boxY = ty + 4, boxH = 34 + 40 * notes.length;
     if (boxY + boxH <= H - 118) {
@@ -798,14 +902,14 @@
     ctx.fillText('홈리빙랩 교육비 세액공제 계산기', 72, H - 62);
     ctx.fillStyle = '#8b96a8';
     ctx.font = '500 20px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    ctx.fillText('homelivinglab26.tistory.com · 기준일 2026-12-17', 72, H - 32);
+    ctx.fillText('homelivinglab26.tistory.com · 기준일 2026-12-17 · ' + YEAR_LABEL[yearMode], 72, H - 32);
 
     cv.toBlob(function (blob) {
       if (!blob) { toast('PNG 저장에 실패했어요. 브라우저를 바꿔 보세요.'); return; }
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = '교육비세액공제_' + STAGES[stage].replace(/[~·]/g, '') + '_' + fmt(c.tax).replace(/,/g, '') + '원.png';
+      a.download = '교육비세액공제_' + (yearMode === '2026' ? '2026현행' : '2027개정안') + '_' + STAGES[stage].replace(/[~·]/g, '') + '_' + fmt(c.tax).replace(/,/g, '') + '원.png';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       toast('PNG 카드를 저장했어요.');
