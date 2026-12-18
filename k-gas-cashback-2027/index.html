@@ -559,7 +559,11 @@
     if (Math.abs(r - Math.round(r)) < 1e-9) return Math.round(r).toLocaleString('ko-KR');
     return r.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
-  function fmtRate(r) { return (Math.round(r * 10) / 10).toFixed(1); }
+  function fmtRate(r) {
+    var r1 = Math.round(r * 10) / 10;
+    if (Math.abs(r - r1) < 1e-9) return r1.toFixed(1);
+    return String(Math.round(r * 100) / 100);
+  }
   function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR'); }
 
   function thresholds() {
