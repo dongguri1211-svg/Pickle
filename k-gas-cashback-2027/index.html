@@ -409,6 +409,8 @@
     table.kg-tb td:first-child { font-weight: 700; font-size: 12px; }
     table.kg-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #94a79e; font-weight: 500; }
     table.kg-tb td:nth-child(2) { white-space: normal; }
+    table.kg-tb tr:not(.now) td:last-child { display: none; }
+    table.kg-tb tr.now td:last-child { display: block; }
   }
 </style>
 </head>
