@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도시가스 절약 캐시백 계산기 · K-가스 2026~2027 동절기</title>
+<meta name="description" content="전년도와 이번 동절기 도시가스 사용량(㎥)을 넣으면 절감률과 K-가스 도시가스 절약 캐시백 예상 환급액을 바로 계산합니다.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #edf3ef;
+    color: #16302a;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kg-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d8e4dd;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(15, 51, 41, 0.10);
+  }
+
+  /* ---------- hero ---------- */
+  .kg-hero {
+    position: relative;
+    padding: 24px 24px 22px;
+    background:
+      radial-gradient(120% 150% at 100% 0%, rgba(255, 205, 110, 0.26) 0%, rgba(255, 205, 110, 0) 55%),
+      linear-gradient(160deg, #0b2823 0%, #113c33 52%, #175043 100%);
+    color: #ffffff;
+  }
+  .kg-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    color: #c9e6d9;
+  }
+  .kg-hero h1 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .kg-hero h1 em { font-style: normal; color: #ffd66b; }
+  .kg-hero p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b9d5c8;
+  }
+  .kg-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .kg-hero-tags span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #d9efe4;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* ---------- body ---------- */
+  .kg-body { padding: 18px 20px 20px; }
+
+  .kg-step {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 16px 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2f4a42;
+    letter-spacing: -0.1px;
+  }
+  .kg-step:first-of-type { margin-top: 12px; }
+  .kg-step i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #14483c; color: #ffffff;
+    font-size: 10.5px; font-style: normal; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .kg-step span { font-weight: 500; color: #7f948b; }
+
+  /* presets */
+  .kg-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .kg-presets button {
+    padding: 9px 8px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #1f4a3e;
+    background: #f2f8f5;
+    border: 1px dashed #bcd8cc;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .kg-presets button:hover { background: #e6f2ec; border-color: #84b7a3; }
+  .kg-presets button:active { transform: translateY(1px); }
+  .kg-presets button b { display: block; font-size: 10px; font-weight: 600; color: #748d83; margin-bottom: 2px; }
+
+  /* inputs */
+  .kg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .kg-card {
+    display: block;
+    border: 1px solid #dce8e1;
+    border-radius: 13px;
+    background: #fafdfb;
+    padding: 12px 12px 11px;
+  }
+  .kg-card-head { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
+  .kg-card-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #1c4036; letter-spacing: -0.2px; }
+  .kg-tag {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+    background: #e6f4ec; color: #236a4c;
+    white-space: nowrap;
+  }
+  .kg-tag.alt { background: #e6eff8; color: #2a5b8a; }
+  .kg-field span { display: block; font-size: 10.5px; line-height: 1.35; color: #74877f; margin-bottom: 4px; }
+  .kg-unit { position: relative; }
+  .kg-unit input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 27px 8px 9px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #12382f;
+    text-align: right;
+    background: #ffffff;
+    border: 1px solid #d3e1da;
+    border-radius: 9px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .kg-unit input::placeholder { color: #b3c4bc; font-weight: 500; }
+  .kg-unit input:focus { border-color: #2b7a63; box-shadow: 0 0 0 3px rgba(43, 122, 99, 0.13); }
+  .kg-unit::after {
+    content: "㎥";
+    position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+    font-size: 11px; color: #8aa096; pointer-events: none;
+  }
+
+  /* live strip */
+  .kg-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+  .kg-live div {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    padding: 7px 10px;
+    background: #f4f8f6;
+    border: 1px solid #e2ece6;
+    border-radius: 10px;
+  }
+  .kg-live span { font-size: 10.5px; color: #7b9087; white-space: nowrap; }
+  .kg-live b { font-size: 13px; font-weight: 700; letter-spacing: -0.3px; color: #143c32; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kg-live b.zero { color: #9aa9a2; }
+  .kg-live b.bad { color: #b0502f; }
+
+  /* temperature toggle */
+  .kg-switchrow {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 13px;
+    border: 1px solid #dce8e1;
+    border-radius: 13px;
+    background: #fafdfb;
+  }
+  .kg-switchtext { min-width: 0; flex: 1 1 auto; }
+  .kg-switchtext b { display: block; font-size: 12.5px; color: #1c4036; letter-spacing: -0.2px; }
+  .kg-switchtext span { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.45; color: #7b9087; }
+  .kg-switch {
+    flex: 0 0 auto;
+    position: relative;
+    width: 46px; height: 26px;
+    padding: 0;
+    border: 0; border-radius: 999px;
+    background: #cfdcd5;
+    cursor: pointer;
+    transition: background .18s ease;
+  }
+  .kg-switch::after {
+    content: "";
+    position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 45, 38, 0.25);
+    transition: transform .18s ease;
+  }
+  .kg-switch[aria-checked="true"] { background: #1f6b57; }
+  .kg-switch[aria-checked="true"]::after { transform: translateX(20px); }
+  .kg-switch:focus-visible { outline: 2px solid #2b7a63; outline-offset: 2px; }
+  .kg-toggle-note {
+    margin: 8px 2px 0;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #f5f9f7;
+    border: 1px solid #e1ece6;
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #5f766d;
+  }
+  .kg-toggle-note b { color: #1f5a48; }
+  .kg-toggle-note.on { background: #fdf6e6; border-color: #efdfb9; color: #7a6432; }
+  .kg-toggle-note.on b { color: #145642; }
+
+  /* checklist */
+  .kg-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kg-check {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 10px 11px;
+    border: 1px solid #dfe9e4;
+    border-radius: 11px;
+    background: #fbfdfc;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .kg-check input {
+    flex: 0 0 auto;
+    appearance: none; -webkit-appearance: none;
+    width: 18px; height: 18px;
+    margin: 1px 0 0;
+    border: 1.5px solid #b9cbc3;
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+    position: relative;
+  }
+  .kg-check input:checked { background: #b0502f; border-color: #b0502f; }
+  .kg-check input:checked::after {
+    content: "";
+    position: absolute; left: 5px; top: 1px;
+    width: 5px; height: 10px;
+    border: solid #ffffff; border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+  }
+  .kg-check input:focus-visible { outline: 2px solid #2b7a63; outline-offset: 2px; }
+  .kg-checktext { min-width: 0; }
+  .kg-checktext b { display: block; font-size: 11.5px; line-height: 1.4; color: #24453b; letter-spacing: -0.1px; }
+  .kg-checktext small { display: block; margin-top: 2px; font-size: 10px; line-height: 1.45; color: #82958c; }
+  .kg-check.on { border-color: #efc3ae; background: #fdf3ed; }
+  .kg-check.on .kg-checktext b { color: #a14423; }
+
+  .kg-warn {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .kg-warn b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .kg-warn[hidden] { display: none; }
+
+  /* result */
+  .kg-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0d3029 0%, #17503f 100%);
+    color: #ffffff;
+  }
+  .kg-result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 10px; }
+  .kg-result-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #cfe6db; letter-spacing: -0.2px; }
+  .kg-status {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe3a1;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    white-space: nowrap;
+  }
+  .kg-status.miss { color: #c4d3cc; }
+  .kg-status.warn { background: #b0502f; border-color: #c7623f; color: #ffffff; }
+  .kg-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kg-sum div {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .kg-sum span { display: block; font-size: 10px; line-height: 1.35; color: #a9c9bc; margin-bottom: 4px; }
+  .kg-sum strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.6px; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .kg-sum strong em { font-style: normal; font-size: 10.5px; font-weight: 600; color: #a9c9bc; margin-left: 2px; }
+  .kg-sum .hi strong { color: #ffd66b; }
+  .kg-sum .hi span { color: #e6d097; }
+  .kg-result.warned .kg-sum .hi strong { color: #ffb38f; }
+  .kg-break { margin: 11px 0 0; font-size: 11px; line-height: 1.6; color: #b8d2c6; }
+  .kg-break b { color: #ffffff; font-weight: 600; }
+  .kg-break .warn { color: #ffc09c; }
+
+  /* tier table */
+  .kg-table-wrap { margin-top: 15px; }
+  .kg-table-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .kg-table-title b { font-size: 12px; font-weight: 700; color: #2f4a42; }
+  .kg-table-title span { font-size: 10px; color: #85998f; }
+  table.kg-tb { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.kg-tb th, table.kg-tb td { padding: 8px 7px; border-bottom: 1px solid #e8efeb; text-align: left; vertical-align: middle; }
+  table.kg-tb th { font-size: 10.5px; font-weight: 600; color: #7f948b; background: #f6faf8; white-space: nowrap; }
+  table.kg-tb th:last-child, table.kg-tb td:last-child { text-align: center; }
+  table.kg-tb td { color: #26453c; }
+  table.kg-tb td:nth-child(2) { font-weight: 600; white-space: nowrap; }
+  table.kg-tb tr.now td { background: #eef8f2; color: #14523f; font-weight: 700; }
+  table.kg-tb tr.now td:first-child { box-shadow: inset 3px 0 0 #2b7a63; }
+  table.kg-tb .mark { font-size: 10.5px; font-weight: 700; color: #1f6b57; }
+
+  /* actions */
+  .kg-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 7px; margin-top: 14px; }
+  .kg-actions button {
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f4a3e;
+    background: #ffffff;
+    border: 1px solid #cddfd7;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .kg-actions button:hover { background: #f1f8f4; border-color: #8fbca9; }
+  .kg-actions button:active { transform: translateY(1px); }
+  .kg-actions button.primary { background: #145240; border-color: #145240; color: #ffffff; }
+  .kg-actions button.primary:hover { background: #1b6650; border-color: #1b6650; }
+
+  .kg-embed { margin-top: 9px; }
+  .kg-embed[hidden] { display: none; }
+  .kg-embed textarea {
+    width: 100%;
+    height: 76px;
+    padding: 9px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #2e4a40;
+    background: #f6faf8;
+    border: 1px solid #d8e6df;
+    border-radius: 9px;
+    resize: vertical;
+  }
+  .kg-toast {
+    margin-top: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #e4f3ea;
+    color: #1d6645;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .kg-toast.err { background: #fdece4; color: #9c4222; }
+  .kg-toast[hidden] { display: none; }
+
+  .kg-note {
+    margin: 13px 2px 0;
+    padding-top: 11px;
+    border-top: 1px dashed #dce8e2;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #7f948b;
+  }
+  .kg-note b { color: #53695f; }
+  .kg-note a { color: #1f6b57; text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .kg-wrap { border-radius: 16px; }
+    .kg-hero { padding: 20px 17px 18px; }
+    .kg-hero h1 { font-size: 18.5px; }
+    .kg-hero p { font-size: 12px; }
+    .kg-body { padding: 15px 14px 17px; }
+    .kg-presets { grid-template-columns: 1fr; gap: 6px; }
+    .kg-presets button { display: flex; align-items: center; gap: 7px; text-align: left; padding: 8px 10px; }
+    .kg-presets button b { display: inline; margin: 0; font-size: 10px; white-space: nowrap; }
+    .kg-grid { grid-template-columns: 1fr; }
+    .kg-live div { flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 9px; }
+    .kg-checks { grid-template-columns: 1fr; }
+    .kg-sum { grid-template-columns: 1fr; gap: 6px; }
+    .kg-sum div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 11px; }
+    .kg-sum span { margin: 0; }
+    .kg-sum strong { font-size: 15px; }
+    .kg-actions { grid-template-columns: 1fr; }
+    table.kg-tb { display: block; }
+    table.kg-tb thead { display: none; }
+    table.kg-tb tbody, table.kg-tb tr, table.kg-tb td { display: block; }
+    table.kg-tb tr { position: relative; padding: 8px 9px; border-bottom: 1px solid #e8efeb; }
+    table.kg-tb tr.now { border-radius: 9px; border-bottom-color: transparent; }
+    table.kg-tb tr.now td:first-child { box-shadow: none; }
+    table.kg-tb td { padding: 1px 0; border: 0; text-align: left !important; font-size: 11.5px; }
+    table.kg-tb td:first-child { font-weight: 700; font-size: 12px; }
+    table.kg-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #94a79e; font-weight: 500; }
+    table.kg-tb td:nth-child(2) { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="kg-wrap">
+  <header class="kg-hero">
+    <span class="kg-badge">2026~2027 동절기 · 사용기간 2026.12 ~ 2027.3</span>
+    <h1>도시가스 절약 캐시백 계산기<br><em>K-가스</em> 예상 환급액, 우리 집은 얼마?</h1>
+    <p>전년도와 이번 동절기 도시가스 사용량(㎥)을 넣으면 절감률과 예상 캐시백을 바로 계산해요. 3% 이상 줄이면 구간별 단가로 돌려받고, 최대 30%까지 인정돼요.</p>
+    <div class="kg-hero-tags">
+      <span>3% 이상부터 지급</span>
+      <span>최대 30% 한도</span>
+      <span>10원 단위 절사</span>
+      <span>신청 2027.3까지</span>
+    </div>
+  </header>
+
+  <div class="kg-body">
+    <div class="kg-presets">
+      <button type="button" data-preset="official"><b>공식 예시</b>400 → 340㎥</button>
+      <button type="button" data-preset="twenty"><b>20% 절감</b>1,000 → 800㎥</button>
+      <button type="button" data-preset="cap"><b>30% 한도</b>1,000 → 600㎥</button>
+    </div>
+
+    <div class="kg-step"><i>1</i>동절기 도시가스 사용량 <span>12월~3월 고지서의 부피(㎥) 합계</span></div>
+    <div class="kg-grid">
+      <div class="kg-card">
+        <div class="kg-card-head"><h2>전년도 동절기</h2><span class="kg-tag">비교기간</span></div>
+        <label class="kg-field"><span>2025년 12월 ~ 2026년 3월 사용량</span>
+          <div class="kg-unit"><input type="text" inputmode="decimal" autocomplete="off" value="1,000" placeholder="예: 400" data-f="base" aria-label="전년도 동절기 도시가스 사용량"></div>
+        </label>
+      </div>
+      <div class="kg-card">
+        <div class="kg-card-head"><h2>이번 동절기</h2><span class="kg-tag alt">예상 또는 실제</span></div>
+        <label class="kg-field"><span>2026년 12월 ~ 2027년 3월 사용량</span>
+          <div class="kg-unit"><input type="text" inputmode="decimal" autocomplete="off" value="800" placeholder="예: 340" data-f="used" aria-label="이번 동절기 도시가스 사용량"></div>
+        </label>
+      </div>
+    </div>
+    <div class="kg-live" aria-live="polite">
+      <div><span>절감량</span><b data-role="liveSaved">200㎥</b></div>
+      <div><span>절감률</span><b data-role="liveRate">20.0%</b></div>
+      <div><span>현재 구간</span><b data-role="liveTier">200원/㎥</b></div>
+    </div>
+
+    <div class="kg-step"><i>2</i>기온 보정 계수 시뮬레이터 <span>따뜻한 겨울엔 지급 기준이 올라가요</span></div>
+    <div class="kg-switchrow">
+      <div class="kg-switchtext">
+        <b>평균기온 +1°C 상승 시나리오로 계산</b>
+        <span>자연감소 5%p를 반영해 지급 기준을 3→8% · 10→15% · 20→25%로 올려요</span>
+      </div>
+      <button type="button" class="kg-switch" role="switch" aria-checked="false" aria-label="기온 보정 계수 시뮬레이터" data-role="tempToggle"></button>
+    </div>
+    <p class="kg-toggle-note" data-role="tempNote">지금은 보정 전 기준(<b>3% · 10% · 20%</b>)으로 계산해요. 실제 사업에서는 17개 시·도 평균기온 차이로 산정한 지역별 보정계수가 적용돼 최저 지급 기준이 올라갈 수 있어요.</p>
+
+    <div class="kg-step"><i>3</i>제외 대상 자가 점검 <span>하나라도 해당되면 지급 대상에서 빠질 수 있어요</span></div>
+    <div class="kg-checks">
+      <label class="kg-check"><input type="checkbox" data-chk="id"><span class="kg-checktext"><b>전출입 · 고객식별번호 변경</b><small>이사·명의 변경으로 번호가 바뀌어 전년 사용량과 비교가 안 돼요</small></span></label>
+      <label class="kg-check"><input type="checkbox" data-chk="cook"><span class="kg-checktext"><b>취사용 단독 · 비난방용</b><small>주택난방용이 아닌 요금제(취사용만·산업용 등)는 대상이 아니에요</small></span></label>
+      <label class="kg-check"><input type="checkbox" data-chk="central"><span class="kg-checktext"><b>중앙난방 개별신청</b><small>중앙난방은 개인 신청 불가, 관리사무소·입주자대표회의 단체가입이에요</small></span></label>
+      <label class="kg-check"><input type="checkbox" data-chk="name"><span class="kg-checktext"><b>계약자 명의 상이 · 동의서 미제출</b><small>신청자와 계약자 명의가 다르면 제3자 지급 동의서 등이 필요해요</small></span></label>
+    </div>
+    <div class="kg-warn" data-role="checkWarn" hidden></div>
+
+    <div class="kg-result" data-role="resultCard">
+      <div class="kg-result-head">
+        <h2>예상 캐시백</h2>
+        <span class="kg-status" data-role="statusChip">–</span>
+      </div>
+      <div class="kg-sum">
+        <div><span>절감량</span><strong data-role="rSaved">200<em>㎥</em></strong></div>
+        <div><span data-role="rRateLabel">절감률</span><strong data-role="rRate">20.0<em>%</em></strong></div>
+        <div class="hi"><span>예상 캐시백</span><strong data-role="rAmount">40,000<em>원</em></strong></div>
+      </div>
+      <p class="kg-break" data-role="breakdown"></p>
+    </div>
+
+    <div class="kg-table-wrap">
+      <p class="kg-table-title"><b>구간별 지급단가</b><span data-role="tierBasis">기본 기준 (기온 보정 전)</span></p>
+      <table class="kg-tb">
+        <thead>
+          <tr><th data-role="colRate">절감률</th><th>지급단가</th><th>내 구간</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="0"><td data-l="구간"><span data-role="r0">3% 미만</span></td><td data-l="단가">0원 (대상 미달)</td><td data-l="지금"><span class="mark" data-role="c0"></span></td></tr>
+          <tr data-row="1"><td data-l="구간"><span data-role="r1">3% 이상 ~ 10% 미만</span></td><td data-l="단가">50원/㎥</td><td data-l="지금"><span class="mark" data-role="c1"></span></td></tr>
+          <tr data-row="2"><td data-l="구간"><span data-role="r2">10% 이상 ~ 20% 미만</span></td><td data-l="단가">100원/㎥</td><td data-l="지금"><span class="mark" data-role="c2"></span></td></tr>
+          <tr data-row="3"><td data-l="구간"><span data-role="r3">20% 이상 ~ 30% 이하</span></td><td data-l="단가">200원/㎥</td><td data-l="지금"><span class="mark" data-role="c3"></span></td></tr>
+          <tr data-row="4"><td data-l="구간"><span data-role="r4">30% 초과 절감분</span></td><td data-l="단가">30% 한도까지만 인정</td><td data-l="지금"><span class="mark" data-role="c4"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="kg-actions">
+      <button type="button" class="primary" data-act="copy">결과 복사</button>
+      <button type="button" data-act="embed">퍼가기 코드</button>
+    </div>
+    <div class="kg-embed" hidden>
+      <textarea readonly data-role="embedCode" aria-label="퍼가기 코드"></textarea>
+    </div>
+    <div class="kg-toast" role="status" aria-live="polite" data-role="toast" hidden></div>
+
+    <p class="kg-note">
+      <b>계산 기준</b> · 2026~2027 동절기 도시가스절약캐시백(K-가스, 사용기간 2026.12~2027.3) 안내 기준이에요.
+      절감률 = (전년 사용량 − 이번 사용량) ÷ 전년 사용량 × 100, 캐시백 = 인정 절감량(㎥) × 구간 단가.
+      <b>30%를 넘는 절감분은 30% 한도</b>까지만 인정하고, 지급액은 <b>10원 단위로 절사</b>해요.
+      기온 보정계수는 평균기온 1°C 상승 시 자연감소 5%p를 반영해 최저 지급 기준 3→8%, 단가 기준 10/20→15/25%로 올려요(지역별 실제 계수는 17개 시·도 평균기온 차이로 산정).
+      비교기간·절감기간 중 사용량이 0이거나 조회되지 않는 달이 있으면 지급 대상에서 제외돼요.
+      기존 가입자는 자동 참여, 신규 가입자는 2027년 3월까지 <a href="https://k-gascashback.or.kr" target="_blank" rel="noopener">k-gascashback.or.kr</a>에서 신청하면 돼요(문의 1522-2011).
+      실제 지급액과 지역별 보정계수는 공식 산정 결과에 따라 달라질 수 있어요.
+      <a href="https://homelivinglab26.tistory.com" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-18
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/k-gas-cashback-2027/';
+  var TEMP_SHIFT = 5;
+  var CAP_RATE = 30;
+
+  var baseInput = document.querySelector('[data-f="base"]');
+  var usedInput = document.querySelector('[data-f="used"]');
+  var tempBtn = document.querySelector('[data-role="tempToggle"]');
+  var checkInputs = Array.prototype.slice.call(document.querySelectorAll('[data-chk]'));
+  var tempOn = false;
+
+  var CHECK_INFO = {
+    id:      { label: '전출입·고객식별번호 변경' },
+    cook:    { label: '취사용 단독·비난방용' },
+    central: { label: '중앙난방 개별신청' },
+    name:    { label: '계약자 명의 상이·동의서 미제출' }
+  };
+
+  var NOTE_OFF = '지금은 보정 전 기준(<b>3% · 10% · 20%</b>)으로 계산해요. 실제 사업에서는 17개 시·도 평균기온 차이로 산정한 지역별 보정계수가 적용돼 최저 지급 기준이 올라갈 수 있어요.';
+  var NOTE_ON = '기온 보정을 켰어요: 평균기온이 1°C 올랐다고 보고 절감률에서 <b>5%p</b>를 빼서 계산해요. 최소 지급 기준 <b>3%→8%</b>, 구간 기준 <b>10%→15%</b>, <b>20%→25%</b>. 실제 보정계수는 지역마다 달라요.';
+
+  function $(sel) { return document.querySelector(sel); }
+  function parseUsage(str) {
+    var s = String(str).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    if (s === '' || s === '.') return null;
+    var v = parseFloat(s);
+    return isFinite(v) && v >= 0 ? v : null;
+  }
+  function fmtInt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtVol(n) {
+    var r = Math.round(n * 10) / 10;
+    if (Math.abs(r - Math.round(r)) < 1e-9) return Math.round(r).toLocaleString('ko-KR');
+    return r.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  function fmtRate(r) { return (Math.round(r * 10) / 10).toFixed(1); }
+  function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR'); }
+
+  function thresholds() {
+    var shift = tempOn ? TEMP_SHIFT : 0;
+    return { min: 3 + shift, t1: 10 + shift, t2: 20 + shift };
+  }
+  function checkedKeys() {
+    return checkInputs.filter(function (c) { return c.checked; })
+      .map(function (c) { return c.getAttribute('data-chk'); });
+  }
+
+  function compute() {
+    var base = parseUsage(baseInput.value);
+    var used = parseUsage(usedInput.value);
+    var th = thresholds();
+    var res = {
+      ready: false, base: base, used: used, temp: tempOn, shift: tempOn ? TEMP_SHIFT : 0, th: th,
+      saved: 0, rate: 0, adjRate: 0, tier: -1, unit: 0,
+      recognized: 0, capVol: 0, rawAmount: 0, amount: 0, capped: false, floorLost: 0,
+      checked: checkedKeys()
+    };
+    if (base === null || used === null || base <= 0) return res;
+    res.ready = true;
+    var savedRaw = base - used;
+    var rate = Math.round((savedRaw / base * 100) * 10000) / 10000;
+    res.saved = Math.round(savedRaw * 10) / 10;
+    res.rate = rate;
+    res.adjRate = Math.round((rate - res.shift) * 10000) / 10000;
+    if (res.adjRate >= th.t2) { res.tier = 3; res.unit = 200; }
+    else if (res.adjRate >= th.t1) { res.tier = 2; res.unit = 100; }
+    else if (res.adjRate >= th.min) { res.tier = 1; res.unit = 50; }
+    else { res.tier = 0; res.unit = 0; }
+    if (res.tier > 0) {
+      var capVol = base * CAP_RATE / 100;
+      res.capVol = Math.round(capVol * 10) / 10;
+      res.recognized = Math.round(Math.min(savedRaw, capVol) * 10) / 10;
+      res.capped = savedRaw > capVol + 1e-9;
+      res.rawAmount = res.recognized * res.unit;
+      res.amount = Math.floor(res.rawAmount / 10 + 1e-9) * 10;
+      res.floorLost = Math.round((res.rawAmount - res.amount) * 100) / 100;
+    }
+    return res;
+  }
+
+  function notifyHeight() {
+    if (typeof window.__kgSendHeight === 'function') {
+      try { window.__kgSendHeight(); } catch (e) {}
+    }
+  }
+
+  function render() {
+    var res = compute();
+    window.__kgResult = res;
+
+    /* checklist visuals */
+    checkInputs.forEach(function (c) { c.parentNode.classList.toggle('on', c.checked); });
+
+    /* toggle + note */
+    tempBtn.setAttribute('aria-checked', String(tempOn));
+    var note = $('[data-role="tempNote"]');
+    note.className = 'kg-toggle-note' + (tempOn ? ' on' : '');
+    note.innerHTML = tempOn ? NOTE_ON : NOTE_OFF;
+
+    /* live strip */
+    var liveSaved = $('[data-role="liveSaved"]');
+    var liveRate = $('[data-role="liveRate"]');
+    var liveTier = $('[data-role="liveTier"]');
+    if (!res.ready) {
+      liveSaved.textContent = '–'; liveSaved.className = 'zero';
+      liveRate.textContent = '–'; liveRate.className = 'zero';
+      liveTier.textContent = '–'; liveTier.className = 'zero';
+    } else {
+      liveSaved.textContent = fmtVol(res.saved) + '㎥';
+      liveSaved.className = res.saved < 0 ? 'bad' : '';
+      liveRate.textContent = fmtRate(res.rate) + '%';
+      liveRate.className = res.rate < 0 ? 'bad' : '';
+      if (res.tier > 0) { liveTier.textContent = res.unit + '원/㎥'; liveTier.className = ''; }
+      else { liveTier.textContent = res.saved < 0 ? '사용량 증가' : '대상 미달'; liveTier.className = 'bad'; }
+    }
+
+    /* result card */
+    var card = $('[data-role="resultCard"]');
+    var chip = $('[data-role="statusChip"]');
+    card.classList.toggle('warned', res.ready && res.checked.length > 0);
+    if (!res.ready) {
+      chip.textContent = '사용량 입력 대기';
+      chip.className = 'kg-status miss';
+      $('[data-role="rSaved"]').innerHTML = '–';
+      $('[data-role="rRate"]').innerHTML = '–';
+      $('[data-role="rAmount"]').innerHTML = '–';
+    } else {
+      $('[data-role="rSaved"]').innerHTML = fmtVol(res.saved) + '<em>㎥</em>';
+      $('[data-role="rRate"]').innerHTML = fmtRate(res.rate) + '<em>%</em>';
+      $('[data-role="rAmount"]').innerHTML = fmtWon(res.amount) + '<em>원</em>';
+      if (res.checked.length) {
+        chip.textContent = '⚠ 제외 대상 위험';
+        chip.className = 'kg-status warn';
+      } else if (res.tier === 0) {
+        chip.textContent = res.saved < 0 ? '사용량 증가' : '대상 미달';
+        chip.className = 'kg-status miss';
+      } else if (res.capped) {
+        chip.textContent = '30% 한도 적용';
+        chip.className = 'kg-status';
+      } else {
+        chip.textContent = res.unit + '원/㎥ 구간';
+        chip.className = 'kg-status';
+      }
+    }
+    var rateLabel = $('[data-role="rRateLabel"]');
+    rateLabel.textContent = (res.ready && res.temp) ? ('절감률 · 보정 후 ' + fmtRate(res.adjRate) + '%') : '절감률';
+
+    /* breakdown */
+    var lines = [];
+    if (!res.ready) {
+      lines.push('전년도와 이번 동절기 사용량을 모두 입력하면 절감량·절감률과 예상 캐시백이 계산돼요.');
+    } else {
+      if (res.saved < 0) {
+        lines.push('지난 겨울보다 <b>' + fmtVol(-res.saved) + '㎥</b> 더 썼어요. 절감률이 ' + fmtRate(res.rate) + '%라 캐시백 대상이 아니에요.');
+      } else {
+        if (res.temp) {
+          lines.push('기온 보정 −5%p: 명목 절감률 <b>' + fmtRate(res.rate) + '%</b> → 보정 절감률 <b>' + fmtRate(res.adjRate) + '%</b>');
+        }
+        if (res.tier === 0) {
+          lines.push('절감률이 최소 지급 기준 <b>' + res.th.min + '%</b>' + (res.temp ? ' (기온 보정 적용)' : '') + '에 못 미쳐 캐시백 대상이 아니에요.');
+        } else if (res.capped) {
+          lines.push(fmtVol(res.saved) + '㎥ 절감 중 30% 한도인 <b>' + fmtVol(res.recognized) + '㎥</b>만 인정 → ' +
+            fmtVol(res.recognized) + '㎥ × ' + res.unit + '원/㎥ = <b>' + fmtWon(res.rawAmount) + '원</b>');
+        } else {
+          lines.push('인정 절감량 <b>' + fmtVol(res.recognized) + '㎥</b> × ' + res.unit + '원/㎥ = <b>' + fmtWon(res.rawAmount) + '원</b>');
+        }
+        if (res.tier > 0 && res.floorLost > 0) {
+          lines.push('10원 단위 절사: ' + fmtWon(res.rawAmount) + '원 → <b>' + fmtWon(res.amount) + '원</b>');
+        }
+      }
+      if (res.checked.length) {
+        lines.push('<span class="warn">⚠ 제외 대상 점검에서 ' + res.checked.length + '개 항목을 체크했어요. 해당되면 캐시백을 받지 못할 수 있어요.</span>');
+      }
+    }
+    $('[data-role="breakdown"]').innerHTML = lines.join('<br>');
+
+    /* warning box */
+    var warn = $('[data-role="checkWarn"]');
+    if (res.checked.length) {
+      var names = res.checked.map(function (k) { return CHECK_INFO[k].label; });
+      warn.innerHTML = '<b>⚠ 지급 대상에서 제외될 수 있어요</b>' + names.join(' · ') +
+        ' 항목을 체크하셨어요. 해당되면 사용량을 줄여도 캐시백을 받지 못할 수 있어요. 가입 정보를 수정하거나 1522-2011로 먼저 확인해 보세요.';
+      warn.hidden = false;
+    } else {
+      warn.hidden = true;
+      warn.innerHTML = '';
+    }
+
+    /* tier table */
+    var labels = [
+      res.th.min + '% 미만',
+      res.th.min + '% 이상 ~ ' + res.th.t1 + '% 미만',
+      res.th.t1 + '% 이상 ~ ' + res.th.t2 + '% 미만',
+      res.th.t2 + '% 이상 ~ 30% 이하',
+      '30% 초과 절감분'
+    ];
+    for (var i = 0; i < 5; i++) {
+      $('[data-role="r' + i + '"]').textContent = labels[i];
+    }
+    $('[data-role="colRate"]').textContent = res.temp ? '보정 후 절감률' : '절감률';
+    $('[data-role="tierBasis"]').textContent = res.temp ? '기온 보정 후 기준 (3→8 · 10→15 · 20→25%)' : '기본 기준 (기온 보정 전)';
+
+    var rows = document.querySelectorAll('.kg-tb tbody tr');
+    for (var r = 0; r < rows.length; r++) {
+      rows[r].classList.remove('now');
+      $('[data-role="c' + r + '"]').textContent = '';
+    }
+    if (res.ready) {
+      var hi = res.tier === 0 ? 0 : res.tier;
+      rows[hi].classList.add('now');
+      $('[data-role="c' + hi + '"]').textContent = '● 현재';
+      if (res.capped) {
+        rows[4].classList.add('now');
+        $('[data-role="c4"]').textContent = '● 한도';
+      }
+    }
+
+    setTimeout(notifyHeight, 0);
+  }
+
+  /* ---------- input formatting ---------- */
+  function reformat(el) {
+    var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var beforeSig = el.value.slice(0, caret).replace(/[^0-9.]/g, '').length;
+    var raw = el.value.replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var dot = raw.indexOf('.');
+    var intPart = dot >= 0 ? raw.slice(0, dot) : raw;
+    var decPart = dot >= 0 ? raw.slice(dot + 1).replace(/\./g, '').slice(0, 1) : null;
+    intPart = intPart.replace(/^0+(?=\d)/, '');
+    var intFmt = intPart ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : (dot >= 0 ? '0' : '');
+    var next = intFmt + (dot >= 0 ? '.' + decPart : '');
+    el.value = next;
+    var target = Math.min(beforeSig, next.replace(/,/g, '').length);
+    var pos = 0, seen = 0;
+    while (pos < next.length && seen < target) {
+      if (next[pos] !== ',') seen++;
+      pos++;
+    }
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+
+  [baseInput, usedInput].forEach(function (el) {
+    el.addEventListener('focus', function () {
+      try { el.select(); } catch (e) {}
+    });
+    el.addEventListener('input', function () {
+      reformat(el);
+      render();
+    });
+    el.addEventListener('blur', function () {
+      reformat(el);
+      render();
+    });
+  });
+
+  tempBtn.addEventListener('click', function () {
+    tempOn = !tempOn;
+    render();
+  });
+
+  checkInputs.forEach(function (c) {
+    c.addEventListener('change', function () { render(); });
+  });
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    official: { base: 400, used: 340 },
+    twenty:   { base: 1000, used: 800 },
+    cap:      { base: 1000, used: 600 }
+  };
+  Array.prototype.slice.call(document.querySelectorAll('[data-preset]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      baseInput.value = fmtInt(p.base);
+      usedInput.value = fmtInt(p.used);
+      tempOn = false;
+      checkInputs.forEach(function (c) { c.checked = false; });
+      render();
+      try { $('[data-role="resultCard"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    });
+  });
+
+  /* ---------- clipboard ---------- */
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) {
+        document.body.removeChild(ta);
+        reject(e);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  var toastTimer = null;
+  function toast(msg, err) {
+    var t = $('[data-role="toast"]');
+    t.textContent = msg;
+    t.className = 'kg-toast' + (err ? ' err' : '');
+    t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; notifyHeight(); }, 2600);
+    notifyHeight();
+  }
+
+  function summaryText() {
+    var res = window.__kgResult || compute();
+    var lines = ['[도시가스 절약 캐시백(K-가스) 계산 결과]'];
+    if (!res.ready) {
+      lines.push('· 사용량을 입력하면 예상 캐시백이 계산돼요.');
+      lines.push('출처: 홈리빙랩 도시가스 절약 캐시백 계산기 ' + EMBED_URL);
+      return lines.join('\n');
+    }
+    lines.push('· 전년도 동절기(12~3월) 사용량: ' + fmtVol(res.base) + '㎥');
+    lines.push('· 이번 동절기 사용량: ' + fmtVol(res.used) + '㎥');
+    lines.push('· 절감량: ' + fmtVol(res.saved) + '㎥ · 절감률: ' + fmtRate(res.rate) + '%');
+    if (res.temp) {
+      lines.push('· 기온 보정: +1°C 상승 시뮬레이션 적용 (−5%p → 보정 절감률 ' + fmtRate(res.adjRate) + '%, 기준 ' + res.th.min + '·' + res.th.t1 + '·' + res.th.t2 + '%)');
+    } else {
+      lines.push('· 기온 보정: 미적용 (기준 3·10·20%)');
+    }
+    if (res.tier === 0) {
+      lines.push('· 판정: 최소 지급 기준(' + res.th.min + '%) 미달 → 캐시백 0원');
+    } else {
+      lines.push('· 적용 구간: ' + res.unit + '원/㎥' + (res.capped ? ' · 30% 한도 적용' : ''));
+      lines.push('· 인정 절감량: ' + fmtVol(res.recognized) + '㎥' + (res.capped ? ' (30% 한도)' : ''));
+      lines.push('· 예상 캐시백: ' + fmtWon(res.amount) + '원' + (res.floorLost > 0 ? ' (10원 단위 절사)' : ''));
+    }
+    if (res.checked.length) {
+      lines.push('· ⚠ 제외 대상 체크: ' + res.checked.map(function (k) { return CHECK_INFO[k].label; }).join(', ') + ' — 지급 대상에서 제외될 수 있어요');
+    } else {
+      lines.push('· 제외 대상 점검: 해당 항목 없음');
+    }
+    lines.push('기준: 2026~2027 동절기 도시가스절약캐시백 · 30% 한도 · 10원 단위 절사 · 기온 1°C 상승 시 5%p 보정');
+    lines.push('출처: 홈리빙랩 도시가스 절약 캐시백 계산기 ' + EMBED_URL);
+    return lines.join('\n');
+  }
+
+  function embedCode() {
+    return '<iframe src="' + EMBED_URL + '" style="width:100%;border:0 !important;overflow:hidden;min-height:1250px" scrolling="no" loading="lazy" title="도시가스 절약 캐시백 계산기 (K-가스)"></iframe>\n' +
+      '<p style="font-size:11px;color:#7f948b;text-align:right;margin:6px 2px 0">계산기 출처: <a href="' + EMBED_URL + '" target="_blank" rel="noopener">홈리빙랩 도시가스 절약 캐시백 계산기</a></p>';
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-act]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var act = b.getAttribute('data-act');
+      if (act === 'copy') {
+        copyText(summaryText()).then(function () {
+          toast('결과를 복사했어요. 카톡·메모에 붙여 넣으세요.');
+        }).catch(function () {
+          toast('복사가 막혔어요. 브라우저가 클립보드를 막은 경우 직접 선택해 복사해 주세요.', true);
+        });
+      } else if (act === 'embed') {
+        var box = document.querySelector('.kg-embed');
+        var code = box.querySelector('[data-role="embedCode"]');
+        code.value = embedCode();
+        box.hidden = !box.hidden;
+        notifyHeight();
+        if (!box.hidden) {
+          try { code.focus(); code.select(); } catch (e) {}
+          copyText(embedCode()).then(function () { toast('퍼가기 코드를 복사했어요.'); }).catch(function () {});
+        }
+      }
+    });
+  });
+
+  render();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__kgSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>

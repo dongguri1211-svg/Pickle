@@ -6,6 +6,7 @@ Embedded calculator widgets for Homeliving Lab (Tistory) and Rest & Posture Lab 
 - `monitor-distance-calc/` — Monitor Height & Viewing Distance Calculator (English)
 - `edu-tax-credit-calc/` — 자녀 교육비 세액공제 계산기 (Korean, 2026 확대 기준)
 - `chair-desk-height-calc/` — Desk, Chair & Footrest Height by Your Height (English, inches)
+- `k-gas-cashback-2027/` — 도시가스 절약 캐시백 계산기 (Korean, 2026~2027 동절기 K-가스)
 
 Served with GitHub Pages:
 
@@ -13,6 +14,7 @@ Served with GitHub Pages:
 - https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
 - https://dongguri1211-svg.github.io/Pickle/edu-tax-credit-calc/
 - https://dongguri1211-svg.github.io/Pickle/chair-desk-height-calc/
+- https://dongguri1211-svg.github.io/Pickle/k-gas-cashback-2027/
 
 Each widget posts its rendered height to the parent page (`calc-widget-resize`), so an
 embedded `<iframe>` can follow the real height on desktop and mobile.
