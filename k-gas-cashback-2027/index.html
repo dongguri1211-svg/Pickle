@@ -588,9 +588,11 @@
     res.saved = Math.round(savedRaw * 10) / 10;
     res.rate = rate;
     res.adjRate = Math.round((rate - res.shift) * 10000) / 10000;
-    if (res.adjRate >= th.t2) { res.tier = 3; res.unit = 200; }
-    else if (res.adjRate >= th.t1) { res.tier = 2; res.unit = 100; }
-    else if (res.adjRate >= th.min) { res.tier = 1; res.unit = 50; }
+    /* 구간 판정은 보정 후 절감률을 기본 기준(3·10·20%)과 비교한다.
+       기온 보정 +1°C는 실제 절감률 기준을 3→8%, 10→15%, 20→25%로 올리는 것과 같다. */
+    if (res.adjRate >= 20) { res.tier = 3; res.unit = 200; }
+    else if (res.adjRate >= 10) { res.tier = 2; res.unit = 100; }
+    else if (res.adjRate >= 3) { res.tier = 1; res.unit = 50; }
     else { res.tier = 0; res.unit = 0; }
     if (res.tier > 0) {
       var capVol = base * CAP_RATE / 100;
@@ -723,8 +725,8 @@
     for (var i = 0; i < 5; i++) {
       $('[data-role="r' + i + '"]').textContent = labels[i];
     }
-    $('[data-role="colRate"]').textContent = res.temp ? '보정 후 절감률' : '절감률';
-    $('[data-role="tierBasis"]').textContent = res.temp ? '기온 보정 후 기준 (3→8 · 10→15 · 20→25%)' : '기본 기준 (기온 보정 전)';
+    $('[data-role="colRate"]').textContent = res.temp ? '절감률 (기온 보정 적용)' : '절감률';
+    $('[data-role="tierBasis"]').textContent = res.temp ? '기온 보정 적용 기준 (3→8 · 10→15 · 20→25%)' : '기본 기준 (기온 보정 전)';
 
     var rows = document.querySelectorAll('.kg-tb tbody tr');
     for (var r = 0; r < rows.length; r++) {
