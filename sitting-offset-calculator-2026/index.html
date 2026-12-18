@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitting Offset Calculator: Daily Moderate Activity &amp; Micro-Break Plan by Sitting Hours</title>
+<meta name="description" content="Enter your daily sitting hours and current activity to get your daily MVPA target (WHO 2020 + Ekelund et al. 2020, 44,370 adults) and a micro-break plan to interrupt long sitting.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero .subtitle {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e3f0f7;
+    line-height: 1.4;
+  }
+  .hero p.desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 660px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .badges .warn-badge {
+    background: rgba(204, 108, 52, 0.34);
+    border-color: rgba(255, 186, 138, 0.62);
+    color: #ffe1cc;
+    font-weight: 700;
+  }
+  .badges span[hidden], .load-alert[hidden], .embedbox[hidden] { display: none !important; }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1.1fr;
+    gap: 12px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field { min-width: 0; }
+  .field > label, .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8d99; white-space: nowrap; }
+  .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+  input[type="range"] {
+    width: 100%;
+    display: block;
+    margin: 9px 0 2px;
+    accent-color: #2f6f8b;
+    cursor: pointer;
+  }
+  .rscale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #8a9ba5;
+    padding: 0 2px;
+  }
+  .field .hint { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: #7f919c; }
+  .segs { display: flex; gap: 5px; }
+  .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 6px 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .segs button:hover { border-color: #7fa9bd; }
+  .segs button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .segs + .hrow { margin-top: 7px; }
+  .hrow + .segs { margin-top: 7px; }
+
+  /* ---------- high load alert ---------- */
+  .load-alert {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin-top: 12px;
+    border: 1px solid #efcdb9;
+    background: #fdf1e8;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #7a4a2d;
+  }
+  .load-alert .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: #c25f2f;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+  .load-alert b { color: #6a3a1e; }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    margin: 16px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    background: #14344e;
+    color: #ffffff;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+    min-width: 0;
+  }
+  .card.amber { border-top-color: #b9854f; }
+  .card.good { border-top-color: #2f7d5b; }
+  .card.bad { border-top-color: #c0563a; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+    overflow-wrap: anywhere;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .card.good .big { color: #1f5f45; }
+  .card.bad .big { color: #9c4324; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; overflow-wrap: anywhere; }
+  .sub b { color: #22495f; }
+
+  /* ---------- progress ---------- */
+  .prog {
+    margin-top: 12px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 11px 13px;
+  }
+  .prog-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3px 10px;
+    font-size: 12px;
+    color: #546975;
+    font-weight: 600;
+  }
+  .prog-head b { color: #12455f; font-weight: 700; }
+  .prog-bar {
+    position: relative;
+    height: 10px;
+    background: #e4edf1;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 5px;
+  }
+  .prog-bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2f6f8b, #4f97b5);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+  .prog-bar.good span { background: linear-gradient(90deg, #2f7d5b, #57a47f); }
+  .prog-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: #8a9ba5; }
+
+  /* ---------- chart ---------- */
+  .diagram {
+    margin-top: 12px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 8px 8px 5px;
+  }
+  .diagram .cap {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #7f919c;
+    margin: 1px 4px 2px;
+  }
+  .diagram svg { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; }
+
+  /* ---------- micro-break plan ---------- */
+  .break-card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #b9854f;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 14px 15px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .break-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .break-main { min-width: 220px; flex: 1 1 260px; }
+  .break-main .k {
+    margin: 0 0 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #a07847;
+  }
+  .break-main .sub b { color: #22495f; }
+  .break-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 1 280px;
+    max-width: 370px;
+  }
+  .break-stats div {
+    background: #f8fbfc;
+    border: 1px solid #e4ecef;
+    border-radius: 10px;
+    padding: 8px 9px;
+    min-width: 0;
+  }
+  .break-stats span {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #8496a0;
+    margin-bottom: 3px;
+  }
+  .break-stats b { font-size: 13px; color: #12455f; font-weight: 700; white-space: nowrap; }
+  .break-plan { margin-top: 11px; font-size: 12.5px; line-height: 1.55; color: #43565e; }
+  .break-plan p { margin: 0 0 5px; }
+  .break-plan b { color: #1c4358; }
+  .break-plan .imp {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8a5a2d;
+    background: #fdf3e9;
+    border: 1px solid #f0dcc6;
+    border-radius: 7px;
+    padding: 4px 8px;
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+  .break-caution {
+    margin-top: 11px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #f4f8fa;
+    border: 1px solid #dbe7ed;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3f5764;
+  }
+  .break-caution svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #b9854f; }
+  .break-caution b { display: block; color: #12455f; }
+  .break-caution span { display: block; font-size: 11.5px; color: #647882; margin-top: 2px; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+    overflow-wrap: anywhere;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check b { color: #1c4358; }
+  .check > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .hero .subtitle { font-size: 12.5px; }
+    .hero p.desc { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 11px; padding: 11px; }
+    .segs button { font-size: 10.5px; padding: 6px 2px; }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    .break-stats { max-width: none; }
+    .break-stats b { font-size: 12px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Sitting offset calculator</p>
+    <h1>Sitting Offset Calculator</h1>
+    <p class="subtitle">Daily moderate activity &amp; micro-break plan by sitting hours</p>
+    <p class="desc">Enter how long you sit each day, the activity you already get, and how often you break. The calculator sets your daily MVPA (moderate-to-vigorous activity) target from your sitting hours, shows the gap, and builds a micro-break plan to interrupt long sitting.</p>
+    <div class="badges">
+      <span>WHO 2020 physical activity guidelines</span>
+      <span>Ekelund et al. 2020 · BJSM</span>
+      <span>44,370 adults · accelerometer meta-analysis</span>
+      <span class="warn-badge" data-role="loadBadge" hidden>High sitting load</span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field">
+        <label class="lbl" for="sit-num">Total daily sitting hours</label>
+        <div class="hrow">
+          <input id="sit-num" type="number" inputmode="decimal" min="2" max="16" step="0.5" value="8" data-role="sitNum" aria-label="Total daily sitting hours">
+          <span class="unit">hrs / day</span>
+        </div>
+        <input id="sit-range" type="range" min="2" max="16" step="0.5" value="8" data-role="sitRange" aria-label="Total daily sitting hours slider">
+        <div class="rscale"><span>2</span><span>4</span><span>10</span><span>16</span></div>
+        <p class="hint">Work + commute + evening screen time</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="act-lbl">Current activity</span>
+        <div class="segs" data-role="modeSeg" role="group" aria-labelledby="act-lbl">
+          <button type="button" data-mode="day" class="on" aria-pressed="true">Per day</button>
+          <button type="button" data-mode="week" aria-pressed="false">Per week</button>
+        </div>
+        <div class="hrow">
+          <input id="act-num" type="number" inputmode="decimal" min="0" step="any" value="0" data-role="actNum" aria-label="Current activity minutes per day">
+          <span class="unit" data-role="actUnit">min / day</span>
+        </div>
+        <div class="segs" data-role="intSeg" role="group" aria-label="Activity intensity">
+          <button type="button" data-int="moderate" class="on" aria-pressed="true">Moderate</button>
+          <button type="button" data-int="vigorous" aria-pressed="false">Vigorous ×2</button>
+        </div>
+        <p class="hint">Moderate = brisk walk, cycling. 1 min vigorous ≈ 2 min moderate</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="brk-lbl">Break frequency while sitting</span>
+        <div class="segs" data-role="brkSeg" role="group" aria-labelledby="brk-lbl">
+          <button type="button" data-brk="30" aria-pressed="false">Every 30 min</button>
+          <button type="button" data-brk="60" class="on" aria-pressed="true">Every 60 min</button>
+          <button type="button" data-brk="rare" aria-pressed="false">Rarely</button>
+        </div>
+        <p class="hint">How often you stand up or walk during long sitting blocks</p>
+      </div>
+    </div>
+
+    <div class="load-alert" data-role="loadAlert" hidden>
+      <span class="tag">HIGH SITTING LOAD</span>
+      <span data-role="loadMsg"></span>
+    </div>
+
+    <div class="section-title"><span class="num">1</span> Daily / Weekly Target MVPA Minutes</div>
+    <div class="cards">
+      <div class="card">
+        <h3>Daily MVPA target</h3>
+        <div class="big" data-role="tDaily">–</div>
+        <div class="sub" data-role="tSub"></div>
+      </div>
+      <div class="card amber">
+        <h3>Your current activity</h3>
+        <div class="big" data-role="cDaily">–</div>
+        <div class="sub" data-role="cSub"></div>
+      </div>
+      <div class="card" data-role="gapCard">
+        <h3>Gap to target</h3>
+        <div class="big" data-role="gDaily">–</div>
+        <div class="sub" data-role="gSub"></div>
+      </div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-head"><span>Weekly MVPA progress</span><b data-role="progLabel">–</b></div>
+      <div class="prog-bar" data-role="progBarWrap"><span data-role="progBar"></span></div>
+      <div class="prog-foot"><span>0</span><span data-role="progTarget"></span></div>
+    </div>
+
+    <div class="diagram">
+      <div class="cap">Daily MVPA target by sitting hours · 22 min/day at 4 h or less → 40 min/day at 10 h or more</div>
+      <svg viewBox="0 0 460 196" role="img" aria-label="Line chart: the daily MVPA target stays at 22 minutes up to 4 hours of sitting, rises linearly to 40 minutes at 10 hours, then stays at 40 minutes. A marker shows your sitting hours and target.">
+        <!-- grid -->
+        <g stroke="#dfe9ee" stroke-width="1">
+          <line x1="40" y1="145.3" x2="446" y2="145.3"></line>
+          <line x1="40" y1="94.4" x2="446" y2="94.4"></line>
+          <line x1="40" y1="30.7" x2="446" y2="30.7"></line>
+        </g>
+        <!-- area under the curve -->
+        <path d="M40 145.3 L98 145.3 L272 30.7 L446 30.7 L446 158 L40 158 Z" fill="#e5f0f5" opacity="0.85"></path>
+        <!-- high sitting load zone (11 h+) -->
+        <rect x="300.7" y="18" width="145.3" height="140" fill="#f9e7da" opacity="0.7"></rect>
+        <text x="443" y="152" text-anchor="end" font-size="9.5" font-weight="700" fill="#b0724b" font-family="sans-serif">high load · 11 h+</text>
+        <!-- axes -->
+        <line x1="40" y1="18" x2="40" y2="158" stroke="#c9d8e0" stroke-width="1"></line>
+        <line x1="40" y1="158" x2="446" y2="158" stroke="#c9d8e0" stroke-width="1"></line>
+        <!-- y labels -->
+        <g font-size="10" fill="#8496a0" font-family="sans-serif" text-anchor="end">
+          <text x="34" y="149">22</text>
+          <text x="34" y="98">30</text>
+          <text x="34" y="34.5">40</text>
+        </g>
+        <text x="4" y="12" font-size="10" fill="#8496a0" font-family="sans-serif">MVPA min/day</text>
+        <text x="446" y="12" font-size="9.5" fill="#8496a0" font-family="sans-serif" text-anchor="end">30–40 min/day at 10 h+</text>
+        <!-- x labels -->
+        <g font-size="10" fill="#8496a0" font-family="sans-serif" text-anchor="middle">
+          <text x="40" y="172">2</text>
+          <text x="98" y="172">4</text>
+          <text x="185" y="172">7</text>
+          <text x="272" y="172">10</text>
+          <text x="330" y="172">12</text>
+          <text x="446" y="172">16</text>
+        </g>
+        <text x="446" y="190" font-size="10" fill="#8496a0" font-family="sans-serif" text-anchor="end">Sitting hours / day</text>
+        <!-- curve -->
+        <polyline points="40,145.3 98,145.3 272,30.7 446,30.7" fill="none" stroke="#2f6f8b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <text x="104" y="139" font-size="9.5" fill="#5d8ba3" font-family="sans-serif">base floor 22</text>
+        <!-- dynamic marker -->
+        <line data-role="markerLine" x1="185" y1="88" x2="185" y2="158" stroke="#b9854f" stroke-width="1.4" stroke-dasharray="3 3"></line>
+        <circle data-role="markerDot" cx="185" cy="88" r="5" fill="#ffffff" stroke="#b9854f" stroke-width="2.5"></circle>
+        <rect data-role="markerRect" x="119" y="56" width="132" height="21" rx="5" fill="#14344e"></rect>
+        <text data-role="markerText" x="185" y="70.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="sans-serif">7 h → 31 min/day</text>
+      </svg>
+    </div>
+
+    <div class="section-title"><span class="num">2</span> Micro-Break Plan for Sitting Interruption</div>
+    <div class="break-card">
+      <div class="break-top">
+        <div class="break-main">
+          <h3 class="k">Recommended breaks today</h3>
+          <div class="big" data-role="brkBig">–</div>
+          <div class="sub" data-role="brkSub"></div>
+        </div>
+        <div class="break-stats">
+          <div><span>Interval</span><b>30–60 min</b></div>
+          <div><span>Each break</span><b>2–5 min</b></div>
+          <div><span>Movement today</span><b data-role="brkMove">–</b></div>
+        </div>
+      </div>
+      <div class="break-plan" data-role="brkDetail"></div>
+      <div class="break-caution">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Standing alone breaks sitting but does not count toward MVPA minutes.</b>
+          <span>A brisk 2–5 minute walk, stair climb, or other purposeful movement can count toward your MVPA; simply standing up interrupts sitting but stays out of the activity total.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-title">Your numbers, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Your result</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="checks" data-role="checks"></div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy Result
+      </button>
+      <button type="button" data-role="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        Reset
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the numbers, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · The WHO 2020 guidelines recommend 150–300 minutes of moderate-intensity activity (or 75–150 minutes of vigorous activity, or an equivalent mix) per week for adults; 1 minute of vigorous activity counts as about 2 moderate-equivalent (MVPA) minutes. Ekelund et al. 2020 (British Journal of Sports Medicine) pooled 44,370 adults with accelerometer-measured activity and found the activity needed to offset sitting rises with sitting time: about 22 minutes a day of moderate activity at 4 hours or less, scaling linearly to 40 minutes a day at 10 hours, with roughly 30–40 minutes a day advised for 10 hours or more. This calculator applies that scale from 2 to 16 sitting hours, flags 11 hours or more as a high sitting load, and builds a micro-break plan at one break per 30–60 minutes of sitting (2–5 minutes of movement each). Standing alone breaks sitting but does not count toward MVPA minutes. General guidance for adults — not medical advice.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var POST_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/sitting-offset-calculator-2026/';
+  var CAUTION = 'Standing alone breaks sitting but does not count toward MVPA minutes.';
+
+  var state = { mode: 'day', intensity: 'moderate', brk: '60', lastValidSit: 8, copy: '' };
+
+  function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmtH(h) { return (Math.round(h * 10) / 10).toFixed(1); }
+  function hShort(h) { var x = Math.round(h * 10) / 10; return Math.abs(x - Math.round(x)) < 0.01 ? String(Math.round(x)) : x.toFixed(1); }
+  function fmtMin(v) {
+    var r = Math.round(v);
+    if (Math.abs(v - r) < 0.05) return String(r);
+    return (Math.round(v * 10) / 10).toFixed(1);
+  }
+  function ceilTiny(v) { return Math.ceil(v - 1e-6); }
+  function ch(h) { return 40 + (h - 2) / 14 * 406; }
+  function cy(t) { return 18 + (42 - t) / 22 * 140; }
+
+  function markSeg(seg, attr, val) {
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute(attr) === val;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function findBtn(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'BUTTON') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function notifyHeight() {
+    clearTimeout(notifyHeight._t);
+    notifyHeight._t = setTimeout(function () {
+      if (window.__socSendHeight) window.__socSendHeight();
+    }, 20);
+  }
+
+  function calc() {
+    var hoursRaw = num(q('sitNum').value);
+    var hours = clamp(Math.round((isFinite(hoursRaw) ? hoursRaw : state.lastValidSit) * 2) / 2, 2, 16);
+
+    var targetDaily = hours <= 4 ? 22 : (hours >= 10 ? 40 : Math.round(22 + ((hours - 4) / 6) * 18));
+    var targetWeekly = targetDaily * 7;
+
+    var actRaw = num(q('actNum').value);
+    var actMax = state.mode === 'day' ? 600 : 4200;
+    var act = clamp(isFinite(actRaw) ? Math.round(actRaw * 10) / 10 : 0, 0, actMax);
+    var vigorous = state.intensity === 'vigorous';
+    var mult = vigorous ? 2 : 1;
+    var currentDaily, currentWeekly;
+    if (state.mode === 'day') { currentDaily = act * mult; currentWeekly = currentDaily * 7; }
+    else { currentWeekly = act * mult; currentDaily = currentWeekly / 7; }
+
+    var met = currentWeekly >= targetWeekly - 1e-9;
+    var surplusWeekly = Math.max(0, currentWeekly - targetWeekly);
+    var gapDaily = Math.max(0, targetDaily - currentDaily);
+    var gapWeekly = Math.max(0, targetWeekly - currentWeekly);
+    var ratio = targetWeekly > 0 ? currentWeekly / targetWeekly : 0;
+    var pctTarget = Math.round(ratio * 100);
+
+    var sittingMin = Math.round(hours * 60);
+    var brkIdeal = Math.floor(sittingMin / 30);
+    var brkMin = Math.floor(sittingMin / 60);
+    var curBrk = state.brk === '30' ? brkIdeal : (state.brk === '60' ? brkMin : 0);
+    var extraIdeal = Math.max(0, brkIdeal - curBrk);
+    var moveLo = brkMin * 2, moveHi = brkIdeal * 5;
+
+    var highLoad = hours >= 11;
+    var veryHigh = hours >= 12;
+
+    /* ---------- high sitting load flag ---------- */
+    var badge = q('loadBadge');
+    badge.hidden = !highLoad;
+    badge.textContent = veryHigh ? 'Very high sitting load · 12 h+' : 'High sitting load · 11 h+';
+    q('loadAlert').hidden = !highLoad;
+    q('loadMsg').innerHTML = veryHigh
+      ? '<b>' + fmtH(hours) + ' h of sitting a day is a very high sitting load.</b> Long sitting time raises health risk even in people who exercise. Cap total sitting where you can, and treat the 40 min/day target as a minimum.'
+      : '<b>' + fmtH(hours) + ' h of sitting a day is a high sitting load.</b> Aim to trim total sitting toward 10 h or less, and break it up every 30–60 min.';
+
+    /* ---------- output 1: daily / weekly MVPA target ---------- */
+    q('tDaily').innerHTML = targetDaily + ' <span class="u">min/day</span>';
+    if (hours <= 4) {
+      q('tSub').innerHTML = '<b>' + targetWeekly + ' min/week</b> · base floor: 22 min/day (about 150 min/week, WHO 2020)';
+    } else if (hours < 10) {
+      q('tSub').innerHTML = '<b>' + targetWeekly + ' min/week</b> · linear 4 h → 10 h scale (22 → 40 min/day) for ' + fmtH(hours) + ' h sitting';
+    } else {
+      q('tSub').innerHTML = '<b>' + targetWeekly + ' min/week</b> · 10 h+ range is 30–40 min/day — target set at the top (40)';
+    }
+
+    q('cDaily').innerHTML = fmtMin(currentDaily) + ' <span class="u">MVPA min/day</span>';
+    if (act <= 0) {
+      q('cSub').innerHTML = 'No activity entered — add brisk walking, cycling, or other moderate minutes above.';
+    } else if (state.mode === 'day') {
+      q('cSub').innerHTML = act + ' min/day ' + (vigorous ? 'vigorous × 2' : 'moderate') + ' = <b>' + fmtMin(currentDaily) + ' MVPA min/day</b> · ' + fmtMin(currentWeekly) + ' min/week (' + pctTarget + '% of target)';
+    } else {
+      q('cSub').innerHTML = act + ' min/week ' + (vigorous ? 'vigorous × 2' : 'moderate') + ' = <b>' + fmtMin(currentWeekly) + ' MVPA min/week</b> · ' + fmtMin(currentDaily) + ' min/day (' + pctTarget + '% of target)';
+    }
+
+    var gapCard = q('gapCard');
+    if (met) {
+      gapCard.className = 'card good';
+      q('gDaily').innerHTML = 'Target met';
+      q('gSub').innerHTML = surplusWeekly >= 0.5
+        ? 'You are <b>+' + fmtMin(surplusWeekly) + ' min/week</b> above the ' + targetWeekly + ' min/week target.'
+        : 'You are right on the <b>' + targetWeekly + ' min/week</b> target.';
+    } else {
+      gapCard.className = 'card bad';
+      q('gDaily').innerHTML = ceilTiny(gapDaily) + ' <span class="u">min/day short</span>';
+      var nWalk = Math.max(1, Math.ceil(gapWeekly / 10 - 1e-6));
+      q('gSub').innerHTML = '<b>' + ceilTiny(gapWeekly) + ' min</b> short this week · about ' + nWalk + ' brisk 10-minute walk' + (nWalk === 1 ? '' : 's') + ' a week closes it';
+    }
+
+    var pctW = Math.min(100, ratio * 100);
+    q('progBar').style.width = pctW.toFixed(1) + '%';
+    q('progBarWrap').className = 'prog-bar' + (met ? ' good' : '');
+    q('progLabel').textContent = fmtMin(currentWeekly) + ' of ' + targetWeekly + ' min/week (' + pctTarget + '%)' + (met ? ' — target met' : '');
+    q('progTarget').textContent = 'Target ' + targetWeekly + ' min/week';
+
+    /* ---------- chart marker ---------- */
+    var mx = ch(hours), my = cy(targetDaily);
+    q('markerLine').setAttribute('x1', mx); q('markerLine').setAttribute('x2', mx);
+    q('markerLine').setAttribute('y1', my); q('markerLine').setAttribute('y2', 158);
+    q('markerDot').setAttribute('cx', mx); q('markerDot').setAttribute('cy', my);
+    var boxW = 132, boxH = 21;
+    var boxX = clamp(mx - boxW / 2, 3, 460 - boxW - 3);
+    var boxY = my < 58 ? my + 14 : my - boxH - 11;
+    q('markerRect').setAttribute('x', boxX); q('markerRect').setAttribute('y', boxY);
+    q('markerRect').setAttribute('width', boxW); q('markerRect').setAttribute('height', boxH);
+    q('markerText').setAttribute('x', boxX + boxW / 2); q('markerText').setAttribute('y', boxY + 14.4);
+    q('markerText').textContent = hShort(hours) + ' h → ' + targetDaily + ' min/day';
+
+    /* ---------- output 2: micro-break plan ---------- */
+    q('brkBig').innerHTML = brkMin + '–' + brkIdeal + ' <span class="u">breaks / day</span>';
+    q('brkSub').innerHTML = 'For <b>' + fmtH(hours) + ' h sitting (' + sittingMin + ' min)</b> — one break per 30–60 min of sitting, 2–5 min of movement each.';
+    q('brkMove').textContent = moveLo + '–' + moveHi + ' min';
+    var brkDetail = q('brkDetail');
+    if (state.brk === '30') {
+      brkDetail.innerHTML = '<p><b>Your habit:</b> every 30 min — about ' + brkIdeal + ' breaks today, the ideal end of the 30–60 min guideline.</p>' +
+        '<span class="imp">No extra breaks needed — keep ' + brkIdeal + ' breaks of 2–5 min of walking or moving.</span>';
+    } else if (state.brk === '60') {
+      brkDetail.innerHTML = '<p><b>Your habit:</b> every 60 min — about ' + brkMin + ' breaks today, which meets the minimum of the 30–60 min guideline.</p>' +
+        '<p><b>Room to improve:</b> switching to every 30 min adds <b>' + extraIdeal + ' more breaks</b> (' + brkIdeal + ' total).</p>' +
+        '<span class="imp">+ ' + extraIdeal + ' breaks/day to reach the ideal (every 30 min)</span>';
+    } else {
+      brkDetail.innerHTML = '<p><b>Your habit:</b> rarely — almost no breaks while sitting, below the 30–60 min guideline.</p>' +
+        '<p><b>Room to improve:</b> add at least <b>' + brkMin + ' breaks today</b> (one per sitting hour); the ideal is ' + brkIdeal + ' (every 30 min).</p>' +
+        '<span class="imp">+ ' + brkMin + ' breaks/day to reach the minimum · + ' + brkIdeal + ' to reach the ideal</span>';
+    }
+
+    /* ---------- table ---------- */
+    var rows = [];
+    rows.push(['Total sitting per day', fmtH(hours) + ' h (' + sittingMin + ' min)', 'Work + commute + evening screen']);
+    rows.push(['Sitting load', veryHigh ? 'Very high (12 h+)' : (highLoad ? 'High (11 h+)' : 'Moderate'), 'High-load warning at 11 h/day']);
+    rows.push(['Daily MVPA target', targetDaily + ' min/day', '22 min base at 4 h or less; +3 min per hour to 10 h; 40 at 10 h+']);
+    rows.push(['Weekly MVPA target', targetWeekly + ' min/week', 'Daily target × 7 · WHO base 150 min/week']);
+    rows.push(['Activity entered', act + ' min/' + (state.mode === 'day' ? 'day' : 'week') + ' · ' + (vigorous ? 'vigorous (×2)' : 'moderate'), '1 min vigorous ≈ 2 min moderate']);
+    rows.push(['Current MVPA', fmtMin(currentDaily) + ' min/day · ' + fmtMin(currentWeekly) + ' min/week', 'Vigorous minutes × 2 = moderate-equivalent']);
+    rows.push(['Gap to target', met ? (surplusWeekly >= 0.5 ? 'Met (+' + fmtMin(surplusWeekly) + ' min/week above)' : 'Met exactly') : ceilTiny(gapDaily) + ' min/day short · ' + ceilTiny(gapWeekly) + ' min/week short', 'Daily target − current MVPA']);
+    rows.push(['Break guideline', 'Every 30–60 min · 2–5 min movement', 'Interrupt long sitting blocks']);
+    rows.push(['Recommended breaks today', brkMin + '–' + brkIdeal + ' breaks', 'Minimum 1 per sitting hour; ideal 2 per hour']);
+    rows.push(['Your break habit', state.brk === '30' ? 'Every 30 min (~' + brkIdeal + ' breaks)' : (state.brk === '60' ? 'Every 60 min (~' + brkMin + ' breaks)' : 'Rarely (almost none)'), state.brk === '30' ? 'Ideal end of the guideline' : (state.brk === '60' ? 'Meets the guideline minimum' : 'Below the guideline')]);
+    rows.push(['Extra breaks to reach ideal', extraIdeal > 0 ? '+' + extraIdeal + ' breaks/day' : '0 — at ideal', 'Every 30 min instead of every 60 min']);
+    rows.push(['Break movement time today', moveLo + '–' + moveHi + ' min', brkMin + '–' + brkIdeal + ' breaks × 2–5 min each']);
+
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr><td>' + r[0] + '</td><td class="val">' + r[1] + '</td><td class="ref">' + r[2] + '</td></tr>';
+    });
+    q('rows').innerHTML = html;
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    if (veryHigh) {
+      checks.push(['warn', 'High sitting load: <b>' + fmtH(hours) + ' h/day</b> is very high. Long sitting is linked with higher health risk even when you exercise — cap total sitting where you can, and treat the 40 min/day target as a minimum.']);
+    } else if (highLoad) {
+      checks.push(['warn', 'High sitting load: <b>' + fmtH(hours) + ' h/day</b>. Aim to trim total sitting toward 10 h or less, and break it up every 30–60 min.']);
+    } else if (hours >= 10) {
+      checks.push(['ok', 'High sitting time: at ' + fmtH(hours) + ' h/day the target is set at <b>40 min/day</b>, the top of the 30–40 min/day range advised for 10 h+ sitting.']);
+    } else {
+      checks.push(['ok', 'Sitting load: <b>' + fmtH(hours) + ' h/day</b> — the MVPA target scales with sitting hours (22 min/day at 4 h or less, up to 40 at 10 h).']);
+    }
+
+    if (met) {
+      checks.push(['ok', 'Target met: <b>' + fmtMin(currentWeekly) + ' MVPA min/week</b> (' + fmtMin(currentDaily) + ' min/day) against a ' + targetWeekly + ' min/week target' + (surplusWeekly >= 0.5 ? ' — ' + fmtMin(surplusWeekly) + ' min above.' : '.') + ' Brisk 2–5 minute movement breaks count when they raise your heart rate.']);
+    } else {
+      var nWalk2 = Math.max(1, Math.ceil(gapWeekly / 10 - 1e-6));
+      checks.push(['warn', 'Short of target by <b>' + ceilTiny(gapDaily) + ' min/day</b> (' + ceilTiny(gapWeekly) + ' min/week). About ' + nWalk2 + ' brisk 10-minute walk' + (nWalk2 === 1 ? '' : 's') + ' a week closes the gap — or split it into 2–5 minute brisk walks between sitting blocks.']);
+    }
+
+    if (state.brk === '30') {
+      checks.push(['ok', 'Break habit: every 30 min — at the ideal end of the 30–60 min guideline (about ' + brkIdeal + ' breaks today).']);
+    } else if (state.brk === '60') {
+      checks.push(['ok', 'Break habit: every 60 min — meets the guideline minimum (about ' + brkMin + ' breaks today). Switching to every 30 min would add ' + extraIdeal + ' more breaks.']);
+    } else {
+      checks.push(['warn', 'Break habit: rarely — below the 30–60 min guideline. Set a timer for at least ' + brkMin + ' breaks today (every hour); the ideal is ' + brkIdeal + ' (every 30 min).']);
+    }
+
+    checks.push(['ok', CAUTION + ' A brisk 2–5 minute walk or stair climb between sitting blocks can count toward your MVPA minutes.']);
+
+    var chHtml = '';
+    checks.forEach(function (c) {
+      chHtml += '<div class="check ' + (c[0] === 'warn' ? 'warn' : '') + '"><span class="tag">' +
+        (c[0] === 'warn' ? 'CHECK' : 'OK') + '</span><span>' + c[1] + '</span></div>';
+    });
+    q('checks').innerHTML = chHtml;
+
+    /* ---------- copy text ---------- */
+    var brkLabel = state.brk === '30' ? 'Every 30 min' : (state.brk === '60' ? 'Every 60 min' : 'Rarely');
+    var brkNoteCopy;
+    if (state.brk === '30') brkNoteCopy = 'Every 30 min — about ' + brkIdeal + ' breaks/day (ideal end of the 30–60 min guideline)';
+    else if (state.brk === '60') brkNoteCopy = 'Every 60 min — about ' + brkMin + ' breaks/day (meets the minimum); +' + extraIdeal + ' more breaks/day reaches the ideal every-30-min schedule';
+    else brkNoteCopy = 'Rarely — almost no breaks/day (below the guideline); add at least ' + brkMin + ' breaks/day, ideal ' + brkIdeal;
+
+    var lines = [];
+    lines.push('Sitting Offset Calculator — Rest & Posture Lab');
+    lines.push('Sitting: ' + fmtH(hours) + ' h/day' + (veryHigh ? ' (very high sitting load)' : (highLoad ? ' (high sitting load)' : '')) + ' · Break habit: ' + brkLabel);
+    lines.push('');
+    lines.push('1) DAILY / WEEKLY MVPA TARGET');
+    lines.push('· Target: ' + targetDaily + ' min/day · ' + targetWeekly + ' min/week' + (hours >= 10 ? ' (10 h+ range: 30–40 min/day)' : (hours <= 4 ? ' (base floor: 22 min/day)' : '')));
+    lines.push('· Current: ' + fmtMin(currentDaily) + ' MVPA min/day · ' + fmtMin(currentWeekly) + ' min/week' + (act > 0 ? ' (from ' + act + ' min/' + (state.mode === 'day' ? 'day' : 'week') + ' ' + (vigorous ? 'vigorous × 2' : 'moderate') + ')' : ' (no activity entered)'));
+    if (met) lines.push('· Status: Target met' + (surplusWeekly >= 0.5 ? ' (+' + fmtMin(surplusWeekly) + ' min/week above target)' : ' (right on target)'));
+    else lines.push('· Status: ' + ceilTiny(gapDaily) + ' min/day short · ' + ceilTiny(gapWeekly) + ' min/week short');
+    lines.push('');
+    lines.push('2) MICRO-BREAK PLAN FOR SITTING INTERRUPTION');
+    lines.push('· Recommended: ' + brkMin + '–' + brkIdeal + ' breaks/day · 2–5 min of walking or moving each');
+    lines.push('· Your habit: ' + brkNoteCopy);
+    lines.push('· ' + CAUTION);
+    lines.push('· A brisk 2–5 minute walk between sitting blocks can count toward MVPA minutes.');
+    lines.push('');
+    lines.push('Basis: WHO 2020 physical activity guidelines; Ekelund et al. 2020, British Journal of Sports Medicine — 44,370 adults, accelerometer meta-analysis.');
+    lines.push(WIDGET_URL);
+    state.copy = lines.join('\n');
+
+    q('embedcode').value = '<iframe src="' + WIDGET_URL + '" title="Sitting Offset Calculator — Rest &amp; Posture Lab" ' +
+      'style="width:100%;border:0 !important;display:block" height="1900" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + POST_URL + '">Rest &amp; Posture Lab</a></p>';
+
+    notifyHeight();
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); notifyHeight(); }, 2200);
+    notifyHeight();
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  q('sitRange').addEventListener('input', function () {
+    q('sitNum').value = this.value;
+    state.lastValidSit = num(this.value);
+    calc();
+  });
+  q('sitNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      var h = clamp(Math.round(v * 2) / 2, 2, 16);
+      state.lastValidSit = h;
+      q('sitRange').value = h;
+    }
+    calc();
+  });
+  q('sitNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastValidSit;
+    var h = clamp(Math.round(v * 2) / 2, 2, 16);
+    this.value = h;
+    q('sitRange').value = h;
+    state.lastValidSit = h;
+    calc();
+  });
+
+  q('actNum').addEventListener('input', calc);
+  q('actNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = 0;
+    var mx = state.mode === 'day' ? 600 : 4200;
+    v = clamp(Math.round(v * 10) / 10, 0, mx);
+    this.value = v;
+    calc();
+  });
+
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    var v = num(q('actNum').value); if (!isFinite(v) || v < 0) v = 0;
+    if (mode === 'week') {
+      v = Math.round(v * 7 * 10) / 10;
+      q('actUnit').textContent = 'min / week';
+      q('actNum').setAttribute('aria-label', 'Current activity minutes per week');
+    } else {
+      v = Math.round(v / 7 * 10) / 10;
+      q('actUnit').textContent = 'min / day';
+      q('actNum').setAttribute('aria-label', 'Current activity minutes per day');
+    }
+    q('actNum').value = v;
+    state.mode = mode;
+    markSeg(q('modeSeg'), 'data-mode', mode);
+    calc();
+  }
+
+  q('modeSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var val = b.getAttribute('data-mode');
+    if (val) setMode(val);
+  });
+  q('intSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var val = b.getAttribute('data-int');
+    if (!val || val === state.intensity) return;
+    state.intensity = val;
+    markSeg(q('intSeg'), 'data-int', val);
+    calc();
+  });
+  q('brkSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var val = b.getAttribute('data-brk');
+    if (!val || val === state.brk) return;
+    state.brk = val;
+    markSeg(q('brkSeg'), 'data-brk', val);
+    calc();
+  });
+
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('reset').addEventListener('click', function () {
+    q('sitNum').value = 8; q('sitRange').value = 8; state.lastValidSit = 8;
+    q('actNum').value = 0;
+    state.mode = 'day'; state.intensity = 'moderate'; state.brk = '60';
+    q('actUnit').textContent = 'min / day';
+    q('actNum').setAttribute('aria-label', 'Current activity minutes per day');
+    markSeg(q('modeSeg'), 'data-mode', 'day');
+    markSeg(q('intSeg'), 'data-int', 'moderate');
+    markSeg(q('brkSeg'), 'data-brk', '60');
+    calc();
+    flash('Reset to defaults');
+  });
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      try { q('embedcode').focus(); q('embedcode').select(); } catch (e) {}
+    }
+    notifyHeight();
+  });
+  q('embedcode').addEventListener('focus', function () { this.select(); });
+
+  calc();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__socSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
