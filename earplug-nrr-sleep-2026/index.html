@@ -891,7 +891,7 @@
       <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
     </div>
 
-    <p class="note"><b>How these numbers are worked out</b> · The NRR printed on an earplug box is a laboratory rating (ANSI S3.19-1974) measured under a perfect fit — it is not the protection you will get in bed. <b>OSHA Appendix B</b> (29 CFR 1910.95) estimates the A-weighted level at your ear as dBA − (NRR − 7); the 7 dB corrects for converting the C-weighted NRR to the A-weighted sound scale. <b>OSHA 50% field derating</b> applies a 50% safety factor: dBA − ((NRR − 7) × 0.5). <b>NIOSH type-based derating</b> (Pub. 96-110 App. A; 1998 criteria, Pub. 98-126) subtracts 50% for formable slow-recovery foam earplugs, 70% for other earplugs (75% in the Pub. 96-110 App. A checklist) and 25% for earmuffs, then applies the same 7 dB correction: dBA − max(0, derated NRR − 7). <b>Dual protection:</b> OSHA credits only +5 dB added to the field-adjusted NRR of the better-rated protector — never the sum of both NRRs. <b>Sleep quietness bands:</b> ≤ 30 dBA Very Quiet · 31–40 dBA Light sleepers may still hear spikes · &gt; 40 dBA Still disruptive — combine with fit/masking. Results are rounded to 0.1 dB. Educational acoustics estimate, not medical advice.</p>
+    <p class="note"><b>How these numbers are worked out</b> · The NRR printed on an earplug box is a laboratory rating (ANSI S3.19-1974) measured under a perfect fit — it is not the protection you will get in bed. <b>OSHA Appendix B</b> (29 CFR 1910.95) estimates the A-weighted level at your ear as dBA − (NRR − 7); the 7 dB corrects for converting the C-weighted NRR to the A-weighted sound scale. <b>OSHA 50% field derating</b> applies a 50% safety factor: dBA − ((NRR − 7) × 0.5). <b>NIOSH type-based derating</b> (Pub. 96-110 App. A; 1998 criteria, Pub. 98-126) subtracts 50% for formable slow-recovery foam earplugs, 70% for other earplugs (75% in the Pub. 96-110 App. A checklist) and 25% for earmuffs, then applies the same 7 dB correction: dBA − max(0, derated NRR − 7). <b>Dual protection:</b> OSHA credits only +5 dB added to the field-adjusted NRR of the better-rated protector — never the sum of both NRRs. <b>Sleep quietness bands:</b> ≤ 30 dBA Very Quiet · 31–40 dBA Light sleepers may still hear spikes · &gt; 40 dBA Still disruptive — combine with fit/masking. Results are rounded to two decimals where needed. Educational acoustics estimate, not medical advice.</p>
   </div>
 </div>
 
@@ -913,7 +913,7 @@
 
   function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-  function fmt1(v) { var r = Math.round(v * 10) / 10; return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1); }
+  function fmt1(v) { var r = Math.round(v * 100) / 100; return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : String(r); }
 
   function band(v) {
     if (v <= 30) return {
