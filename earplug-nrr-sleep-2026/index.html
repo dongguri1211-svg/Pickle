@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Earplug NRR Reality Check (OSHA &amp; NIOSH Derating Calculator)</title>
+<meta name="description" content="A 33 dB NRR label is not 33 dB of quiet. Enter your bedroom noise, earplug NRR and type to compare OSHA Appendix B, OSHA 50% field derating and NIOSH type-based derating side by side, plus a sleep quietness badge.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 8px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(143, 192, 212, 0.16);
+    border: 1px solid rgba(143, 192, 212, 0.48);
+    color: #9fd0e2;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; overflow-wrap: anywhere; }
+  .og-bar a { flex: 0 0 auto; color: #9fd0e2; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero .subtitle {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e3f0f7;
+    line-height: 1.4;
+  }
+  .hero p.desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 660px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .badges .warn-badge {
+    background: rgba(204, 108, 52, 0.34);
+    border-color: rgba(255, 186, 138, 0.62);
+    color: #ffe1cc;
+    font-weight: 700;
+  }
+  .badges span[hidden], .subseg[hidden], .embedbox[hidden] { display: none !important; }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 15px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field { min-width: 0; }
+  .field.span2 { grid-column: 1 / -1; }
+  .field > label, .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8d99; white-space: nowrap; }
+  .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+  input[type="range"] {
+    width: 100%;
+    display: block;
+    margin: 9px 0 2px;
+    accent-color: #2f6f8b;
+    cursor: pointer;
+  }
+  .rscale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #8a9ba5;
+    padding: 0 2px;
+  }
+  .nrow { display: flex; align-items: center; gap: 10px; }
+  .nrow .hrow { flex: 0 0 104px; }
+  .nrow input[type="range"] { flex: 1 1 auto; margin: 0; }
+  .field .hint { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: #7f919c; }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .presets button {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 6px 9px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+    transition: background .15s, border-color .15s;
+  }
+  .presets button b { font-size: 11.5px; font-weight: 700; color: #1c4358; line-height: 1.25; overflow-wrap: anywhere; }
+  .presets button small { font-size: 10px; color: #7f919c; font-weight: 600; }
+  .presets button:hover { border-color: #7fa9bd; }
+  .presets button.on { background: #14344e; border-color: #14344e; }
+  .presets button.on b, .presets button.on small { color: #ffffff; }
+
+  .topt-list { display: flex; flex-direction: column; gap: 6px; }
+  .topt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .topt:hover { border-color: #7fa9bd; }
+  .topt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .topt-body { flex: 1 1 auto; min-width: 0; }
+  .topt-body b { display: block; font-size: 12px; line-height: 1.3; color: #1c4358; font-weight: 700; }
+  .topt-body small { display: block; font-size: 10.5px; line-height: 1.4; color: #7f919c; margin-top: 2px; }
+  .topt-dot { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid #b9cad4; background: #ffffff; }
+  .topt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .topt.on .topt-dot { border-color: #14344e; background: #14344e; box-shadow: inset 0 0 0 3px #ffffff; }
+  .topt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  .subseg { margin-top: 8px; background: #eef4f7; border: 1px solid #dbe7ed; border-radius: 10px; padding: 8px 9px; }
+  .subseg-lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6d818d; margin-bottom: 5px; }
+  .segs { display: flex; gap: 5px; }
+  .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+    white-space: normal;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .segs button:hover { border-color: #7fa9bd; }
+  .segs button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+
+  .switch-row { position: relative; display: flex; align-items: center; gap: 11px; cursor: pointer; user-select: none; }
+  .switch-body { flex: 1 1 auto; min-width: 0; }
+  .switch-body b { display: block; font-size: 12px; line-height: 1.35; color: #1c4358; font-weight: 700; }
+  .switch-body small { display: block; font-size: 10.5px; line-height: 1.45; color: #7f919c; margin-top: 2px; }
+  .switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch-ui { position: relative; flex: 0 0 auto; width: 42px; height: 24px; border-radius: 999px; background: #cfdbe2; transition: background .18s; }
+  .switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(16,42,60,0.3); transition: transform .18s; }
+  .switch-row input:checked + .switch-ui { background: #14344e; }
+  .switch-row input:checked + .switch-ui::after { transform: translateX(18px); }
+  .switch-row input:focus-visible + .switch-ui { outline: 2px solid rgba(61,127,155,0.55); outline-offset: 2px; }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    margin: 16px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    background: #14344e;
+    color: #ffffff;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+    min-width: 0;
+  }
+  .card.good { border-top-color: #2f7d5b; }
+  .card.amber { border-top-color: #b9854f; }
+  .card.bad { border-top-color: #c0563a; }
+  .card.featured { background: #fffdf9; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    line-height: 1.45;
+  }
+  .card h3 .est {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f3e2cb;
+    color: #8a5a2d;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+    overflow-wrap: anywhere;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .card.good .big { color: #1f5f45; }
+  .card.bad .big { color: #9c4324; }
+  .card .pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+  .card.good .pill { background: #e6f4ec; color: #1f5f45; }
+  .card.amber .pill { background: #fdf1e6; color: #8a5a2d; }
+  .card.bad .pill { background: #fbece6; color: #9c4324; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; overflow-wrap: anywhere; }
+  .sub b { color: #22495f; }
+  .sub .f { font-weight: 700; color: #3f6a80; }
+  .cards-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.55; color: #7f919c; }
+
+  /* ---------- verdict / sleep quietness badge ---------- */
+  .verdict {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 14px 15px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .verdict.good { border-top-color: #2f7d5b; }
+  .verdict.amber { border-top-color: #b9854f; }
+  .verdict.bad { border-top-color: #c0563a; }
+  .verdict-top { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: flex-start; }
+  .verdict-main { flex: 1 1 250px; min-width: 0; }
+  .verdict-main .k { margin: 0 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #7b8d98; }
+  .vbadge {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.1px;
+    color: #12455f;
+    background: #eef4f7;
+    border-radius: 10px;
+    padding: 5px 11px;
+    overflow-wrap: anywhere;
+  }
+  .verdict.good .vbadge { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vbadge { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vbadge { background: #fbece6; color: #9c4324; }
+  .vlevel { flex: 0 0 auto; text-align: right; }
+  .vlevel .big { font-size: 26px; }
+  .vcap { font-size: 10px; color: #8496a0; font-weight: 600; margin-top: 2px; }
+  .gauge { position: relative; margin-top: 12px; padding-top: 2px; }
+  .gauge-track { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #e4edf1; }
+  .gauge-track .gz { display: block; height: 100%; }
+  .gz.q { width: 33.333%; background: #74b894; }
+  .gz.l { width: 11.111%; background: #e0b070; }
+  .gz.d { width: 55.556%; background: #dd9273; }
+  .gmark {
+    position: absolute;
+    top: -1.5px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #14344e;
+    box-shadow: 0 1px 4px rgba(16,42,60,0.32);
+    transform: translateX(-50%);
+    transition: left .2s ease;
+  }
+  .gauge-legend { display: flex; flex-wrap: wrap; gap: 3px 11px; margin-top: 7px; font-size: 10.5px; color: #7f919c; line-height: 1.4; }
+  .gauge-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .gauge-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+  .lg.q { background: #74b894; }
+  .lg.l { background: #e0b070; }
+  .lg.d { background: #dd9273; }
+  .verdict-foot { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #43565e; }
+
+  /* ---------- chart ---------- */
+  .diagram {
+    margin-top: 12px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 8px 8px 5px;
+  }
+  .diagram .cap {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #7f919c;
+    margin: 1px 4px 3px;
+  }
+  .diagram svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+    overflow-wrap: anywhere;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check.note .tag { background: #eef4f7; color: #526f7e; }
+  .check.note { color: #526f7e; }
+  .check b { color: #1c4358; }
+  .check.warn b { color: #6a3a1e; }
+  .check > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- cautions ---------- */
+  .caution-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .caution-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #f4f8fa;
+    border: 1px solid #dbe7ed;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3f5764;
+  }
+  .caution-item svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #b9854f; }
+  .caution-item.warn { background: #fdf5ee; border-color: #efd8c4; color: #6f4c30; }
+  .caution-item.warn svg { color: #c25f2f; }
+  .caution-item b { display: block; color: #12455f; }
+  .caution-item.warn b { color: #7a4a2d; }
+  .caution-item span { display: block; font-size: 11.5px; color: #647882; margin-top: 2px; }
+  .caution-item.warn span { color: #7b5a3d; }
+  .caution-item > div { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- sources ---------- */
+  .sources {
+    margin-top: 14px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 11px 13px 9px;
+  }
+  .sources .src-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .sources ul { list-style: none; margin: 0; padding: 0; }
+  .sources li { font-size: 12px; line-height: 1.5; padding: 5px 0; border-top: 1px dashed #e3ebef; overflow-wrap: anywhere; }
+  .sources li:first-child { border-top: 0; padding-top: 2px; }
+  .sources a { color: #1f5d7c; font-weight: 600; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .og-bar { padding: 8px 14px; font-size: 10px; }
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .hero .subtitle { font-size: 12.5px; }
+    .hero p.desc { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 11px; padding: 11px; }
+    .field.span2 { grid-column: auto; }
+    .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    .vlevel .big { font-size: 24px; }
+    .vbadge { font-size: 15px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="og-bar">
+    <span class="og-tag">Official basis</span>
+    <span class="og-law">OSHA 29 CFR 1910.95 App. B · OSHA Technical Manual Ch. 5 · NIOSH Pub. 96-110 / 98-126 NRR derating</span>
+    <a href="https://www.cdc.gov/niosh/noise/prevent/ppe.html" target="_blank" rel="noopener">CDC / NIOSH ↗</a>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Sleep noise calculator</p>
+    <h1>Sleep Earplug NRR Reality Check</h1>
+    <p class="subtitle">OSHA &amp; NIOSH derating calculator — what actually reaches your ear at night</p>
+    <p class="desc">A 33 dB NRR label does not mean 33 dB of quiet at your ear. Enter your bedroom noise, the NRR on the box and the earplug type to compare the three official derating methods — OSHA Appendix B, OSHA 50% field derating and NIOSH type-based derating — and see whether your sleep is actually quiet.</p>
+    <div class="badges">
+      <span>OSHA 29 CFR 1910.95 App. B</span>
+      <span>OSHA Technical Manual · 50% derating</span>
+      <span>NIOSH type-based derating</span>
+      <span class="warn-badge" data-role="heroBadge" hidden></span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field span2">
+        <label class="lbl" for="noise-num">Bedroom / ambient noise level</label>
+        <div class="nrow">
+          <div class="hrow">
+            <input id="noise-num" type="number" inputmode="numeric" min="30" max="90" step="1" value="52" data-role="noiseNum" aria-label="Bedroom ambient noise level in dBA">
+            <span class="unit">dBA</span>
+          </div>
+          <input id="noise-range" type="range" min="30" max="90" step="1" value="52" data-role="noiseRange" aria-label="Bedroom ambient noise level slider">
+        </div>
+        <div class="rscale"><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span></div>
+        <div class="presets" data-role="presets" role="group" aria-label="Noise presets">
+          <button type="button" data-db="42" aria-pressed="false"><b>Fan/HVAC</b><small>42 dBA</small></button>
+          <button type="button" data-db="52" aria-pressed="false"><b>Light Snoring</b><small>52 dBA</small></button>
+          <button type="button" data-db="62" aria-pressed="false"><b>Heavy Snoring</b><small>62 dBA</small></button>
+          <button type="button" data-db="70" aria-pressed="false"><b>City Traffic</b><small>70 dBA</small></button>
+          <button type="button" data-db="80" aria-pressed="false"><b>Siren/Construction</b><small>80 dBA</small></button>
+        </div>
+        <p class="hint">Pick a typical level or type your own — steady fan hum, traffic, a snoring partner, or a siren outside.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="nrr-num">Earplug label NRR (dB)</label>
+        <div class="hrow">
+          <input id="nrr-num" type="number" inputmode="numeric" min="10" max="33" step="1" value="33" data-role="nrrNum" aria-label="Earplug label NRR in dB">
+          <span class="unit">dB</span>
+        </div>
+        <input id="nrr-range" type="range" min="10" max="33" step="1" value="33" data-role="nrrRange" aria-label="Earplug label NRR slider">
+        <div class="rscale"><span>10</span><span>20</span><span>30</span><span>33</span></div>
+        <p class="hint">The single number printed on the box (EPA-required Noise Reduction Rating). 33 dB is the highest commonly sold.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="type-lbl">Earplug type</span>
+        <div class="topt-list" role="radiogroup" aria-labelledby="type-lbl">
+          <label class="topt on" data-type="foam">
+            <input type="radio" name="eptype" value="foam" checked data-role="typeFoam">
+            <span class="topt-body"><b>Formable slow-recovery foam</b><small>NIOSH derating 50%</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt" data-type="premold">
+            <input type="radio" name="eptype" value="premold" data-role="typePremold">
+            <span class="topt-body"><b>Pre-molded / silicone / filtered earplugs</b><small>NIOSH 70% modern · 75% Pub. 96-110 App. A</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt" data-type="muffs">
+            <input type="radio" name="eptype" value="muffs" data-role="typeMuffs">
+            <span class="topt-body"><b>Earmuffs (reference only)</b><small>NIOSH derating 25%</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="subseg" data-role="premoldBox" hidden>
+          <span class="subseg-lbl">NIOSH derating for pre-molded / other earplugs</span>
+          <div class="segs" data-role="premoldSeg" role="group" aria-label="NIOSH derating percent">
+            <button type="button" data-derate="70" class="on" aria-pressed="true">70% · modern</button>
+            <button type="button" data-derate="75" aria-pressed="false">75% · Pub. 96-110 App. A</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field span2">
+        <label class="switch-row" for="dual">
+          <span class="switch-body">
+            <b>Optional dual protection — earplugs + earmuffs worn together</b>
+            <small>OSHA +5 dB rule: add 5 dB to the field-adjusted NRR of the better-rated protector. The two NRRs are never added together.</small>
+          </span>
+          <input type="checkbox" id="dual" data-role="dual">
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="num">1</span> Three official derating methods, side by side</div>
+    <div class="cards">
+      <div class="card" data-role="card1">
+        <h3>OSHA Appendix B</h3>
+        <div class="big" data-role="o1">–</div>
+        <span class="pill" data-role="o1Band">–</span>
+        <div class="sub" data-role="o1Sub"></div>
+      </div>
+      <div class="card" data-role="card2">
+        <h3>OSHA 50% field derating</h3>
+        <div class="big" data-role="o2">–</div>
+        <span class="pill" data-role="o2Band">–</span>
+        <div class="sub" data-role="o2Sub"></div>
+      </div>
+      <div class="card featured" data-role="card3">
+        <h3>NIOSH type-based <span class="est">reality check</span></h3>
+        <div class="big" data-role="o3">–</div>
+        <span class="pill" data-role="o3Band">–</span>
+        <div class="sub" data-role="o3Sub"></div>
+      </div>
+    </div>
+    <p class="cards-note">OSHA Appendix B is the most optimistic estimate — it uses the lab NRR with no derating. The NIOSH type-based value is the realistic in-ear estimate and drives the sleep quietness badge below.</p>
+
+    <div class="section-title"><span class="num">2</span> Sleep Quietness Badge</div>
+    <div class="verdict" data-role="verdict">
+      <div class="verdict-top">
+        <div class="verdict-main">
+          <p class="k">Sleep quietness badge · NIOSH type-based estimate</p>
+          <div class="vbadge" data-role="vBadge">–</div>
+          <div class="sub" data-role="vSub"></div>
+        </div>
+        <div class="vlevel">
+          <div class="big" data-role="vNum">–</div>
+          <div class="vcap">estimated level at your ear</div>
+        </div>
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track"><span class="gz q"></span><span class="gz l"></span><span class="gz d"></span></div>
+        <span class="gmark" data-role="gmark"></span>
+      </div>
+      <div class="gauge-legend">
+        <span><i class="lg q"></i>≤ 30 dBA · Very Quiet</span>
+        <span><i class="lg l"></i>31–40 dBA · Light sleepers may still hear spikes</span>
+        <span><i class="lg d"></i>&gt; 40 dBA · Still disruptive</span>
+      </div>
+      <div class="verdict-foot" data-role="vFoot"></div>
+    </div>
+
+    <div class="diagram">
+      <div class="cap">Estimated noise at your ear · the 30 and 40 dBA lines mark the sleep-quietness thresholds</div>
+      <svg viewBox="0 0 460 176" role="img" aria-label="Horizontal bar chart comparing bedroom noise with the estimated level at your ear under OSHA Appendix B, OSHA 50% field derating and NIOSH type-based derating. Lower dBA is quieter.">
+        <rect x="10" y="16" width="146.7" height="140" fill="#eaf5ef"></rect>
+        <rect x="156.7" y="16" width="48.9" height="140" fill="#fdf3e8"></rect>
+        <rect x="205.6" y="16" width="244.4" height="140" fill="#f9e7da" opacity="0.75"></rect>
+        <line x1="156.7" y1="16" x2="156.7" y2="156" stroke="#9cc7b1" stroke-width="1" stroke-dasharray="3 3"></line>
+        <line x1="205.6" y1="16" x2="205.6" y2="156" stroke="#d9b48f" stroke-width="1" stroke-dasharray="3 3"></line>
+        <g font-family="sans-serif" font-weight="700" font-size="9">
+          <text x="13" y="11" fill="#4f8a6c">≤30 · Very Quiet</text>
+          <text x="159" y="11" fill="#a07847">31–40</text>
+          <text x="208" y="11" fill="#a5583a">&gt;40 · Still disruptive</text>
+        </g>
+
+        <g font-family="sans-serif" font-size="10" font-weight="700" fill="#6d818d">
+          <text x="10" y="30">BEDROOM NOISE (NO PROTECTION)</text>
+          <text x="10" y="62">OSHA APPENDIX B</text>
+          <text x="10" y="94">OSHA 50% FIELD DERATING</text>
+          <text x="10" y="126">NIOSH TYPE-BASED (BADGE)</text>
+        </g>
+        <rect data-role="bar1" x="10" y="34" width="0" height="15" rx="4" fill="#8fa3ae"></rect>
+        <rect data-role="bar2" x="10" y="66" width="0" height="15" rx="4" fill="#4a8ca8"></rect>
+        <rect data-role="bar3" x="10" y="98" width="0" height="15" rx="4" fill="#2f6f8b"></rect>
+        <rect data-role="bar4" x="10" y="130" width="0" height="15" rx="4" fill="#b9854f"></rect>
+        <g font-family="sans-serif" font-size="10" font-weight="700" fill="#12455f">
+          <text data-role="bar1T" x="14" y="45.2">–</text>
+          <text data-role="bar2T" x="14" y="77.2">–</text>
+          <text data-role="bar3T" x="14" y="109.2">–</text>
+          <text data-role="bar4T" x="14" y="141.2">–</text>
+        </g>
+
+        <line x1="10" y1="156" x2="450" y2="156" stroke="#c9d8e0" stroke-width="1"></line>
+        <g font-family="sans-serif" font-size="9.5" fill="#8496a0" text-anchor="middle">
+          <text x="10" y="169">0</text>
+          <text x="156.7" y="169">30</text>
+          <text x="205.6" y="169">40</text>
+          <text x="450" y="169" text-anchor="end">90 dBA</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tbl-title">Your numbers, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Your result</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="checks" data-role="checks"></div>
+
+    <div class="caution-box">
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.7L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>ANC earbuds without an NRR are NOT certified hearing protection.</b>
+          <span>Active noise cancellation reduces steady hum, but a headphone or earbud with no EPA NRR carries no OSHA/NIOSH hearing-protection rating.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path><path d="M3 3l18 18"></path></svg>
+        <div>
+          <b>Never block smoke/morning alarms.</b>
+          <span>Hearing protection lowers alarms and voices too. Keep alarms within reach and use a vibrating or strobe alarm if you sleep deeply.</span>
+        </div>
+      </div>
+      <div class="caution-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Educational acoustics estimate, not medical advice.</b>
+          <span>These formulas are simplified field estimates; individual fit, ear anatomy and room acoustics change the real result.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <div class="src-title">Official sources</div>
+      <ul>
+        <li><a href="https://www.cdc.gov/niosh/noise/prevent/ppe.html" target="_blank" rel="noopener">CDC / NIOSH — Provide Hearing Protection ↗</a></li>
+        <li><a href="https://www.cdc.gov/niosh/docs/96-110/pdfs/96-110.pdf?id=10.26616%2FNIOSHPUB96110" target="_blank" rel="noopener">CDC / NIOSH — Preventing Occupational Hearing Loss: A Practical Guide (Pub. No. 96-110, PDF) ↗</a></li>
+        <li><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5" target="_blank" rel="noopener">OSHA Technical Manual, Sec. III Ch. 5 — Noise (Appendix B, 50% derating, +5 dB dual protection) ↗</a></li>
+        <li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95AppB" target="_blank" rel="noopener">OSHA 29 CFR 1910.95 Appendix B — Methods for Estimating the Adequacy of Hearing Protector Attenuation ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy Result
+      </button>
+      <button type="button" data-role="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        Export CSV
+      </button>
+      <button type="button" data-role="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        Reset
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the numbers, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · The NRR printed on an earplug box is a laboratory rating (ANSI S3.19-1974) measured under a perfect fit — it is not the protection you will get in bed. <b>OSHA Appendix B</b> (29 CFR 1910.95) estimates the A-weighted level at your ear as dBA − (NRR − 7); the 7 dB corrects for converting the C-weighted NRR to the A-weighted sound scale. <b>OSHA 50% field derating</b> applies a 50% safety factor: dBA − ((NRR − 7) × 0.5). <b>NIOSH type-based derating</b> (Pub. 96-110 App. A; 1998 criteria, Pub. 98-126) subtracts 50% for formable slow-recovery foam earplugs, 70% for other earplugs (75% in the Pub. 96-110 App. A checklist) and 25% for earmuffs, then applies the same 7 dB correction: dBA − max(0, derated NRR − 7). <b>Dual protection:</b> OSHA credits only +5 dB added to the field-adjusted NRR of the better-rated protector — never the sum of both NRRs. <b>Sleep quietness bands:</b> ≤ 30 dBA Very Quiet · 31–40 dBA Light sleepers may still hear spikes · &gt; 40 dBA Still disruptive — combine with fit/masking. Results are rounded to 0.1 dB. Educational acoustics estimate, not medical advice.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var POST_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/earplug-nrr-sleep-2026/';
+  var NOISE_MIN = 30, NOISE_MAX = 90, NRR_MIN = 10, NRR_MAX = 33;
+  var PRESETS = [
+    { name: 'Fan/HVAC', db: 42 },
+    { name: 'Light Snoring', db: 52 },
+    { name: 'Heavy Snoring', db: 62 },
+    { name: 'City Traffic', db: 70 },
+    { name: 'Siren/Construction', db: 80 }
+  ];
+
+  var state = { type: 'foam', premoldDerate: 70, dual: false, lastNoise: 52, lastNrr: 33, copy: '', csv: '' };
+
+  function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmt1(v) { var r = Math.round(v * 10) / 10; return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1); }
+
+  function band(v) {
+    if (v <= 30) return {
+      key: 'quiet', cls: 'good', label: 'Very Quiet', short: 'Very Quiet',
+      advice: 'At or below 30 dBA is the very-quiet band for sleep. Keep the seal consistent — and make sure your smoke and morning alarms can still reach you.'
+    };
+    if (v <= 40) return {
+      key: 'light', cls: 'amber', label: 'Light sleepers may still hear spikes', short: 'Light sleepers may hear spikes',
+      advice: '31–40 dBA: light sleepers may still be woken by spikes — a cough, a door, a roll-over. A good seal matters more than a higher label NRR.'
+    };
+    return {
+      key: 'disrupt', cls: 'bad', label: 'Still disruptive — combine with fit/masking', short: 'Still disruptive',
+      advice: 'Above 40 dBA is still disruptive for most sleepers. Fix the seal first, cut the source noise, or add steady masking sound (fan or white noise).'
+    };
+  }
+
+  function typeMeta() {
+    var deratePct = state.type === 'foam' ? 50 : (state.type === 'premold' ? state.premoldDerate : 25);
+    var typeName, derateLabel, derateShort;
+    if (state.type === 'foam') {
+      typeName = 'Formable slow-recovery foam earplugs';
+      derateLabel = 'NIOSH 50% derating';
+      derateShort = 'Foam · NIOSH derated 50%';
+    } else if (state.type === 'premold') {
+      typeName = 'Pre-molded / silicone / filtered earplugs';
+      derateLabel = 'NIOSH ' + deratePct + '% derating' + (deratePct === 75 ? ' (Pub. 96-110 App. A)' : ' (modern)');
+      derateShort = 'Pre-molded · NIOSH derated ' + deratePct + '%' + (deratePct === 75 ? ' (Pub. 96-110 App. A)' : ' (modern)');
+    } else {
+      typeName = 'Earmuffs (reference only)';
+      derateLabel = 'NIOSH 25% derating';
+      derateShort = 'Earmuffs · NIOSH derated 25%';
+    }
+    return { deratePct: deratePct, derate: deratePct / 100, typeName: typeName, derateLabel: derateLabel, derateShort: derateShort };
+  }
+
+  function markType() {
+    var opts = document.querySelectorAll('.topt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-type') === state.type;
+      opts[i].classList.toggle('on', on);
+      var inp = opts[i].querySelector('input');
+      if (inp) inp.checked = on;
+    }
+    q('premoldBox').hidden = state.type !== 'premold';
+  }
+
+  function markSeg(seg, attr, val) {
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute(attr) === val;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function findBtn(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'BUTTON') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function notifyHeight() {
+    clearTimeout(notifyHeight._t);
+    notifyHeight._t = setTimeout(function () {
+      if (window.__earplugSendHeight) window.__earplugSendHeight();
+    }, 20);
+  }
+
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+
+  function calc() {
+    var noiseRaw = num(q('noiseNum').value);
+    var noise = Math.round(clamp(isFinite(noiseRaw) ? noiseRaw : state.lastNoise, NOISE_MIN, NOISE_MAX));
+    var nrrRaw = num(q('nrrNum').value);
+    var nrr = Math.round(clamp(isFinite(nrrRaw) ? nrrRaw : state.lastNrr, NRR_MIN, NRR_MAX));
+    state.lastNoise = noise;
+    state.lastNrr = nrr;
+
+    var tm = typeMeta();
+    var deratePct = tm.deratePct;
+    var derate = tm.derate;
+
+    var dualAdd = state.dual ? 5 : 0;
+
+    /* effective attenuation (dB) for each official method */
+    var attBRaw = nrr - 7;
+    var att50Raw = (nrr - 7) * 0.5;
+    var nrrDer = nrr * (1 - derate);
+    var attNIRaw = nrrDer - 7;
+    var attNI = Math.max(0, attNIRaw);
+    var niFloored = attNIRaw < 0;
+
+    var effB = attBRaw + dualAdd;
+    var eff50 = att50Raw + dualAdd;
+    var effNI = attNI + dualAdd;
+
+    var resB = Math.max(0, noise - effB);
+    var res50 = Math.max(0, noise - eff50);
+    var resNI = Math.max(0, noise - effNI);
+
+    var bB = band(resB), b50 = band(res50), bNI = band(resNI);
+
+    var preset = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].db === noise) preset = PRESETS[i];
+
+    var pbs = q('presets').querySelectorAll('button');
+    for (var p = 0; p < pbs.length; p++) {
+      var on = parseInt(pbs[p].getAttribute('data-db'), 10) === noise;
+      pbs[p].classList.toggle('on', on);
+      pbs[p].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    /* ---------- section 1: three cards ---------- */
+    var e1 = state.dual ? '((' + nrr + ' − 7) + 5)' : '(' + nrr + ' − 7)';
+    var e2 = state.dual ? '(((' + nrr + ' − 7) × 0.5) + 5)' : '((' + nrr + ' − 7) × 0.5)';
+    var e3 = state.dual ? '(max(0, ' + fmt1(nrrDer) + ' − 7) + 5)' : 'max(0, ' + fmt1(nrrDer) + ' − 7)';
+
+    q('card1').className = 'card ' + bB.cls;
+    q('o1').innerHTML = fmt1(resB) + ' <span class="u">dBA</span>';
+    q('o1Band').textContent = bB.short;
+    q('o1Sub').innerHTML = '<span class="f">dBA − (NRR − 7)</span><br>' + noise + ' − ' + e1 + ' = ' + fmt1(resB) + ' · ' + fmt1(effB) + ' dB removed';
+
+    q('card2').className = 'card ' + b50.cls;
+    q('o2').innerHTML = fmt1(res50) + ' <span class="u">dBA</span>';
+    q('o2Band').textContent = b50.short;
+    q('o2Sub').innerHTML = '<span class="f">dBA − ((NRR − 7) × 0.5)</span><br>' + noise + ' − ' + e2 + ' = ' + fmt1(res50) + ' · ' + fmt1(eff50) + ' dB removed';
+
+    q('card3').className = 'card featured ' + bNI.cls;
+    q('o3').innerHTML = fmt1(resNI) + ' <span class="u">dBA</span>';
+    q('o3Band').textContent = bNI.short;
+    q('o3Sub').innerHTML = '<span class="f">dBA − (NRR × (1 − derate) − 7)</span><br>' + noise + ' − ' + e3 + ' = ' + fmt1(resNI) +
+      ' · ' + deratePct + '% derated NRR ' + fmt1(nrrDer) + ' dB' + (niFloored ? ' (floored at 0 dB)' : '');
+
+    /* ---------- hero badge ---------- */
+    var hb = q('heroBadge');
+    if (bNI.key === 'quiet') {
+      hb.hidden = true;
+      hb.textContent = '';
+    } else {
+      hb.hidden = false;
+      hb.textContent = (bNI.key === 'disrupt' ? 'Still disruptive' : 'Light sleepers may hear spikes') + ' · ' + fmt1(resNI) + ' dBA';
+    }
+
+    /* ---------- section 2: sleep quietness badge ---------- */
+    q('verdict').className = 'verdict ' + bNI.cls;
+    q('vBadge').textContent = bNI.label;
+    q('vNum').innerHTML = fmt1(resNI) + ' <span class="u">dBA</span>';
+    var gap = resNI - 30;
+    q('vSub').innerHTML = gap > 0
+      ? 'NIOSH type-based estimate: <b>' + fmt1(resNI) + ' dBA</b> — <b>' + fmt1(gap) + ' dB above</b> the 30 dBA very-quiet line. For comparison, OSHA Appendix B estimates <b>' + fmt1(resB) + ' dBA</b> and OSHA 50% field derating estimates <b>' + fmt1(res50) + ' dBA</b> (optimistic lab-based benchmarks).'
+      : 'NIOSH type-based estimate: <b>' + fmt1(resNI) + ' dBA</b> — at or below the 30 dBA very-quiet line (margin ' + fmt1(Math.abs(gap)) + ' dB). For comparison, OSHA Appendix B estimates <b>' + fmt1(resB) + ' dBA</b> and OSHA 50% field derating estimates <b>' + fmt1(res50) + ' dBA</b>.';
+    q('vFoot').textContent = bNI.advice;
+    q('gmark').style.left = clamp(resNI / 90 * 100, 1.5, 98.5).toFixed(1) + '%';
+
+    /* ---------- chart ---------- */
+    function setBar(role, val) {
+      var w = clamp(val / 90 * 440, 1.5, 440);
+      q(role).setAttribute('width', w.toFixed(1));
+      var txt = q(role + 'T');
+      txt.textContent = fmt1(val) + ' dBA';
+      if (10 + w > 378) {
+        txt.setAttribute('x', (10 + w - 5).toFixed(1));
+        txt.setAttribute('text-anchor', 'end');
+        txt.setAttribute('fill', '#ffffff');
+      } else {
+        txt.setAttribute('x', (10 + w + 5).toFixed(1));
+        txt.setAttribute('text-anchor', 'start');
+        txt.setAttribute('fill', '#12455f');
+      }
+    }
+    setBar('bar1', noise); setBar('bar2', resB); setBar('bar3', res50); setBar('bar4', resNI);
+
+    /* ---------- table ---------- */
+    var rows = [];
+    rows.push(['Bedroom / ambient noise', fmt1(noise) + ' dBA' + (preset ? ' · ' + preset.name : ''), 'Your input']);
+    rows.push(['Label NRR', nrr + ' dB', 'EPA NRR printed on the box']);
+    rows.push(['Earplug type', tm.typeName, tm.derateLabel]);
+    rows.push(['NIOSH derated NRR', fmt1(nrrDer) + ' dB', nrr + ' × (1 − ' + derate.toFixed(2) + ')' + (niFloored ? ' · floor 0 dB' : '')]);
+    rows.push(['Effective attenuation — OSHA App. B', fmt1(effB) + ' dB', '(' + nrr + ' − 7)' + (state.dual ? ' + 5' : '')]);
+    rows.push(['Effective attenuation — OSHA 50% field', fmt1(eff50) + ' dB', '((' + nrr + ' − 7) × 0.5)' + (state.dual ? ' + 5' : '')]);
+    rows.push(['Effective attenuation — NIOSH type-based', fmt1(effNI) + ' dB', 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '')]);
+    rows.push(['Dual protection (OSHA +5 dB rule)', state.dual ? 'On · +5 dB' : 'Off', 'Add +5 dB to the better protector only — never add both NRRs']);
+    rows.push(['Result — OSHA Appendix B', fmt1(resB) + ' dBA', noise + ' − ' + fmt1(effB)]);
+    rows.push(['Result — OSHA 50% field derating', fmt1(res50) + ' dBA', noise + ' − ' + fmt1(eff50)]);
+    rows.push(['Result — NIOSH type-based', fmt1(resNI) + ' dBA', noise + ' − ' + fmt1(effNI)]);
+    rows.push(['Sleep quietness badge', bNI.label, 'Based on the NIOSH estimate (' + fmt1(resNI) + ' dBA)']);
+
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr><td>' + r[0] + '</td><td class="val">' + r[1] + '</td><td class="ref">' + r[2] + '</td></tr>';
+    });
+    q('rows').innerHTML = html;
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    if (bNI.key === 'quiet') {
+      checks.push(['ok', 'Sleep verdict: at <b>' + fmt1(resNI) + ' dBA</b> (NIOSH estimate) your ear is in the <b>Very Quiet</b> band at or below 30 dBA.']);
+    } else {
+      checks.push(['warn', 'Sleep verdict: at <b>' + fmt1(resNI) + ' dBA</b> (NIOSH estimate) you are <b>' + fmt1(gap) + ' dB above</b> the 30 dBA very-quiet line — ' + bNI.label.charAt(0).toLowerCase() + bNI.label.slice(1) + '.']);
+    }
+    checks.push(['ok', 'Derating applied: <b>' + tm.derateLabel + '</b> on a ' + nrr + ' dB label NRR gives a derated NRR of <b>' + fmt1(nrrDer) + ' dB</b>' +
+      (niFloored ? ' — less than 7 dB, so effective attenuation is floored at <b>0 dB</b>.' : ', or <b>' + fmt1(attNI) + ' dB</b> effective attenuation after the 7 dB A-weighting correction.')]);
+    if (state.dual) {
+      checks.push(['warn', 'Dual protection is on: OSHA adds only <b>+5 dB</b> to the field-adjusted NRR of the better-rated protector. Plugs + muffs never add their NRRs together — ' + nrr + ' dB + ' + nrr + ' dB is not ' + (nrr * 2) + ' dB.']);
+    } else {
+      checks.push(['note', 'Dual protection is off: if you add earmuffs over plugs, OSHA credits only <b>+5 dB</b> — never the sum of both NRRs.']);
+    }
+    if (state.type === 'muffs') {
+      checks.push(['warn', 'Earmuffs are reference only for sleep: the cushion seal breaks when you lie on your side, so real-night protection usually falls below the 25%-derated number.']);
+    }
+    checks.push(['note', 'Method spread: OSHA Appendix B says <b>' + fmt1(resB) + ' dBA</b> while the NIOSH estimate says <b>' + fmt1(resNI) + ' dBA</b> — a ' + fmt1(resNI - resB) + ' dB gap. The badge uses NIOSH because Appendix B assumes a perfect lab fit.']);
+    checks.push(['ok', 'Seal check: roll foam plugs, insert fully and hold for 20–30 seconds; for pre-molded plugs, pull the ear up and back first. A leaky seal costs far more protection than any derating factor.']);
+
+    var chHtml = '';
+    checks.forEach(function (c) {
+      chHtml += '<div class="check ' + (c[0] === 'ok' ? '' : c[0]) + '"><span class="tag">' +
+        (c[0] === 'ok' ? 'OK' : (c[0] === 'warn' ? 'CHECK' : 'NOTE')) + '</span><span>' + c[1] + '</span></div>';
+    });
+    q('checks').innerHTML = chHtml;
+
+    /* ---------- copy text ---------- */
+    var lines = [];
+    lines.push('Sleep Earplug NRR Reality Check — Rest & Posture Lab');
+    lines.push('Bedroom noise: ' + noise + ' dBA' + (preset ? ' (' + preset.name + ')' : '') + ' · NRR: ' + nrr + ' dB · ' + tm.typeName + ' · ' + tm.derateLabel + ' · Dual protection: ' + (state.dual ? 'On (+5 dB rule)' : 'Off'));
+    lines.push('');
+    lines.push('1) THREE OFFICIAL DERATING METHODS');
+    lines.push('· OSHA Appendix B: ' + fmt1(resB) + ' dBA — ' + noise + ' − ' + e1 + ' = ' + fmt1(resB) + ' · ' + fmt1(effB) + ' dB removed');
+    lines.push('· OSHA 50% field derating: ' + fmt1(res50) + ' dBA — ' + noise + ' − ' + e2 + ' = ' + fmt1(res50) + ' · ' + fmt1(eff50) + ' dB removed');
+    lines.push('· NIOSH type-based: ' + fmt1(resNI) + ' dBA — ' + noise + ' − ' + e3 + ' = ' + fmt1(resNI) + ' · derated NRR ' + fmt1(nrrDer) + ' dB (' + deratePct + '%)' + (niFloored ? ' (floored at 0 dB)' : ''));
+    lines.push('');
+    lines.push('2) SLEEP QUIETNESS BADGE (NIOSH estimate)');
+    lines.push('· ' + fmt1(resNI) + ' dBA → ' + bNI.label);
+    lines.push('· Bands: ≤30 dBA Very Quiet · 31–40 dBA Light sleepers may still hear spikes · >40 dBA Still disruptive');
+    lines.push('· ' + bNI.advice);
+    lines.push('');
+    lines.push('Notes: ANC earbuds without an NRR are NOT certified hearing protection. Never block smoke/morning alarms. Educational acoustics estimate, not medical advice.');
+    lines.push('Basis: OSHA 29 CFR 1910.95 App. B · OSHA Technical Manual Sec. III Ch. 5 · NIOSH Pub. 96-110 App. A / Pub. 98-126.');
+    lines.push(WIDGET_URL);
+    state.copy = lines.join('\n');
+
+    /* ---------- CSV ---------- */
+    var crow = [
+      ['Item', 'Value', 'Note'],
+      ['Bedroom noise (dBA)', noise, preset ? preset.name : 'custom'],
+      ['Label NRR (dB)', nrr, 'EPA NRR printed on the box'],
+      ['Earplug type', tm.typeName, tm.derateLabel],
+      ['NIOSH derated NRR (dB)', fmt1(nrrDer), nrr + ' × (1 − ' + derate.toFixed(2) + ')' + (niFloored ? ' · floor 0 dB' : '')],
+      ['Effective attenuation — OSHA App. B (dB)', fmt1(effB), '(' + nrr + ' − 7)' + (state.dual ? ' + 5' : '')],
+      ['Effective attenuation — OSHA 50% field (dB)', fmt1(eff50), '((' + nrr + ' − 7) × 0.5)' + (state.dual ? ' + 5' : '')],
+      ['Effective attenuation — NIOSH type-based (dB)', fmt1(effNI), 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '')],
+      ['Dual protection', state.dual ? 'On (+5 dB)' : 'Off', 'OSHA +5 dB rule — never add both NRRs'],
+      ['Result — OSHA Appendix B (dBA)', fmt1(resB), noise + ' − ' + fmt1(effB)],
+      ['Result — OSHA 50% field derating (dBA)', fmt1(res50), noise + ' − ' + fmt1(eff50)],
+      ['Result — NIOSH type-based (dBA)', fmt1(resNI), noise + ' − ' + fmt1(effNI)],
+      ['Sleep quietness badge', bNI.label, 'Based on the NIOSH estimate'],
+      ['Basis', 'OSHA 1910.95 App. B; OSHA Technical Manual Sec. III Ch. 5; NIOSH Pub. 96-110 App. A / Pub. 98-126', 'Educational acoustics estimate, not medical advice'],
+      ['Source', WIDGET_URL, '']
+    ];
+    state.csv = '\uFEFF' + crow.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+
+    /* ---------- embed code ---------- */
+    q('embedcode').value = '<iframe src="' + WIDGET_URL + '" title="Sleep Earplug NRR Reality Check (OSHA &amp; NIOSH Derating Calculator)" ' +
+      'style="width:100%;border:0 !important;display:block" height="2300" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + POST_URL + '">Rest &amp; Posture Lab</a></p>';
+
+    notifyHeight();
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); notifyHeight(); }, 2200);
+    notifyHeight();
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- inputs ---------- */
+  q('noiseRange').addEventListener('input', function () {
+    q('noiseNum').value = this.value;
+    state.lastNoise = num(this.value);
+    calc();
+  });
+  q('noiseNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      var n = Math.round(clamp(v, NOISE_MIN, NOISE_MAX));
+      state.lastNoise = n;
+      q('noiseRange').value = n;
+    }
+    calc();
+  });
+  q('noiseNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastNoise;
+    var n = Math.round(clamp(v, NOISE_MIN, NOISE_MAX));
+    this.value = n;
+    q('noiseRange').value = n;
+    state.lastNoise = n;
+    calc();
+  });
+
+  q('nrrRange').addEventListener('input', function () {
+    q('nrrNum').value = this.value;
+    state.lastNrr = num(this.value);
+    calc();
+  });
+  q('nrrNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      var n = Math.round(clamp(v, NRR_MIN, NRR_MAX));
+      state.lastNrr = n;
+      q('nrrRange').value = n;
+    }
+    calc();
+  });
+  q('nrrNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastNrr;
+    var n = Math.round(clamp(v, NRR_MIN, NRR_MAX));
+    this.value = n;
+    q('nrrRange').value = n;
+    state.lastNrr = n;
+    calc();
+  });
+
+  q('presets').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var db = parseInt(b.getAttribute('data-db'), 10);
+    if (!isFinite(db)) return;
+    q('noiseNum').value = db;
+    q('noiseRange').value = db;
+    state.lastNoise = db;
+    calc();
+  });
+
+  function setType(t) {
+    if (t !== 'foam' && t !== 'premold' && t !== 'muffs') return;
+    state.type = t;
+    markType();
+    calc();
+  }
+  var radios = document.querySelectorAll('input[name="eptype"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener('change', function () {
+      if (this.checked) setType(this.value);
+    });
+  }
+  q('premoldSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var d = parseInt(b.getAttribute('data-derate'), 10);
+    if (d !== 70 && d !== 75) return;
+    state.premoldDerate = d;
+    markSeg(q('premoldSeg'), 'data-derate', String(d));
+    calc();
+  });
+  q('dual').addEventListener('change', function () {
+    state.dual = this.checked;
+    calc();
+  });
+
+  /* ---------- actions ---------- */
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('csv').addEventListener('click', function () {
+    try {
+      var blob = new Blob([state.csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'earplug-nrr-sleep-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      flash('CSV downloaded');
+    } catch (e) {
+      copyText(state.csv, 'CSV copied');
+    }
+  });
+  q('reset').addEventListener('click', function () {
+    q('noiseNum').value = 52; q('noiseRange').value = 52; state.lastNoise = 52;
+    q('nrrNum').value = 33; q('nrrRange').value = 33; state.lastNrr = 33;
+    state.type = 'foam'; state.premoldDerate = 70; state.dual = false;
+    q('dual').checked = false;
+    markSeg(q('premoldSeg'), 'data-derate', '70');
+    markType();
+    calc();
+    flash('Reset to defaults');
+  });
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      try { q('embedcode').focus(); q('embedcode').select(); } catch (e) {}
+    }
+    notifyHeight();
+  });
+  q('embedcode').addEventListener('focus', function () { this.select(); });
+
+  markType();
+  calc();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__earplugSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
