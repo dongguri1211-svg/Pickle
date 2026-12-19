@@ -1097,10 +1097,10 @@
     rows.push(['Bedroom / ambient noise', fmt1(noise) + ' dBA' + (preset ? ' · ' + preset.name : ''), 'Your input']);
     rows.push(['Label NRR', nrr + ' dB', 'EPA NRR printed on the box']);
     rows.push(['Earplug type', tm.typeName, tm.derateLabel]);
-    rows.push(['NIOSH derated NRR', fmt1(nrrDer) + ' dB', nrr + ' × (1 − ' + derate.toFixed(2) + ')' + (niFloored ? ' · floor 0 dB' : '')]);
+    rows.push(['NIOSH derated NRR', fmt1(nrrDer) + ' dB', nrr + ' × (1 − ' + derate.toFixed(2) + ')']);
     rows.push(['Effective attenuation — OSHA App. B', fmt1(effB) + ' dB', '(' + nrr + ' − 7)' + (state.dual ? ' + 5' : '')]);
     rows.push(['Effective attenuation — OSHA 50% field', fmt1(eff50) + ' dB', '((' + nrr + ' − 7) × 0.5)' + (state.dual ? ' + 5' : '')]);
-    rows.push(['Effective attenuation — NIOSH type-based', fmt1(effNI) + ' dB', 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '')]);
+    rows.push(['Effective attenuation — NIOSH type-based', fmt1(effNI) + ' dB', 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '') + (niFloored ? ' · floor 0 dB' : '')]);
     rows.push(['Dual protection (OSHA +5 dB rule)', state.dual ? 'On · +5 dB' : 'Off', 'Add +5 dB to the better protector only — never add both NRRs']);
     rows.push(['Result — OSHA Appendix B', fmt1(resB) + ' dBA', noise + ' − ' + fmt1(effB)]);
     rows.push(['Result — OSHA 50% field derating', fmt1(res50) + ' dBA', noise + ' − ' + fmt1(eff50)]);
@@ -1166,10 +1166,10 @@
       ['Bedroom noise (dBA)', noise, preset ? preset.name : 'custom'],
       ['Label NRR (dB)', nrr, 'EPA NRR printed on the box'],
       ['Earplug type', tm.typeName, tm.derateLabel],
-      ['NIOSH derated NRR (dB)', fmt1(nrrDer), nrr + ' × (1 − ' + derate.toFixed(2) + ')' + (niFloored ? ' · floor 0 dB' : '')],
+      ['NIOSH derated NRR (dB)', fmt1(nrrDer), nrr + ' × (1 − ' + derate.toFixed(2) + ')'],
       ['Effective attenuation — OSHA App. B (dB)', fmt1(effB), '(' + nrr + ' − 7)' + (state.dual ? ' + 5' : '')],
       ['Effective attenuation — OSHA 50% field (dB)', fmt1(eff50), '((' + nrr + ' − 7) × 0.5)' + (state.dual ? ' + 5' : '')],
-      ['Effective attenuation — NIOSH type-based (dB)', fmt1(effNI), 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '')],
+      ['Effective attenuation — NIOSH type-based (dB)', fmt1(effNI), 'max(0, ' + fmt1(nrrDer) + ' − 7)' + (state.dual ? ' + 5' : '') + (niFloored ? ' · floor 0 dB' : '')],
       ['Dual protection', state.dual ? 'On (+5 dB)' : 'Off', 'OSHA +5 dB rule — never add both NRRs'],
       ['Result — OSHA Appendix B (dBA)', fmt1(resB), noise + ' − ' + fmt1(effB)],
       ['Result — OSHA 50% field derating (dBA)', fmt1(res50), noise + ' − ' + fmt1(eff50)],
