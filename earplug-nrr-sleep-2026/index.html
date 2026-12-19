@@ -1130,7 +1130,7 @@
     if (state.type === 'muffs') {
       checks.push(['warn', 'Earmuffs are reference only for sleep: the cushion seal breaks when you lie on your side, so real-night protection usually falls below the 25%-derated number.']);
     }
-    checks.push(['note', 'Method spread: OSHA Appendix B says <b>' + fmt1(resB) + ' dBA</b> while the NIOSH estimate says <b>' + fmt1(resNI) + ' dBA</b> — a ' + fmt1(resNI - resB) + ' dB gap. The badge uses NIOSH because Appendix B assumes a perfect lab fit.']);
+    checks.push(['note', 'Method spread: OSHA Appendix B says <b>' + fmt1(resB) + ' dBA</b> while the NIOSH estimate says <b>' + fmt1(resNI) + ' dBA</b> — a gap of ' + fmt1(resNI - resB) + ' dB. The badge uses NIOSH because Appendix B assumes a perfect lab fit.']);
     checks.push(['ok', 'Seal check: roll foam plugs, insert fully and hold for 20–30 seconds; for pre-molded plugs, pull the ear up and back first. A leaky seal costs far more protection than any derating factor.']);
 
     var chHtml = '';
