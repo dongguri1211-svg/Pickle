@@ -1,0 +1,92 @@
+# Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
+
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 8종(한국어 4종·영어 4종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 4 Korean and 4 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, monitor and desk ergonomics, sitting offset and sleep earplug NRR derating.
+
+주소 기준: https://dongguri1211-svg.github.io/Pickle/
+변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
+안내 파일(llms.txt): https://dongguri1211-svg.github.io/Pickle/llms.txt
+
+수치·세부 기준은 각 위젯·해설 글과 공식 출처 원문을 기준으로 확인하세요. `changes.json`은 본문 수치를 복제하지 않은 경량 유효성 인덱스이며, 항목별 `status`(confirmed / projected / ongoing / pending / sunset), `effective_date`, `last_verified`, `next_review_date`, `primary_source_url`을 담고 있습니다.
+
+## 한국어 위젯 (홈리빙랩 · 4종)
+
+### 탄소중립포인트 에너지 감축률·예상 인센티브 계산기
+- 계산기: https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/
+- 기능: 직전 2년 같은 달 평균 사용량과 이번 달 사용량을 넣으면 전기(kWh)·상수도(㎥)·도시가스(㎥) 항목별 감축률과 반기 예상 인센티브, 연간(2회 기준) 환산액이 나옵니다.
+- 공식 근거: 탄소중립포인트제 운영 지침(기후에너지환경부) — 탄소중립포인트 에너지 항목별 감축 인센티브 지급 기준(실제 지급 유형·환산액은 거주 지자체 운영 기준)
+- 상태: ongoing · 기준일 2026-12-20
+- 상세 해설 글: [탄소중립포인트 전기·수도·가스 5~15% 감축, 연 2회 지급 기준](https://homelivinglab26.tistory.com/44)
+- 공식 출처: https://www.cpoint.or.kr/user/guide/incentiveGuide.do
+
+### 자녀 교육비 세액공제 계산기 (2026년 현행 / 2027년 개정안)
+- 계산기: https://dongguri1211-svg.github.io/Pickle/edu-tax-credit-calc/
+- 기능: 귀속 연도(2026년 현행 / 2027년 개정안)와 자녀 구분(취학 전·초1~2·초3~6·중·고등학생), 지난 1년 지출액을 넣으면 항목별 인정액과 한도 초과·제외액, 예상 세액공제가 표로 나오고 결과를 PNG 카드·CSV·시트 표로 복사할 수 있습니다.
+- 공식 근거: 소득세법 제59조의4(특별세액공제 — 교육비)·시행령 [2026년 현행], 2026년 세제개편안(2027년 귀속 개정안)
+- 상태: projected (2027년 개정안은 국회 의결·공포 및 시행령 확정 내용 확인 후 갱신 필요) · 기준일 2026-12-20
+- 상세 해설 글: [교육비 세액공제 1인당 300만 원, 최대 45만 원…2027년 취학 전 학원비 기준 달라진다](https://homelivinglab26.tistory.com/45)
+- 공식 출처: https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239024&mi=2304
+
+### 도시가스 절약 캐시백 계산기 · K-가스 2026~2027 동절기
+- 계산기: https://dongguri1211-svg.github.io/Pickle/k-gas-cashback-2027/
+- 기능: 전년도(2025.12~2026.3)와 이번 동절기(2026.12~2027.3) 도시가스 사용량(㎥)을 넣으면 절감률과 구간별 예상 캐시백, 평균기온 +1℃ 시나리오에 따른 기온 보정 결과, 제외 대상 자가점검을 보여 줍니다.
+- 공식 근거: 한국가스공사 K-가스 도시가스 절약 캐시백 사업 안내(2026~2027 동절기, 사용기간 2026.12~2027.3) — 절감률 구간별 ㎥당 지급 단가, 기온 보정계수, 지급 제외 대상 기준
+- 상태: confirmed · effective 2026-12 · 다음 검토 2027-04-01 · 기준일 2026-12-20
+- 상세 해설 글: [3~30% 절감·㎥당 50~200원… 2026~2027 도시가스 캐시백 계산법과 기온보정](https://homelivinglab26.tistory.com/46)
+- 공식 출처: https://k-gascashback.or.kr/ko/intro/about/
+
+### TV 수신료 월 2,500원 면제·말소 판정 & 6개월 선납 감액 계산기
+- 계산기: https://dongguri1211-svg.github.io/Pickle/tv-license-fee-2026/
+- 기능: 공간 구분(주거용·영업장), TV 대수, 월 전력 사용량, 법정 면제 자격, 납부 방식을 고르면 면제·등록말소·납부 대상과 월·연 예상 납부액, 6개월 선납 감액·체납 가산금·미등록 추징 안내가 나옵니다.
+- 공식 근거: 방송법 제64조·제66조, 방송법 시행령 제42조·제44조(수신료의 면제)·제45조(수신료의 감액)·제47조(가산금) [시행 2026. 12. 8.], 보건복지부 기초생활보장 수급자 감면제도 안내
+- 상태: confirmed · effective 2026-12-08 · 기준일 2026-12-20
+- 상세 해설 글: [월 2,500원, TV 수신료 면제·등록말소 조건과 선납 감액 계산법 (전기요금 통합징수·50kWh 기준)](https://homelivinglab26.tistory.com/47)
+- 공식 출처: https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033327821
+
+## English widgets (Rest & Posture Lab · 4 tools)
+
+### Monitor Height & Viewing Distance Calculator
+- Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
+- What it does: enter monitor size, aspect ratio, desk depth and lens type (none / single-vision / bifocal or progressive) to get the viewing distance, screen-top height and downward gaze angle that fit your setup.
+- Official basis: OSHA Computer Workstations eTool · OSHA Purchasing Guide (viewing distance, screen-top height, gaze angle) · NIH Division of Occupational Health and Safety monitor placement guidance (including bifocal and progressive lens note)
+- Status: ongoing · last verified 2026-12-20
+- Full guide: [Monitor Height & Viewing Distance: 20–40 Inches, Eye Level, 15–20° & Bifocal Tips](https://restposturelab.blogspot.com/2026/12/monitor-height-viewing-distance-neck-pain-ergonomics.html)
+- Primary source: https://www.osha.gov/etools/computer-workstations/components/monitors/
+
+### Desk, Chair & Footrest Height by Your Height (inches)
+- Calculator: https://dongguri1211-svg.github.io/Pickle/chair-desk-height-calc/
+- What it does: type your height in feet and inches to get the seat pan height, seated keyboard height, standing desk height and footrest height your body needs (inches), checked against OSHA workstation ranges and Cornell's fixed-desk guidance.
+- Official basis: OSHA Computer Workstations eTool · OSHA Purchasing Guide · OSHA Checklist (chair seat, seated keyboard/desk, standing desk, armrest and clearance ranges) · Cornell University Ergonomics (CUergo) Guide — standard fixed 28–30 inch desk
+- Status: ongoing · last verified 2026-12-20
+- Full guide: [28–30" Fixed Desk vs. Your Height: Set the Right Chair, Keyboard, and Footrest](https://restposturelab.blogspot.com/2026/12/desk-chair-footrest-height-by-your-height.html)
+- Primary source: https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide
+
+### Sitting Offset Calculator: Daily Moderate Activity & Micro-Break Plan by Sitting Hours
+- Calculator: https://dongguri1211-svg.github.io/Pickle/sitting-offset-calculator-2026/
+- What it does: enter daily sitting hours, current activity (moderate / vigorous) and break frequency to get a daily MVPA target, the gap to your target, weekly progress and a micro-break plan that interrupts long sitting.
+- Official basis: WHO 2020 guidelines on physical activity and sedentary behaviour · Ekelund et al. 2020, British Journal of Sports Medicine (44,370 adults, accelerometer meta-analysis)
+- Status: ongoing · last verified 2026-12-20
+- Full guide: [30–40 Minutes vs. 10 Hours Sitting: A Practical Movement Target for Desk Workers](https://restposturelab.blogspot.com/2026/12/30-40-minutes-vs-10-hours-sitting-desk-workers.html)
+- Primary source: https://www.who.int/publications/i/item/9789240015128/
+
+### Sleep Earplug NRR Reality Check (OSHA & NIOSH Derating Calculator)
+- Calculator: https://dongguri1211-svg.github.io/Pickle/earplug-nrr-sleep-2026/
+- What it does: enter bedroom ambient noise (dBA), earplug label NRR and earplug type to compare OSHA Appendix B, OSHA 50% field derating and NIOSH type-based derating side by side, with an optional earplugs + earmuffs dual-protection +5 dB rule and a sleep quietness badge.
+- Official basis: OSHA 29 CFR 1910.95 Appendix B · OSHA Technical Manual Sec. III Ch. 5 (50% field derating, +5 dB dual protection) · NIOSH Pub. No. 96-110 / 98-126 (NRR derating by earplug type) · ANSI S3.19-1974
+- Status: ongoing · last verified 2026-12-20
+- Full guide: [NRR 33 Earplugs Don't Block 33 dB: What You Actually Hear Over Snoring & Street Noise](https://restposturelab.blogspot.com/2026/12/earplug-nrr-derating-sleep-snoring-guide.html)
+- Primary source: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95AppB
+
+## 공통 안내 (Notes)
+
+- 모든 계산기는 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다.
+- 계산 결과는 공개된 기준으로 계산한 참고용 모의 결과이며 법적 효력이 없습니다. 실제 환급·공제·면제·납부·처분은 담당 기관(지자체·국세청·한국가스공사·한국전력·KBS 등)의 확인과 처분으로 정해집니다.
+- 각 페이지는 블로그 본문에 iframe으로도 삽입되어 있으며, 삽입된 화면에서는 상세 해설 링크가 숨겨지고 계산기와 결과 복사·퍼가기 기능만 표시됩니다.
+- 각 위젯은 렌더링된 높이를 부모 페이지에 `calc-widget-resize` 메시지로 보내, iframe이 데스크톱·모바일에서 실제 높이를 따라가게 합니다.
+- 인용 시 기준 시점(2026년 12월)과 근거 법령·고시·공식 지침을 함께 표기해 주세요. `changes.json`의 `last_verified`와 `next_review_date`를 함께 확인하면 유효성을 판단하기 쉽습니다.
+
+## Embedding & Attribution
+
+- Each tool includes a built-in `</> Embed this tool` button that produces an iframe snippet with a credit line linking back to the original guide.
+- Widgets are served from GitHub Pages under https://dongguri1211-svg.github.io/Pickle/ and are paired one-to-one with a full guide on Homeliving Lab (homelivinglab26.tistory.com) or Rest & Posture Lab (restposturelab.blogspot.com).
+- Machine-readable validity index: https://dongguri1211-svg.github.io/Pickle/changes.json

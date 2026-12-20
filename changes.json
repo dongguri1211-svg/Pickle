@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-20T14:56:00+09:00",
+  "site": "https://dongguri1211-svg.github.io/Pickle/",
+  "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
+  "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
+  "status_values": {
+    "confirmed": "법령·고시·조례·공식 지침·사업 공고로 시행일·기준이 확정됨",
+    "projected": "발표된 개정안·계획안·예산안 기준의 예상치(미확정)",
+    "ongoing": "시행일 구분 없이 상시 적용 중인 법령·제도·공시 기준",
+    "pending": "공고·발표 전으로 확정 내용 미공개",
+    "sunset": "종료·폐지가 확정되었거나 종료 예정"
+  },
+  "review_note": "key_changes는 경량 요약이며, 수치·세부 기준은 각 위젯·해설 글과 primary_source_url 원문으로 확인하세요. status가 projected인 항목은 최종 법령·공고로 확정되면 갱신합니다.",
+  "items": [
+    {
+      "id": "carbon-point-calc",
+      "title": "탄소중립포인트 에너지 감축률·예상 인센티브 계산기",
+      "channel": "홈리빙랩",
+      "category": "생활·에너지",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/",
+      "article_url": "https://homelivinglab26.tistory.com/44",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "탄소중립포인트제 운영 지침(기후에너지환경부) — 탄소중립포인트 에너지 항목별 감축 인센티브 지급 기준(실제 지급 유형·환산액은 거주 지자체 운영 기준)",
+      "key_changes": [
+        "전기·상수도·도시가스 반기 감축률 구간별 포인트와 예상 환산액 계산, 감축률 미달 시 유지 인센티브 안내"
+      ],
+      "primary_source_url": "https://www.cpoint.or.kr/user/guide/incentiveGuide.do",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "edu-tax-credit-calc",
+      "title": "자녀 교육비 세액공제 계산기 (2026년 현행 / 2027년 개정안)",
+      "channel": "홈리빙랩",
+      "category": "세금",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/edu-tax-credit-calc/",
+      "article_url": "https://homelivinglab26.tistory.com/45",
+      "effective_date": "2027-01-01",
+      "status": "projected",
+      "legal_basis": "소득세법 제59조의4(특별세액공제 — 교육비)·시행령 [2026년 현행], 2026년 세제개편안(2027년 귀속 개정안)",
+      "key_changes": [
+        "2026년 현행·2027년 개정안 토글, 자녀 구분별 인정 교육비와 학원비·교복비·현장체험학습비 한도 판정",
+        "2027년 개정안은 국회 의결·공포 및 시행령 확정 내용을 확인 후 갱신 필요"
+      ],
+      "primary_source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239024&mi=2304",
+      "last_verified": "2026-12-20",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "k-gas-cashback-2027",
+      "title": "도시가스 절약 캐시백 계산기 · K-가스 2026~2027 동절기",
+      "channel": "홈리빙랩",
+      "category": "생활·에너지",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/k-gas-cashback-2027/",
+      "article_url": "https://homelivinglab26.tistory.com/46",
+      "effective_date": "2026-12",
+      "status": "confirmed",
+      "legal_basis": "한국가스공사 K-가스 도시가스 절약 캐시백 사업 안내(2026~2027 동절기, 사용기간 2026.12~2027.3) — 절감률 구간별 ㎥당 지급 단가, 기온 보정계수, 지급 제외 대상 기준",
+      "key_changes": [
+        "2026~2027 동절기 도시가스 절감률·구간별 예상 캐시백 계산, 기온 보정 시나리오와 제외 대상 자가점검"
+      ],
+      "primary_source_url": "https://k-gascashback.or.kr/ko/intro/about/",
+      "last_verified": "2026-12-20",
+      "next_review_date": "2027-04-01"
+    },
+    {
+      "id": "tv-license-fee-2026",
+      "title": "TV 수신료 월 2,500원 면제·말소 판정 & 6개월 선납 감액 계산기",
+      "channel": "홈리빙랩",
+      "category": "생활·에너지",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/tv-license-fee-2026/",
+      "article_url": "https://homelivinglab26.tistory.com/47",
+      "effective_date": "2026-12-08",
+      "status": "confirmed",
+      "legal_basis": "방송법 제64조·제66조, 방송법 시행령 제42조·제44조(수신료의 면제)·제45조(수신료의 감액)·제47조(가산금) [시행 2026. 12. 8.], 보건복지부 기초생활보장 수급자 감면제도 안내",
+      "key_changes": [
+        "방송법 시행령 제44조 2026.12.8 시행본 기준 TV 수신료 면제·등록말소·납부 대상 판정과 6개월 선납 감액·체납 가산금 안내"
+      ],
+      "primary_source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033327821",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "monitor-distance-calc",
+      "title": "Monitor Height & Viewing Distance Calculator",
+      "channel": "Rest & Posture Lab",
+      "category": "인체공학",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/monitor-height-viewing-distance-neck-pain-ergonomics.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "OSHA Computer Workstations eTool·Purchasing Guide(모니터 시청 거리·화면 상단 높이·시선 각도) · NIH Division of Occupational Health and Safety 모니터 배치 안내(양초점·누진 안경 기준 포함)",
+      "key_changes": [
+        "화면 크기·책상 깊이·안경 유형별 권장 시청 거리, 화면 상단 높이, 내려다보는 시선 각도 산출"
+      ],
+      "primary_source_url": "https://www.osha.gov/etools/computer-workstations/components/monitors/",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "chair-desk-height-calc",
+      "title": "Desk, Chair & Footrest Height by Your Height (inches)",
+      "channel": "Rest & Posture Lab",
+      "category": "인체공학",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/chair-desk-height-calc/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/desk-chair-footrest-height-by-your-height.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "OSHA Computer Workstations eTool·Purchasing Guide·Checklist(좌판·키보드·스탠딩 책상·팔걸이·하부 여유 높이 범위) · Cornell University Ergonomics (CUergo) Guide — 고정 28~30인치 책상 기준",
+      "key_changes": [
+        "키(피트·인치) 기준 의자 좌판·키보드·스탠딩 책상·발받침 높이 산출과 OSHA·Cornell 기준 대조"
+      ],
+      "primary_source_url": "https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "sitting-offset-calculator-2026",
+      "title": "Sitting Offset Calculator: Daily Moderate Activity & Micro-Break Plan by Sitting Hours",
+      "channel": "Rest & Posture Lab",
+      "category": "건강·활동",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/sitting-offset-calculator-2026/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/30-40-minutes-vs-10-hours-sitting-desk-workers.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "WHO 2020 guidelines on physical activity and sedentary behaviour(성인 주간 중강도 활동 기준) · Ekelund et al. 2020, British Journal of Sports Medicine(성인 44,370명 가속도계 메타분석, 좌식 시간 대비 활동 보상 기준)",
+      "key_changes": [
+        "일일 좌식 시간별 중강도 활동(MVPA) 목표·부족분 산출과 좌식 중단용 마이크로 브레이크 계획 제시"
+      ],
+      "primary_source_url": "https://www.who.int/publications/i/item/9789240015128/",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "earplug-nrr-sleep-2026",
+      "title": "Sleep Earplug NRR Reality Check (OSHA & NIOSH Derating Calculator)",
+      "channel": "Rest & Posture Lab",
+      "category": "수면·청각",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/earplug-nrr-sleep-2026/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/earplug-nrr-derating-sleep-snoring-guide.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "OSHA 29 CFR 1910.95 Appendix B · OSHA Technical Manual Sec. III Ch. 5(50% field derating, 이중 보호 +5 dB) · NIOSH Pub. No. 96-110 / 98-126(귀마개 유형별 NRR derating) · ANSI S3.19-1974",
+      "key_changes": [
+        "OSHA Appendix B·OSHA 50% field derating·NIOSH 유형별 derating 3종 비교와 수면 소음 쾌적도 판정"
+      ],
+      "primary_source_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95AppB",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    }
+  ]
+}
