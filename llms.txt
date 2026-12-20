@@ -90,7 +90,7 @@
 - What it does: pick Sealy Current U.S. or a Beautyrest law-tag code (9 / 10 / 6), Sealy top construction, unloaded sag depth, bed size, frame legs and center support, slatted-frame slat width and gap (or base type), mattress age and stains to get a Likely Meets Threshold / Below Threshold / Support or Exclusion Risk verdict on the 1.5" vs. 0.75" sag rules, with the prorated period flagged for Beautyrest Code 6.
 - Official basis: Sealy Mattress and Flat Foundation 10-Year Limited Warranty (current products, 2021–present: > 1.5" quilted or tufted, > 0.75" flat top panel, proper frame, cross-slat spacing, exclusions) · Beautyrest Limited Warranty after March 1, 2015 (Warranty Code chart 9 / 10 / 6, proper frame, open-slat rule, exclusions)
 - Status: ongoing · last verified 2026-12-20
-- Full guide: [0.75" vs. 1.5": Mattress Warranty Sagging Rules, Slat Spacing, and Law Tag Codes](https://restposturelab.blogspot.com/) (44호 발행 후 확정 URL로 역연결 예정)
+- Full guide: [0.75" vs. 1.5": Mattress Warranty Sagging Rules, Slat Spacing, and Law Tag Codes](https://restposturelab.blogspot.com/2026/12/mattress-warranty-sag-threshold-slat-gap-guide.html)
 - Primary source: https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/
 
 ## 공통 안내 (Notes)
