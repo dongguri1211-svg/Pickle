@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T20:39:00+09:00",
+  "updated_at": "2026-12-20T21:00:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -166,6 +166,25 @@
         "44호 발행 후 확정 URL(/48)로 article_url 역연결 예정(현재는 홈리빙랩 루트 임시 연결)"
       ],
       "primary_source_url": "https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=4&searchOption=&searchWord=&seqnum=8333",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "mattress-warranty-sag-2026",
+      "title": "Mattress Warranty Sag Check: 0.75\" vs. 1.5\" Threshold & Law Tag Codes (Sealy & Beautyrest)",
+      "channel": "Rest & Posture Lab",
+      "category": "Sleep · Bedding",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/mattress-warranty-sag-2026/",
+      "article_url": "https://restposturelab.blogspot.com/",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "Sealy® Mattress and Flat Foundation 10-Year Limited Warranty (current products, 2021–present) · Beautyrest® Limited Warranty after March 1, 2015 (Warranty Code chart: 9 · 10 · 6, proper bed frame, cross-slat spacing, exclusions)",
+      "key_changes": [
+        "Sealy(퀼티드/터프티드 >1.5\" vs 평면 >0.75\")·Beautyrest 법적 태그 코드 9·10·6(10년 총/비례보상 기간/허용 함몰)별 무하중 함몰 깊이 판정",
+        "프레임 다리·중앙지지, 파운데이션 없는 갈빗살 폭(≥3\")·간격(≤4\"), 합판·플라스틱 라이너·얼룩 등 제외 사유에 따른 Likely Meets Threshold / Below Threshold / Support·Exclusion Risk 3종 상태와 비례보상(prorated) 구간 안내",
+        "44호 발행 후 확정 URL로 article_url 역연결 예정(현재 Rest & Posture Lab 루트 임시 연결)"
+      ],
+      "primary_source_url": "https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }

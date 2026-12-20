@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 9종(한국어 5종·영어 4종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 5 Korean and 4 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, monitor and desk ergonomics, sitting offset and sleep earplug NRR derating.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 10종(한국어 5종·영어 5종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 5 Korean and 5 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating and mattress warranty sag thresholds.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -51,7 +51,7 @@
 - 상세 해설 글: [20만 원과 50만 원, 일배책 누수 자기부담금과 중복보험 보상액 계산법](https://homelivinglab26.tistory.com/) (44호 발행 후 확정 URL로 역연결 예정)
 - 공식 출처: https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=4&searchOption=&searchWord=&seqnum=8333
 
-## English widgets (Rest & Posture Lab · 4 tools)
+## English widgets (Rest & Posture Lab · 5 tools)
 
 ### Monitor Height & Viewing Distance Calculator
 - Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
@@ -84,6 +84,14 @@
 - Status: ongoing · last verified 2026-12-20
 - Full guide: [NRR 33 Earplugs Don't Block 33 dB: What You Actually Hear Over Snoring & Street Noise](https://restposturelab.blogspot.com/2026/12/earplug-nrr-derating-sleep-snoring-guide.html)
 - Primary source: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95AppB
+
+### Mattress Warranty Sag Check: 0.75" vs. 1.5" Threshold & Law Tag Codes (Sealy & Beautyrest)
+- Calculator: https://dongguri1211-svg.github.io/Pickle/mattress-warranty-sag-2026/
+- What it does: pick Sealy Current U.S. or a Beautyrest law-tag code (9 / 10 / 6), Sealy top construction, unloaded sag depth, bed size, frame legs and center support, slatted-frame slat width and gap (or base type), mattress age and stains to get a Likely Meets Threshold / Below Threshold / Support or Exclusion Risk verdict on the 1.5" vs. 0.75" sag rules, with the prorated period flagged for Beautyrest Code 6.
+- Official basis: Sealy Mattress and Flat Foundation 10-Year Limited Warranty (current products, 2021–present: > 1.5" quilted or tufted, > 0.75" flat top panel, proper frame, cross-slat spacing, exclusions) · Beautyrest Limited Warranty after March 1, 2015 (Warranty Code chart 9 / 10 / 6, proper frame, open-slat rule, exclusions)
+- Status: ongoing · last verified 2026-12-20
+- Full guide: [0.75" vs. 1.5": Mattress Warranty Sagging Rules, Slat Spacing, and Law Tag Codes](https://restposturelab.blogspot.com/) (44호 발행 후 확정 URL로 역연결 예정)
+- Primary source: https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/
 
 ## 공통 안내 (Notes)
 

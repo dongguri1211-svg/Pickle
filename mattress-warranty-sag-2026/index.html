@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattress Warranty Sag Check: 0.75" vs. 1.5" Threshold &amp; Law Tag Codes (Sealy &amp; Beautyrest)</title>
+<meta name="description" content="Enter your mattress brand or Beautyrest law-tag code, unloaded sag depth, bed size, frame support, slat width and gap, mattress age and stains to see whether the sag clears the 1.5\" or 0.75\" warranty bar — or hits a support or exclusion risk.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(143, 192, 212, 0.16);
+    border: 1px solid rgba(143, 192, 212, 0.48);
+    color: #9fd0e2;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; overflow-wrap: anywhere; }
+  .og-bar a { flex: 0 0 auto; color: #9fd0e2; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero .subtitle {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e3f0f7;
+    line-height: 1.4;
+  }
+  .hero p.desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 660px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .badges .warn-badge {
+    background: rgba(204, 108, 52, 0.34);
+    border-color: rgba(255, 186, 138, 0.62);
+    color: #ffe1cc;
+    font-weight: 700;
+  }
+  .badges span[hidden], .subseg[hidden], .embedbox[hidden] { display: none !important; }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 15px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field { min-width: 0; }
+  .field.span2 { grid-column: 1 / -1; }
+  .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8d99; white-space: nowrap; }
+  .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+  input[type="range"] {
+    width: 100%;
+    display: block;
+    margin: 9px 0 2px;
+    accent-color: #2f6f8b;
+    cursor: pointer;
+  }
+  .rscale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #8a9ba5;
+    padding: 0 2px;
+  }
+  .nrow { display: flex; align-items: center; gap: 10px; }
+  .nrow .hrow { flex: 0 0 104px; }
+  .nrow input[type="range"] { flex: 1 1 auto; margin: 0; }
+  .field .hint { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: #7f919c; }
+  .field .hint b { color: #4d6b7c; }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .presets button {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 6px 9px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+    transition: background .15s, border-color .15s;
+  }
+  .presets button b { font-size: 11.5px; font-weight: 700; color: #1c4358; line-height: 1.25; overflow-wrap: anywhere; }
+  .presets button small { font-size: 10px; color: #7f919c; font-weight: 600; }
+  .presets button:hover { border-color: #7fa9bd; }
+  .presets button.on { background: #14344e; border-color: #14344e; }
+  .presets button.on b, .presets button.on small { color: #ffffff; }
+
+  .topt-list { display: flex; flex-direction: column; gap: 6px; }
+  .topt-list.cols2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .topt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .topt:hover { border-color: #7fa9bd; }
+  .topt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .topt-body { flex: 1 1 auto; min-width: 0; }
+  .topt-body b { display: block; font-size: 12px; line-height: 1.3; color: #1c4358; font-weight: 700; }
+  .topt-body small { display: block; font-size: 10.5px; line-height: 1.4; color: #7f919c; margin-top: 2px; }
+  .topt-dot { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid #b9cad4; background: #ffffff; }
+  .topt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .topt.on .topt-dot { border-color: #14344e; background: #14344e; box-shadow: inset 0 0 0 3px #ffffff; }
+  .topt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  .subseg { margin-top: 8px; background: #eef4f7; border: 1px solid #dbe7ed; border-radius: 10px; padding: 8px 9px; }
+  .subseg-lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6d818d; margin-bottom: 5px; }
+  .subseg .hint { margin-top: 6px; }
+  .segs { display: flex; gap: 5px; }
+  .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+    white-space: normal;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .segs button:hover { border-color: #7fa9bd; }
+  .segs button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .segs.seg-group button { padding: 8px 6px; font-size: 11.5px; }
+  .segs button:disabled { opacity: 0.5; cursor: not-allowed; border-color: #d7e2e8; }
+  .segs button.on:disabled { background: #14344e; color: #ffffff; }
+  .field.disabled .lbl { color: #9aa9b2; }
+  .field.disabled .subseg { opacity: 0.72; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lbl2 { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6d818d; margin-bottom: 4px; }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    margin: 16px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    background: #14344e;
+    color: #ffffff;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+    min-width: 0;
+  }
+  .card.good { border-top-color: #2f7d5b; }
+  .card.amber { border-top-color: #b9854f; }
+  .card.bad { border-top-color: #c0563a; }
+  .card.featured { background: #fffdf9; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    line-height: 1.45;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+    overflow-wrap: anywhere;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .card.good .big { color: #1f5f45; }
+  .card.bad .big { color: #9c4324; }
+  .card .pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+  .card.good .pill { background: #e6f4ec; color: #1f5f45; }
+  .card.amber .pill { background: #fdf1e6; color: #8a5a2d; }
+  .card.bad .pill { background: #fbece6; color: #9c4324; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; overflow-wrap: anywhere; }
+  .sub b { color: #22495f; }
+  .sub .f { font-weight: 700; color: #3f6a80; }
+  .cards-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.55; color: #7f919c; }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 14px 15px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .verdict.good { border-top-color: #2f7d5b; }
+  .verdict.amber { border-top-color: #b9854f; }
+  .verdict.bad { border-top-color: #c0563a; }
+  .verdict-top { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: flex-start; }
+  .verdict-main { flex: 1 1 250px; min-width: 0; }
+  .verdict-main .k { margin: 0 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #7b8d98; }
+  .vbadge {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.1px;
+    color: #12455f;
+    background: #eef4f7;
+    border-radius: 10px;
+    padding: 5px 11px;
+    overflow-wrap: anywhere;
+  }
+  .verdict.good .vbadge { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vbadge { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vbadge { background: #fbece6; color: #9c4324; }
+  .vpill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: 3px;
+  }
+  .verdict.good .vpill { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vpill { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vpill { background: #fbece6; color: #9c4324; }
+  .vlevel { flex: 0 0 auto; text-align: right; }
+  .vlevel .big { font-size: 26px; }
+  .vcap { font-size: 10px; color: #8496a0; font-weight: 600; margin-top: 2px; }
+  .gauge { position: relative; margin-top: 12px; padding-top: 2px; }
+  .gauge-track { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #e4edf1; }
+  .gauge-track .gz { display: block; height: 100%; }
+  .gz.under { width: 50%; background: #c9d6de; }
+  .gz.over { flex: 1 1 auto; background: #74b894; }
+  .gline {
+    position: absolute;
+    top: -0.5px;
+    left: 50%;
+    width: 2px;
+    height: 15px;
+    background: #b9854f;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+  .gmark {
+    position: absolute;
+    top: -1.5px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #14344e;
+    box-shadow: 0 1px 4px rgba(16,42,60,0.32);
+    transform: translateX(-50%);
+    transition: left .2s ease;
+  }
+  .gscale { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 1px; font-size: 10px; color: #8a9ba5; line-height: 1; }
+  .gauge-legend { display: flex; flex-wrap: wrap; gap: 3px 11px; margin-top: 5px; font-size: 10.5px; color: #7f919c; line-height: 1.4; }
+  .gauge-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .gauge-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+  .lg.u { background: #c9d6de; }
+  .lg.o { background: #74b894; }
+  .lg.t { background: #b9854f; }
+  .verdict-foot { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #43565e; }
+
+  /* ---------- diagram ---------- */
+  .diagram {
+    margin-top: 12px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 8px 8px 5px;
+  }
+  .diagram .cap {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #7f919c;
+    margin: 1px 4px 3px;
+  }
+  .diagram svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+    overflow-wrap: anywhere;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check.note .tag { background: #eef4f7; color: #526f7e; }
+  .check.note { color: #526f7e; }
+  .check b { color: #1c4358; }
+  .check.warn b { color: #6a3a1e; }
+  .check > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- cautions ---------- */
+  .caution-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .caution-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #f4f8fa;
+    border: 1px solid #dbe7ed;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3f5764;
+  }
+  .caution-item svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #b9854f; }
+  .caution-item.warn { background: #fdf5ee; border-color: #efd8c4; color: #6f4c30; }
+  .caution-item.warn svg { color: #c25f2f; }
+  .caution-item b { display: block; color: #12455f; }
+  .caution-item.warn b { color: #7a4a2d; }
+  .caution-item span { display: block; font-size: 11.5px; color: #647882; margin-top: 2px; }
+  .caution-item.warn span { color: #7b5a3d; }
+  .caution-item > div { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- sources ---------- */
+  .sources {
+    margin-top: 14px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 11px 13px 9px;
+  }
+  .sources .src-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .sources ul { list-style: none; margin: 0; padding: 0; }
+  .sources li { font-size: 12px; line-height: 1.5; padding: 5px 0; border-top: 1px dashed #e3ebef; overflow-wrap: anywhere; }
+  .sources li:first-child { border-top: 0; padding-top: 2px; }
+  .sources a { color: #1f5d7c; font-weight: 600; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .og-bar { padding: 8px 14px; font-size: 10px; }
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .hero .subtitle { font-size: 12.5px; }
+    .hero p.desc { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 11px; padding: 11px; }
+    .field.span2 { grid-column: auto; }
+    .topt-list.cols2 { grid-template-columns: 1fr; }
+    .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    .vlevel .big { font-size: 24px; }
+    .vbadge { font-size: 15px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="og-bar">
+    <span class="og-tag">Official basis</span>
+    <span class="og-law">Sealy Mattress &amp; Flat Foundation 10-Year Limited Warranty (2021–present) · Beautyrest Warranty after Mar 1, 2015 — Law Tag Codes 9 · 10 · 6</span>
+    <a href="https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/" target="_blank" rel="noopener">Sealy ↗</a>
+    <a href="https://www.beautyrest.com/pages/warranties-after-march" target="_blank" rel="noopener">Beautyrest ↗</a>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Mattress warranty calculator</p>
+    <h1>Mattress Warranty Sag Check</h1>
+    <p class="subtitle">0.75" vs. 1.5" thresholds, slat spacing &amp; law tag codes — Sealy and Beautyrest</p>
+    <p class="desc">A dip in your mattress is only a warranty defect if it beats the bar printed on your law tag. Choose the brand or Beautyrest code, enter the sag depth measured with no weight on the bed, and check the frame legs, slat spacing, mattress age and stains that can sink an otherwise valid claim.</p>
+    <div class="badges">
+      <span>Sealy 10-year limited warranty</span>
+      <span>Beautyrest codes 9 · 10 · 6</span>
+      <span>Unloaded measurement</span>
+      <span class="warn-badge" data-role="heroBadge" hidden></span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field span2">
+        <span class="lbl" id="brand-lbl">Brand / Warranty Type</span>
+        <div class="topt-list cols2" role="radiogroup" aria-labelledby="brand-lbl">
+          <label class="topt brandopt on" data-brand="sealy">
+            <input type="radio" name="brand" value="sealy" checked data-role="brandSealy">
+            <span class="topt-body"><b>Sealy Current U.S.</b><small>2021–present · 10-year limited · quilted &gt; 1.5" / flat &gt; 0.75"</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt brandopt" data-brand="br9">
+            <input type="radio" name="brand" value="br9" data-role="brand9">
+            <span class="topt-body"><b>Beautyrest Code 9</b><small>10 yr total / 10 yr non-prorated · &gt; 1.5"</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt brandopt" data-brand="br10">
+            <input type="radio" name="brand" value="br10" data-role="brand10">
+            <span class="topt-body"><b>Beautyrest Code 10</b><small>10 yr total / 10 yr non-prorated · &gt; 0.75"</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt brandopt" data-brand="br6">
+            <input type="radio" name="brand" value="br6" data-role="brand6">
+            <span class="topt-body"><b>Beautyrest Code 6</b><small>10 yr total / 3 yr non-prorated · &gt; 1.5"</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="hint">Find the <b>Warranty</b> field on the white law tag: Sealy prints a fraction like 10/10, Beautyrest prints a single code (9, 10, 6, …).</p>
+      </div>
+
+      <div class="field span2" data-role="topField">
+        <span class="lbl" id="top-lbl">Top Construction (Sealy only)</span>
+        <div class="segs seg-group" data-role="topSeg" role="group" aria-labelledby="top-lbl">
+          <button type="button" data-top="quilted" class="on" aria-pressed="true">Quilted / Tufted (&gt; 1.5")</button>
+          <button type="button" data-top="flat" aria-pressed="false">Flat / Non-quilted (&gt; 0.75")</button>
+        </div>
+        <p class="hint" data-role="topHint"></p>
+      </div>
+
+      <div class="field span2">
+        <label class="lbl" for="sag-num">Unloaded Sag Depth</label>
+        <div class="nrow">
+          <div class="hrow">
+            <input id="sag-num" type="number" inputmode="decimal" min="0" max="4" step="0.05" value="1.6" data-role="sagNum" aria-label="Unloaded sag depth in inches">
+            <span class="unit">in</span>
+          </div>
+          <input id="sag-range" type="range" min="0" max="4" step="0.05" value="1.6" data-role="sagRange" aria-label="Unloaded sag depth slider">
+        </div>
+        <div class="rscale"><span>0"</span><span>1"</span><span>2"</span><span>3"</span><span>4"</span></div>
+        <div class="presets" data-role="sagPresets" role="group" aria-label="Sag depth presets">
+          <button type="button" data-sag="0.75" aria-pressed="false"><b>0.75"</b><small>flat / Code 10 bar</small></button>
+          <button type="button" data-sag="0.8" aria-pressed="false"><b>0.80"</b><small>just over 0.75"</small></button>
+          <button type="button" data-sag="1.5" aria-pressed="false"><b>1.50"</b><small>quilted / Code 9 bar</small></button>
+          <button type="button" data-sag="1.55" aria-pressed="false"><b>1.55"</b><small>just over 1.5"</small></button>
+          <button type="button" data-sag="2" aria-pressed="false"><b>2.00"</b><small>deep dip</small></button>
+        </div>
+        <p class="hint">Lay a straightedge across the mattress and measure the deepest dip with a ruler — with <b>no weight or pressure</b> on the bed.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="bed-lbl">Bed Size</span>
+        <div class="segs seg-group" data-role="bedSeg" role="group" aria-labelledby="bed-lbl">
+          <button type="button" data-bed="twin" aria-pressed="false">Twin / Full</button>
+          <button type="button" data-bed="queen" class="on" aria-pressed="true">Queen / King / Cal King</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="frame-lbl">Frame Legs &amp; Center Support</span>
+        <div class="segs seg-group" data-role="frameSeg" role="group" aria-labelledby="frame-lbl">
+          <button type="button" data-frame="adequate" class="on" aria-pressed="true">Adequate</button>
+          <button type="button" data-frame="insufficient" aria-pressed="false">Insufficient</button>
+        </div>
+        <p class="hint" data-role="frameHint"></p>
+      </div>
+
+      <div class="field span2">
+        <span class="lbl" id="slat-lbl">Slatted Frame without Foundation?</span>
+        <div class="segs seg-group" data-role="slatSeg" role="group" aria-labelledby="slat-lbl">
+          <button type="button" data-slat="no" class="on" aria-pressed="true">No (Box Spring / Solid Platform)</button>
+          <button type="button" data-slat="yes" aria-pressed="false">Yes (Slatted Frame Only)</button>
+        </div>
+        <div class="subseg" data-role="slatBox" hidden>
+          <span class="subseg-lbl">Slat measurements (no foundation)</span>
+          <div class="grid2">
+            <div>
+              <label class="lbl2" for="slatw-num">Slat width (in)</label>
+              <div class="hrow">
+                <input id="slatw-num" type="number" inputmode="decimal" min="1" max="8" step="0.1" value="3.0" data-role="slatW" aria-label="Slat width in inches">
+                <span class="unit">in</span>
+              </div>
+            </div>
+            <div>
+              <label class="lbl2" for="gap-num">Gap between slats (in)</label>
+              <div class="hrow">
+                <input id="gap-num" type="number" inputmode="decimal" min="0.5" max="10" step="0.1" value="3.5" data-role="gap" aria-label="Gap between slats in inches">
+                <span class="unit">in</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Sealy: cross slats must be at least <b>3.0" wide</b> and no more than <b>4.0" apart</b> when no foundation is used.</p>
+        </div>
+        <div class="subseg" data-role="baseBox">
+          <span class="subseg-lbl">What is directly under the mattress?</span>
+          <div class="segs" data-role="baseSeg" role="group" aria-label="Base type">
+            <button type="button" data-base="box" class="on" aria-pressed="true">Box spring / foundation or adjustable base</button>
+            <button type="button" data-base="plywood" aria-pressed="false">Plywood / plastic liner</button>
+          </div>
+          <p class="hint">Sealy lists plywood and plastic liners as inadequate bases. Beautyrest accepts hardboard, plywood or particle board as a solid platform over slats.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="age-num">Mattress Age (years)</label>
+        <div class="nrow">
+          <div class="hrow">
+            <input id="age-num" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="3" data-role="ageNum" aria-label="Mattress age in years">
+            <span class="unit">yr</span>
+          </div>
+          <input id="age-range" type="range" min="0" max="15" step="0.5" value="3" data-role="ageRange" aria-label="Mattress age slider">
+        </div>
+        <p class="hint">Years since purchase (Sealy) or delivery (Beautyrest): 2026 − purchase year.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="stain-lbl">Visible Stains / Liquid Damage?</span>
+        <div class="segs seg-group" data-role="stainSeg" role="group" aria-labelledby="stain-lbl">
+          <button type="button" data-stains="no" class="on" aria-pressed="true">No</button>
+          <button type="button" data-stains="yes" aria-pressed="false">Yes</button>
+        </div>
+        <p class="hint">Stains, liquid damage, burns and tears are listed exclusions on both warranties.</p>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="num">1</span> Your numbers at a glance</div>
+    <div class="cards">
+      <div class="card" data-role="card1">
+        <h3>Sag vs. threshold</h3>
+        <div class="big" data-role="c1Big">–</div>
+        <span class="pill" data-role="c1Pill">–</span>
+        <div class="sub" data-role="c1Sub"></div>
+      </div>
+      <div class="card" data-role="card2">
+        <h3>Frame, base &amp; condition</h3>
+        <div class="big" data-role="c2Big">–</div>
+        <span class="pill" data-role="c2Pill">–</span>
+        <div class="sub" data-role="c2Sub"></div>
+      </div>
+      <div class="card featured" data-role="card3">
+        <h3>Warranty window</h3>
+        <div class="big" data-role="c3Big">–</div>
+        <span class="pill" data-role="c3Pill">–</span>
+        <div class="sub" data-role="c3Sub"></div>
+      </div>
+    </div>
+    <p class="cards-note">The verdict below combines all three: a deep sag counts only while the warranty term is open and the frame, base and mattress condition pass the listed exclusions.</p>
+
+    <div class="section-title"><span class="num">2</span> Warranty Claim Outlook</div>
+    <div class="verdict" data-role="verdict">
+      <div class="verdict-top">
+        <div class="verdict-main">
+          <p class="k">Claim outlook · Sealy &amp; Beautyrest published terms</p>
+          <div><span class="vbadge" data-role="vBadge">–</span><span class="vpill" data-role="vPill">–</span></div>
+          <div class="sub" data-role="vSub"></div>
+        </div>
+        <div class="vlevel">
+          <div class="big" data-role="vNum">–</div>
+          <div class="vcap" data-role="vCap">sag vs. threshold</div>
+        </div>
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track"><span class="gz under" data-role="gUnder"></span><span class="gz over"></span></div>
+        <span class="gline" data-role="gline"></span>
+        <span class="gmark" data-role="gmark"></span>
+      </div>
+      <div class="gscale"><span>0"</span><span>1"</span><span>2"</span><span>3"</span><span>4"</span></div>
+      <div class="gauge-legend">
+        <span><i class="lg u"></i>Under the bar · normal impression (not covered)</span>
+        <span><i class="lg o"></i>Over the bar · sag defect if support passes</span>
+        <span><i class="lg t"></i>Bar: greater than <span data-role="lgThr">1.5"</span></span>
+      </div>
+      <div class="verdict-foot" data-role="vFoot"></div>
+    </div>
+
+    <div class="diagram">
+      <div class="cap" data-role="diagCap">Unloaded sag measured from a straightedge across the top — no weight or pressure.</div>
+      <svg viewBox="0 0 460 190" role="img" aria-label="Cross-section of a mattress showing the straightedge across the top, the unloaded sag depth below it, and the warranty threshold line.">
+        <rect x="24" y="46" width="412" height="108" rx="10" fill="#f4f8fa" stroke="#d7e2e8"></rect>
+        <path data-role="dipfill" d="" fill="rgba(47,111,139,0.10)"></path>
+        <path data-role="surface" d="" fill="none" stroke="#2f6f8b" stroke-width="2.4" stroke-linecap="round"></path>
+        <line x1="14" y1="46" x2="446" y2="46" stroke="#14344e" stroke-width="2.2" stroke-linecap="round"></line>
+        <line x1="14" y1="40" x2="14" y2="52" stroke="#14344e" stroke-width="2" stroke-linecap="round"></line>
+        <line x1="446" y1="40" x2="446" y2="52" stroke="#14344e" stroke-width="2" stroke-linecap="round"></line>
+        <text x="16" y="28" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#6d818d">STRAIGHTEDGE ACROSS THE TOP</text>
+        <line data-role="thrLine" x1="56" y1="72" x2="404" y2="72" stroke="#b9854f" stroke-width="1.4" stroke-dasharray="4 3"></line>
+        <text data-role="thrLabel" x="404" y="67" text-anchor="end" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#a9662f">1.5" bar</text>
+        <line data-role="dimV" x1="230" y1="47" x2="230" y2="73" stroke="#14344e" stroke-width="1.6"></line>
+        <line x1="224" y1="46" x2="236" y2="46" stroke="#14344e" stroke-width="1.6"></line>
+        <line data-role="dimB" x1="224" y1="73" x2="236" y2="73" stroke="#14344e" stroke-width="1.6"></line>
+        <text data-role="sagLabel" x="242" y="64" font-family="sans-serif" font-size="12" font-weight="700" fill="#12455f">1.60"</text>
+        <text data-role="sagSub" x="242" y="75" font-family="sans-serif" font-size="9" font-weight="600" fill="#7f919c">unloaded sag</text>
+        <text x="24" y="174" font-family="sans-serif" font-size="9.5" fill="#8496a0">Mattress cross-section — dip drawn to scale (0–4 in)</text>
+      </svg>
+    </div>
+
+    <div class="tbl-title">Your numbers, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Your result</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="tbl-title">Why this verdict</div>
+    <div class="checks" data-role="checks"></div>
+
+    <div class="tbl-title">Before you file — checklist</div>
+    <div class="checks">
+      <div class="check"><span class="tag">STEP</span><span><b>Straightedge + unloaded measurement.</b> Lay a straightedge across the mattress, measure the deepest dip with a ruler, and take the reading before anyone sits or leans on the bed — Sealy requires measuring with no weight or pressure applied.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Photograph the law tag.</b> The Warranty field holds the code (Beautyrest 9 / 10 / 6, or Sealy 10/10) and the serial number your claim is judged on. Do not remove or discard the tag.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Keep the original receipt.</b> Both warranties cover only the original purchaser from an authorized retailer and run from the purchase date (Sealy) or delivery date (Beautyrest).</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Photograph the frame and base.</b> Shoot the legs, the rigid center support and the slat spacing, plus the top of the mattress — claims require proof of proper support and condition.</span></div>
+    </div>
+
+    <div class="caution-box">
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.7L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Measure with no weight on the mattress.</b>
+          <span>Sealy's warranty requires the indentation to be measured without applying weight or pressure. Leaning on the bed, sitting on it or pressing with a hand inflates the dip and can invalidate the reading.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path><path d="M3 3l18 18"></path></svg>
+        <div>
+          <b>Normal softening is not a defect.</b>
+          <span>Body impressions up to the bar — 1.5" on quilted or tufted tops, 0.75" on flat tops, or the allowance coded on your Beautyrest law tag — are treated as normal wear. Rotate the mattress every 6 months and use a protector pad.</span>
+        </div>
+      </div>
+      <div class="caution-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>General reference guide based on published warranty terms; final eligibility depends on the exact Law Tag code, retailer/manufacturer inspection, and specific exclusions.</b>
+          <span>Both warranties are limited to the original purchaser from an authorized retailer and also exclude misuse, unauthorized resale, burns, cuts and tears.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <div class="src-title">Official sources</div>
+      <ul>
+        <li><a href="https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/" target="_blank" rel="noopener">Sealy — Mattress and Flat Foundation 10-Year Limited Warranty (current products, 2021–present) ↗</a></li>
+        <li><a href="https://www.beautyrest.com/pages/warranties-after-march" target="_blank" rel="noopener">Beautyrest — Warranty Information After March 1, 2015 (proper use, exclusions, term) ↗</a></li>
+        <li><a href="https://www.beautyrest.com/pages/warranty" target="_blank" rel="noopener">Beautyrest — Warranty page: Warranty Code chart (9 · 10 · 6) &amp; claim form ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy Result
+      </button>
+      <button type="button" data-role="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        Export CSV
+      </button>
+      <button type="button" data-role="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        Reset
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the numbers, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · The Warranty field on the mattress law tag decides the rule. <b>Sealy's current U.S. warranty</b> (products from 2021) covers a visible indentation <b>greater than 1.5 in</b> for quilted or tufted mattresses and <b>greater than 0.75 in</b> for flat top panel mattresses without quilting or tufting — "greater than" means a reading of exactly 1.5 in (or 0.75 in) is <i>not</i> over the bar. Sealy measures with no weight or pressure on the mattress. Sealy's Warranty field can also be a fraction such as 5/10: the number left of the slash is the non-prorated period, and the right number is the total term (10 years). <b>Beautyrest's warranty for products made after March 1, 2015</b> sets the allowance by law-tag code: <b>Code 9</b> = 10-year total, 10 years non-prorated, 1.5 in; <b>Code 10</b> = 10 years / 10 years, 0.75 in; <b>Code 6</b> = 10-year total, 3 years non-prorated, 1.5 in. After the non-prorated years, repair or replacement is prorated; after the total term the warranty is expired. <b>Proper support:</b> a proper frame includes a center support and at least 5 legs for Queen, King and Cal King (one leg serving as a rigid center support), or 4 legs for Twin and Full. With no foundation on a slatted frame, Sealy requires cross slats at least 3 in wide and no more than 4 in apart; plywood and plastic liners are listed as inadequate bases (Beautyrest instead asks for a hardboard, plywood or particle-board platform when slat gaps exceed 2 in). <b>Exclusions:</b> stains, liquid damage, burns, cuts and tears, and unsanitary condition. General reference guide based on published warranty terms; final eligibility depends on the exact Law Tag code, retailer/manufacturer inspection, and specific exclusions.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var POST_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/mattress-warranty-sag-2026/';
+  var SAG_MIN = 0, SAG_MAX = 4;
+  var AGE_MIN = 0, AGE_MAX = 15;
+  var SLATW_MIN = 1, SLATW_MAX = 8, GAP_MIN = 0.5, GAP_MAX = 10;
+  var SAG_PRESETS = [0.75, 0.8, 1.5, 1.55, 2];
+
+  var BRANDS = {
+    sealy: { name: 'Sealy Current U.S.', total: 10, nonPro: 10, threshold: null,
+      codeNote: 'Sealy 10-Year Limited Warranty (current products, 2021–present) · run from original purchase date' },
+    br9: { name: 'Beautyrest Code 9', total: 10, nonPro: 10, threshold: 1.5,
+      codeNote: 'Law tag code 9 · 10 yr total / 10 yr non-prorated · normal impression 1.5"' },
+    br10: { name: 'Beautyrest Code 10', total: 10, nonPro: 10, threshold: 0.75,
+      codeNote: 'Law tag code 10 · 10 yr total / 10 yr non-prorated · normal impression 0.75"' },
+    br6: { name: 'Beautyrest Code 6', total: 10, nonPro: 3, threshold: 1.5,
+      codeNote: 'Law tag code 6 · 10 yr total / 3 yr non-prorated · normal impression 1.5"' }
+  };
+
+  var state = {
+    brand: 'sealy', top: 'quilted', bed: 'queen', frame: 'adequate', slat: 'no', base: 'box', stains: 'no',
+    lastSag: 1.6, lastAge: 3, lastSlatW: 3.0, lastGap: 3.5, copy: '', csv: ''
+  };
+
+  function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function round2(v) { return Math.round(v * 100) / 100; }
+  function round1(v) { return Math.round(v * 10) / 10; }
+  function fmt2(v) { return round2(v).toFixed(2); }
+  function fmtIn(v) { var r = round1(v); return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1); }
+  function fmtAge(v) { return fmtIn(v); }
+  function fmtThr(t) { return t === 0.75 ? '0.75"' : '1.5"'; }
+  function strip(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, ''); }
+
+  function markBrand() {
+    var opts = document.querySelectorAll('.brandopt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-brand') === state.brand;
+      opts[i].classList.toggle('on', on);
+      var inp = opts[i].querySelector('input');
+      if (inp) inp.checked = on;
+    }
+    var dis = state.brand !== 'sealy';
+    q('topField').classList.toggle('disabled', dis);
+    var tbs = q('topSeg').querySelectorAll('button');
+    for (var j = 0; j < tbs.length; j++) tbs[j].disabled = dis;
+    q('topHint').innerHTML = dis
+      ? 'Sealy only — <b>' + BRANDS[state.brand].name + '</b> sets its bar by the law tag code instead: greater than <b>' + fmtThr(BRANDS[state.brand].threshold) + '</b>.'
+      : 'Sealy\'s current U.S. warranty sets the bar by top type: <b>&gt; 1.5"</b> quilted or tufted, <b>&gt; 0.75"</b> flat top panel.';
+  }
+
+  function markSeg(seg, attr, val) {
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute(attr) === val;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function findBtn(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'BUTTON') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function notifyHeight() {
+    clearTimeout(notifyHeight._t);
+    notifyHeight._t = setTimeout(function () {
+      if (window.__mattressSendHeight) window.__mattressSendHeight();
+    }, 20);
+  }
+
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+
+  function calc() {
+    /* ---------- read inputs ---------- */
+    var sagRaw = num(q('sagNum').value);
+    var sag = round2(clamp(isFinite(sagRaw) ? sagRaw : state.lastSag, SAG_MIN, SAG_MAX));
+    state.lastSag = sag;
+
+    var ageRaw = num(q('ageNum').value);
+    var age = round1(clamp(isFinite(ageRaw) ? ageRaw : state.lastAge, AGE_MIN, AGE_MAX));
+    state.lastAge = age;
+
+    var slatWRaw = num(q('slatW').value);
+    var slatW = round1(clamp(isFinite(slatWRaw) ? slatWRaw : state.lastSlatW, SLATW_MIN, SLATW_MAX));
+    state.lastSlatW = slatW;
+    var gapRaw = num(q('gap').value);
+    var gap = round1(clamp(isFinite(gapRaw) ? gapRaw : state.lastGap, GAP_MIN, GAP_MAX));
+    state.lastGap = gap;
+
+    /* ---------- rules ---------- */
+    var b = BRANDS[state.brand];
+    var isSealy = state.brand === 'sealy';
+    var threshold = isSealy ? (state.top === 'quilted' ? 1.5 : 0.75) : b.threshold;
+    var topName = state.top === 'quilted' ? 'Quilted / Tufted' : 'Flat / Non-quilted';
+    var threshRule = isSealy
+      ? (state.top === 'quilted' ? 'Quilted / tufted top: greater than 1.5"' : 'Flat top panel: greater than 0.75"')
+      : b.name + ': greater than ' + fmtThr(threshold);
+    var threshWho = isSealy
+      ? (state.top === 'quilted' ? 'a quilted or tufted Sealy top' : 'a flat, non-quilted Sealy top')
+      : b.name;
+
+    var over = sag > threshold + 1e-9;
+    var atBar = !over && Math.abs(sag - threshold) < 1e-9;
+    var margin = round2(sag - threshold);
+    var within = age <= b.total + 1e-9;
+    var expired = !within;
+    var prorated = within && age > b.nonPro + 1e-9;
+
+    var bedName = state.bed === 'queen' ? 'Queen / King / Cal King' : 'Twin / Full';
+    var frameReq = state.bed === 'queen' ? '5+ legs including a rigid center support' : '4+ legs';
+    var frameAdequate = state.frame === 'adequate';
+    var slatOnly = state.slat === 'yes';
+    var slatWidthBad = slatOnly && slatW < 3.0 - 1e-9;
+    var slatGapBad = slatOnly && gap > 4.0 + 1e-9;
+    var slatBad = slatWidthBad || slatGapBad;
+    var basePlywood = !slatOnly && state.base === 'plywood';
+    var baseBad = basePlywood && isSealy;
+    var stains = state.stains === 'yes';
+
+    var riskShortParts = [], riskPlainParts = [];
+    if (!frameAdequate) { riskShortParts.push('Frame support'); riskPlainParts.push('frame legs / center support insufficient'); }
+    if (slatBad) {
+      riskShortParts.push('Slat spacing');
+      var sw = [];
+      if (slatWidthBad) sw.push('slat width ' + fmtIn(slatW) + '" (minimum 3.0")');
+      if (slatGapBad) sw.push('slat gap ' + fmtIn(gap) + '" (maximum 4.0")');
+      riskPlainParts.push(sw.join(' and '));
+    }
+    if (baseBad) { riskShortParts.push('Plywood base'); riskPlainParts.push('plywood / plastic-liner base (inadequate base)'); }
+    if (stains) { riskShortParts.push('Stains'); riskPlainParts.push('visible stains / liquid damage'); }
+    var hasRisk = riskShortParts.length > 0;
+    var riskShort = riskShortParts.join(' · ');
+    var riskPlain = riskPlainParts.join('; ');
+
+    var statusKey, statusLabel, cls;
+    if (expired) { statusKey = 'expired'; statusLabel = 'Below Threshold'; cls = 'bad'; }
+    else if (!over) { statusKey = 'below'; statusLabel = 'Below Threshold'; cls = 'bad'; }
+    else if (hasRisk) { statusKey = 'risk'; statusLabel = 'Support / Exclusion Risk'; cls = 'amber'; }
+    else { statusKey = 'meets'; statusLabel = 'Likely Meets Threshold'; cls = 'good'; }
+
+    /* ---------- dynamic hints ---------- */
+    q('frameHint').innerHTML = state.bed === 'queen'
+      ? 'Adequate = <b>5+ legs</b> with one leg as a <b>rigid center support</b> for Queen / King / Cal King.'
+      : 'Adequate = at least <b>4 legs</b> for Twin / Full.';
+    q('lgThr').textContent = fmtThr(threshold);
+
+    /* ---------- presets highlight ---------- */
+    var pbs = q('sagPresets').querySelectorAll('button');
+    for (var p = 0; p < pbs.length; p++) {
+      var on = Math.abs(parseFloat(pbs[p].getAttribute('data-sag')) - sag) < 1e-9;
+      pbs[p].classList.toggle('on', on);
+      pbs[p].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    /* ---------- section 1: three cards ---------- */
+    var marginTxt = over ? ('+' + fmt2(margin) + '" above the bar.') : (atBar ? 'Exactly at the bar — the rule is strictly greater than.' : (fmt2(-margin) + '" below the bar.'));
+    q('card1').className = 'card ' + (over ? 'good' : 'bad');
+    q('c1Big').innerHTML = fmt2(sag) + ' <span class="u">in</span>';
+    q('c1Pill').textContent = over ? ('Over the ' + fmtThr(threshold) + ' bar') : (atBar ? ('At the ' + fmtThr(threshold) + ' bar — not over') : ('Under the ' + fmtThr(threshold) + ' bar'));
+    q('c1Sub').innerHTML = '<span class="f">' + threshRule + '</span><br>' + marginTxt;
+
+    var supOK = !hasRisk;
+    var supportSummary;
+    if (slatOnly) {
+      supportSummary = 'Slats ' + fmtIn(slatW) + '" wide · ' + fmtIn(gap) + '" gap (need ≥ 3" wide, ≤ 4" apart) · Stains: ' + (stains ? 'Yes' : 'No');
+    } else {
+      supportSummary = (basePlywood ? (isSealy ? 'Base: plywood / plastic liner' : 'Base: solid platform (hardboard / plywood)') : 'Base: box spring / foundation') + ' · Stains: ' + (stains ? 'Yes' : 'No');
+    }
+    q('card2').className = 'card ' + (supOK ? 'good' : 'amber');
+    q('c2Big').innerHTML = supOK ? 'OK' : 'Check';
+    q('c2Pill').textContent = supOK ? 'No support or condition flags' : riskShort;
+    q('c2Sub').innerHTML = '<span class="f">' + bedName + ' · ' + (frameAdequate ? 'frame adequate' : 'frame insufficient') + '</span><br>' + supportSummary;
+
+    q('card3').className = 'card ' + (expired ? 'bad' : (prorated ? 'amber' : 'good'));
+    q('c3Big').innerHTML = 'Year ' + fmtAge(age) + ' <span class="u">of ' + b.total + '</span>';
+    q('c3Pill').textContent = expired ? 'Expired' : (prorated ? 'Prorated period · year ' + (b.nonPro + 1) + '–' + b.total : 'Non-prorated period');
+    q('c3Sub').innerHTML = '<span class="f">' + b.total + '-year term · ' + b.nonPro + ' yr non-prorated</span><br>' +
+      (expired
+        ? 'Term ended at year ' + b.total + ' — claim window closed.'
+        : (prorated
+          ? 'Years ' + (b.nonPro + 1) + '–' + b.total + ' are prorated: you share part of the repair or replacement cost.'
+          : 'Non-prorated through year ' + b.nonPro + ' — no cost sharing.'));
+
+    /* ---------- section 2: verdict ---------- */
+    var depthHtml = over
+      ? 'The unloaded sag of <b>' + fmt2(sag) + '"</b> is <b>' + fmt2(margin) + '" over</b> the <b>' + fmtThr(threshold) + '</b> bar for ' + threshWho + '.'
+      : (atBar
+        ? 'The unloaded sag of <b>' + fmt2(sag) + '"</b> sits <b>exactly at</b> the <b>' + fmtThr(threshold) + '</b> bar — the warranty covers <b>greater than</b> ' + fmtThr(threshold) + ', so it does not qualify.'
+        : 'The unloaded sag of <b>' + fmt2(sag) + '"</b> is <b>' + fmt2(-margin) + '" under</b> the <b>' + fmtThr(threshold) + '</b> bar for ' + threshWho + '.');
+
+    var subHtml;
+    if (statusKey === 'expired') {
+      subHtml = '<b>Warranty expired:</b> at <b>' + fmtAge(age) + ' years</b> the mattress is past the <b>' + b.total + '-year</b> total term (' + b.name + '). ' + depthHtml;
+    } else if (statusKey === 'below') {
+      subHtml = depthHtml + ' Impressions up to the bar are excluded as normal wear, not a defect.';
+    } else if (statusKey === 'risk') {
+      subHtml = depthHtml + ' But the claim can still be denied: <b>' + riskPlain + '</b> is a listed support or exclusion problem.';
+    } else {
+      subHtml = depthHtml + ' The frame, base and mattress condition also pass the listed requirements.' +
+        (prorated ? ' Coverage is now in the <b>prorated period</b> (year ' + (b.nonPro + 1) + '–' + b.total + '), so you share part of any repair or replacement cost.' : '');
+    }
+
+    var vNumHtml, vCapTxt;
+    if (statusKey === 'expired') {
+      vNumHtml = fmtAge(age) + ' <span class="u">yr</span>';
+      vCapTxt = 'warranty ended at year ' + b.total;
+    } else {
+      var sign = margin > 1e-9 ? '+' : (margin < -1e-9 ? '−' : '');
+      vNumHtml = sign + fmt2(Math.abs(margin)) + ' <span class="u">in</span>';
+      vCapTxt = (margin > 1e-9 ? 'above' : (margin < -1e-9 ? 'below' : 'at')) + ' the ' + fmtThr(threshold) + ' bar';
+    }
+
+    var vPillTxt = expired ? 'Expired' : (prorated ? 'Prorated period · year ' + (b.nonPro + 1) + '–' + b.total : 'Non-prorated period');
+    var vFootTxt;
+    if (statusKey === 'meets') {
+      vFootTxt = prorated
+        ? 'Your numbers clear the published bar, but the non-prorated years are over — expect a prorated share of any repair or replacement cost.'
+        : 'Your numbers clear the published bar. File with the law tag code, the original receipt, and photos of the unloaded sag and the frame.';
+    } else if (statusKey === 'below') {
+      vFootTxt = 'A sagging claim is unlikely to be approved at this depth. Softening and impressions within the allowance are treated as normal wear, not a defect.';
+    } else if (statusKey === 'expired') {
+      vFootTxt = 'The warranty term has ended, so a sagging claim is no longer available under this code.';
+    } else {
+      vFootTxt = 'The depth is over the bar, but the listed support or condition issue can void the claim — fix it and photograph the frame before filing.';
+    }
+
+    q('verdict').className = 'verdict ' + cls;
+    q('vBadge').textContent = statusLabel;
+    q('vPill').textContent = vPillTxt;
+    q('vSub').innerHTML = subHtml;
+    q('vNum').innerHTML = vNumHtml;
+    q('vCap').textContent = vCapTxt;
+    q('vFoot').textContent = vFootTxt;
+
+    var gmarkColor = statusKey === 'meets' ? '#2f7d5b' : (statusKey === 'risk' ? '#b9854f' : (statusKey === 'expired' ? '#8496a0' : '#c0563a'));
+    q('gmark').style.borderColor = gmarkColor;
+    q('gUnder').style.width = (threshold / 3 * 100).toFixed(2) + '%';
+    q('gline').style.left = (threshold / 3 * 100).toFixed(2) + '%';
+    q('gmark').style.left = clamp(sag / 3 * 100, 1.5, 98.5).toFixed(1) + '%';
+
+    /* ---------- hero badge ---------- */
+    var hb = q('heroBadge');
+    if (statusKey === 'meets' && !prorated) {
+      hb.hidden = true;
+      hb.textContent = '';
+    } else if (statusKey === 'meets') {
+      hb.hidden = false;
+      hb.textContent = 'Prorated period · year ' + (b.nonPro + 1) + '–' + b.total;
+    } else if (statusKey === 'expired') {
+      hb.hidden = false;
+      hb.textContent = 'Warranty expired · year ' + fmtAge(age) + ' of ' + b.total;
+    } else if (statusKey === 'below') {
+      hb.hidden = false;
+      hb.textContent = (atBar ? 'At the ' : 'Below the ') + fmtThr(threshold) + ' bar · ' + fmt2(sag) + '"';
+    } else {
+      hb.hidden = false;
+      hb.textContent = 'Exclusion risk · ' + riskShort;
+    }
+
+    /* ---------- diagram ---------- */
+    var baseY = 46, pxIn = 17;
+    var dip = sag * pxIn;
+    var yDip = round1(baseY + dip);
+    var surf = 'M24 ' + baseY + ' C110 ' + baseY + ' 130 ' + yDip + ' 230 ' + yDip + ' C330 ' + yDip + ' 350 ' + baseY + ' 436 ' + baseY;
+    q('surface').setAttribute('d', surf);
+    q('dipfill').setAttribute('d', surf + ' Z');
+    var yT = round1(baseY + threshold * pxIn);
+    q('thrLine').setAttribute('y1', yT);
+    q('thrLine').setAttribute('y2', yT);
+    q('thrLabel').setAttribute('y', round1(yT - 5));
+    q('thrLabel').textContent = fmtThr(threshold) + ' bar';
+    q('dimV').setAttribute('y2', Math.max(baseY + 1, yDip));
+    q('dimB').setAttribute('y1', yDip);
+    q('dimB').setAttribute('y2', yDip);
+    var sagLabelY = round1(baseY + Math.max(dip / 2, 15) + 4);
+    q('sagLabel').setAttribute('y', sagLabelY);
+    q('sagLabel').textContent = fmt2(sag) + '"';
+    q('sagSub').setAttribute('y', round1(sagLabelY + 11));
+    q('diagCap').textContent = 'Unloaded sag ' + fmt2(sag) + '" measured from a straightedge across the top — the dashed line is the ' + fmtThr(threshold) + ' bar.';
+
+    /* ---------- table ---------- */
+    var baseText = basePlywood
+      ? (isSealy ? 'Plywood / plastic liner' : 'Plywood / particle-board platform')
+      : 'Box spring / foundation or adjustable base';
+    var rows = [];
+    rows.push(['Brand / warranty type', b.name, isSealy ? 'Sealy 10-Year Limited Warranty (current U.S., 2021–present)' : b.codeNote]);
+    rows.push(['Threshold rule', 'Greater than ' + fmtThr(threshold), isSealy ? (state.top === 'quilted' ? 'Quilted or tufted top (Sealy warranty)' : 'Flat top panel without quilting or tufting (Sealy warranty)') : b.name + ' law tag code']);
+    rows.push(['Your unloaded sag', fmt2(sag) + '"', 'Measured with a straightedge, no weight or pressure']);
+    rows.push(['Margin vs. threshold', over ? '+' + fmt2(margin) + '" over' : (atBar ? '0.00" — at the bar (not over)' : '−' + fmt2(-margin) + '" under'), 'Sag is ' + (over ? 'greater' : 'not greater') + ' than ' + fmtThr(threshold)]);
+    rows.push(['Bed size', bedName, state.bed === 'queen' ? 'Needs 5+ legs & a rigid center support' : 'Needs 4+ legs']);
+    rows.push(['Frame legs & center support', frameAdequate ? 'Adequate' : 'Insufficient', state.bed === 'queen' ? '5+ legs with one leg as a rigid center support (Queen / King / Cal King)' : '4+ legs (Twin / Full)']);
+    rows.push(['Slatted frame without foundation', slatOnly ? 'Yes — slatted frame only' : 'No — box spring / solid platform', slatOnly ? 'Cross slats ≥ 3" wide and ≤ 4" apart (Sealy)' : 'Base: ' + baseText]);
+    if (slatOnly) {
+      rows.push(['Slat width', fmtIn(slatW) + '"', 'Minimum 3.0" (Sealy)']);
+      rows.push(['Gap between slats', fmtIn(gap) + '"', 'Maximum 4.0" (Sealy)']);
+    } else {
+      rows.push(['Base under the mattress', baseText, 'Sealy: plywood & plastic liners are inadequate bases · Beautyrest: a hardboard, plywood or particle-board platform is accepted over wide slats']);
+    }
+    rows.push(['Mattress age', fmtAge(age) + ' years', (isSealy ? 'Runs from purchase date' : 'Runs from delivery date') + ' · ≈ bought ' + Math.round(2026 - age)]);
+    rows.push(['Warranty term', b.total + '-year total · ' + b.nonPro + ' years non-prorated', isSealy ? 'Law tag Warranty field (e.g., 10/10 or 5/10)' : b.codeNote]);
+    rows.push(['Coverage phase', expired ? 'Expired (year ' + fmtAge(age) + ' of ' + b.total + ')' : (prorated ? 'Prorated period (year ' + (b.nonPro + 1) + '–' + b.total + ')' : 'Non-prorated period (year 1–' + b.nonPro + ')'), expired ? 'Past the total term' : (prorated ? 'Repair / replacement is prorated — you share the cost' : 'No deductible years')]);
+    rows.push(['Visible stains / liquid damage', stains ? 'Yes' : 'No', 'Listed exclusion on both brands']);
+    rows.push(['Status', statusLabel, 'Combined: depth + term + support + condition']);
+
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr><td>' + r[0] + '</td><td class="val">' + r[1] + '</td><td class="ref">' + r[2] + '</td></tr>';
+    });
+    q('rows').innerHTML = html;
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    if (over) {
+      checks.push(['ok', 'Sag check: <b>' + fmt2(sag) + '"</b> is <b>' + fmt2(margin) + '" over</b> the <b>' + fmtThr(threshold) + '</b> bar — it meets the depth rule for ' + threshWho + '.']);
+    } else if (atBar) {
+      checks.push(['warn', 'Sag check: <b>' + fmt2(sag) + '"</b> is <b>exactly at</b> the <b>' + fmtThr(threshold) + '</b> bar. The warranty covers <b>greater than</b> ' + fmtThr(threshold) + ', so a reading at the bar does not qualify.']);
+    } else {
+      checks.push(['warn', 'Sag check: <b>' + fmt2(sag) + '"</b> is <b>' + fmt2(-margin) + '" under</b> the <b>' + fmtThr(threshold) + '</b> bar — normal indentation is excluded as a defect.']);
+    }
+
+    if (expired) {
+      checks.push(['warn', 'Warranty term: at <b>' + fmtAge(age) + ' years</b> the <b>' + b.total + '-year</b> term is over — the warranty has expired.']);
+    } else if (prorated) {
+      checks.push(['warn', 'Warranty term: year <b>' + fmtAge(age) + '</b> of ' + b.total + ' — past the <b>' + b.nonPro + '-year non-prorated period</b> (' + b.name + '), so any repair or replacement is <b>prorated</b>: you share the cost.']);
+    } else {
+      checks.push(['ok', 'Warranty term: year <b>' + fmtAge(age) + '</b> of ' + b.total + ' — inside the <b>' + b.nonPro + '-year non-prorated</b> period.']);
+    }
+
+    if (frameAdequate) {
+      checks.push(['ok', 'Frame support: <b>adequate</b> — ' + bedName + ' with ' + frameReq + '.']);
+    } else {
+      checks.push(['warn', 'Frame support: <b>insufficient</b> — ' + bedName + ' requires ' + frameReq + '. An improper bed frame is a listed warranty exclusion.']);
+    }
+
+    if (slatOnly) {
+      if (!slatBad) {
+        checks.push(['ok', 'Slatted frame: <b>' + fmtIn(slatW) + '" wide</b> slats with a <b>' + fmtIn(gap) + '" gap</b> — meets Sealy\'s ≥ 3.0" wide and ≤ 4.0" apart rule.']);
+      } else {
+        var sp = [];
+        if (slatWidthBad) sp.push('slat width <b>' + fmtIn(slatW) + '"</b> is under the 3.0" minimum');
+        if (slatGapBad) sp.push('slat gap <b>' + fmtIn(gap) + '"</b> is over the 4.0" maximum');
+        checks.push(['warn', 'Slatted frame: ' + sp.join(' and ') + ' — frames that miss the cross-slat rule need a foundation for adequate support.']);
+      }
+      if (!isSealy && gap > 2.0 + 1e-9) {
+        checks.push(['note', 'Beautyrest note: its care instructions ask for a solid platform when the spaces between slats exceed <b>2 in (5 cm)</b> — a ' + fmtIn(gap) + '" gap would need one.']);
+      }
+    } else if (basePlywood) {
+      if (isSealy) {
+        checks.push(['warn', 'Base: <b>plywood / plastic liner</b> is named by Sealy as an inadequate base and is excluded from coverage.']);
+      } else {
+        checks.push(['ok', 'Base: <b>solid platform</b> — Beautyrest accepts hardboard, plywood or particle board between the mattress and slats as appropriate support.']);
+      }
+    } else {
+      checks.push(['ok', 'Base: <b>box spring / foundation or adjustable base</b> — the solid, non-spring support the warranty expects.']);
+    }
+
+    if (stains) {
+      checks.push(['warn', 'Condition: <b>visible stains or liquid damage</b> are a listed exclusion on both the Sealy and Beautyrest warranties — this can void an otherwise valid claim.']);
+    } else {
+      checks.push(['ok', 'Condition: no visible stains or liquid damage reported.']);
+    }
+
+    checks.push(['note', 'Law tag: confirm the Warranty field yourself — Beautyrest prints a single code (9, 10, 6 …), Sealy prints a fraction such as 10/10 or 5/10 (years non-prorated / total years).']);
+
+    var chHtml = '';
+    checks.forEach(function (c) {
+      chHtml += '<div class="check ' + (c[0] === 'ok' ? '' : c[0]) + '"><span class="tag">' +
+        (c[0] === 'ok' ? 'OK' : (c[0] === 'warn' ? 'CHECK' : 'NOTE')) + '</span><span>' + c[1] + '</span></div>';
+    });
+    q('checks').innerHTML = chHtml;
+
+    /* ---------- copy text ---------- */
+    var verdictPlain;
+    if (statusKey === 'meets') {
+      verdictPlain = 'Likely Meets Threshold — ' + fmt2(sag) + '" is ' + fmt2(margin) + '" over the ' + fmtThr(threshold) + '" bar and the frame, base and condition pass.' + (prorated ? ' Coverage is in the prorated period (year ' + (b.nonPro + 1) + '–' + b.total + ').' : '');
+    } else if (statusKey === 'below') {
+      verdictPlain = 'Below Threshold — ' + fmt2(sag) + '" is ' + (atBar ? 'exactly at' : fmt2(-margin) + '" under') + ' the ' + fmtThr(threshold) + '" bar (normal impression, not covered).';
+    } else if (statusKey === 'expired') {
+      verdictPlain = 'Below Threshold — warranty expired at year ' + fmtAge(age) + ' of ' + b.total + '.';
+    } else {
+      verdictPlain = 'Support / Exclusion Risk — the sag is over the bar, but ' + riskPlain + ' is a listed support or exclusion problem.';
+    }
+
+    var lines = [];
+    lines.push('Mattress Warranty Sag Check — Rest & Posture Lab');
+    lines.push(b.name + (isSealy ? ' · ' + topName + ' top' : '') + ' · unloaded sag ' + fmt2(sag) + '" · age ' + fmtAge(age) + ' years · ' + bedName);
+    lines.push('');
+    lines.push('RESULT: ' + verdictPlain);
+    lines.push('');
+    lines.push('THREE CHECKS');
+    lines.push('· Sag vs. threshold: ' + fmt2(sag) + '" vs. greater than ' + fmtThr(threshold) + ' → ' + (over ? fmt2(margin) + '" over (meets the depth rule)' : (atBar ? 'exactly at the bar (not over)' : fmt2(-margin) + '" under (below threshold)')));
+    lines.push('· Frame & condition: ' + (hasRisk ? 'EXCLUSION / SUPPORT RISK — ' + riskPlain : 'OK — frame adequate, base/slats pass, no stains'));
+    lines.push('· Warranty window: year ' + fmtAge(age) + ' of ' + b.total + ' → ' + (expired ? 'EXPIRED' : (prorated ? 'prorated period (year ' + (b.nonPro + 1) + '–' + b.total + ')' : 'non-prorated period')));
+    lines.push('');
+    lines.push('YOUR NUMBERS');
+    rows.forEach(function (r) {
+      lines.push('· ' + r[0] + ': ' + strip(r[1]) + ' — ' + strip(r[2]));
+    });
+    lines.push('');
+    lines.push('BEFORE YOU FILE — CHECKLIST');
+    lines.push('· Straightedge + unloaded measurement: measure the deepest dip with no weight or pressure on the bed.');
+    lines.push('· Law tag: photograph the Warranty field (code and serial number); never remove the tag.');
+    lines.push('· Receipt: keep the original purchase receipt (warranty runs from purchase / delivery for the original buyer).');
+    lines.push('· Photos: frame legs, rigid center support, slat spacing and the top of the mattress.');
+    lines.push('');
+    lines.push('Notes: General reference guide based on published warranty terms; final eligibility depends on the exact Law Tag code, retailer/manufacturer inspection, and specific exclusions.');
+    lines.push('Basis: Sealy Mattress and Flat Foundation 10-Year Limited Warranty (2021–present); Beautyrest Limited Warranty after March 1, 2015 (law tag codes 9 / 10 / 6).');
+    lines.push(WIDGET_URL);
+    state.copy = lines.join('\n');
+
+    /* ---------- CSV ---------- */
+    var crow = [['Item', 'Value', 'Note']];
+    rows.forEach(function (r) { crow.push([strip(r[0]), strip(r[1]), strip(r[2])]); });
+    crow.push(['Result', statusLabel, verdictPlain]);
+    crow.push(['Basis', 'Sealy Mattress and Flat Foundation 10-Year Limited Warranty (2021–present); Beautyrest Limited Warranty after March 1, 2015 (codes 9 / 10 / 6)', 'General reference guide — not legal advice']);
+    crow.push(['Source', WIDGET_URL, '']);
+    state.csv = '\uFEFF' + crow.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+
+    /* ---------- embed code ---------- */
+    q('embedcode').value = '<iframe src="' + WIDGET_URL + '" title="Mattress Warranty Sag Check (Sealy &amp; Beautyrest)" ' +
+      'style="width:100%;border:0 !important;display:block" height="2200" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + POST_URL + '">Rest &amp; Posture Lab</a></p>';
+
+    notifyHeight();
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); notifyHeight(); }, 2200);
+    notifyHeight();
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- inputs ---------- */
+  q('sagRange').addEventListener('input', function () {
+    var n = round2(num(this.value));
+    q('sagNum').value = n.toFixed(2);
+    state.lastSag = n;
+    calc();
+  });
+  q('sagNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      var n = round2(clamp(v, SAG_MIN, SAG_MAX));
+      state.lastSag = n;
+      q('sagRange').value = n;
+    }
+    calc();
+  });
+  q('sagNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastSag;
+    var n = round2(clamp(v, SAG_MIN, SAG_MAX));
+    this.value = n.toFixed(2);
+    q('sagRange').value = n;
+    state.lastSag = n;
+    calc();
+  });
+  q('sagPresets').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var s = parseFloat(b.getAttribute('data-sag'));
+    if (!isFinite(s)) return;
+    q('sagNum').value = s.toFixed(2);
+    q('sagRange').value = s;
+    state.lastSag = s;
+    calc();
+  });
+
+  q('ageRange').addEventListener('input', function () {
+    var n = round1(num(this.value));
+    q('ageNum').value = fmtAge(n);
+    state.lastAge = n;
+    calc();
+  });
+  q('ageNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      var n = round1(clamp(v, AGE_MIN, AGE_MAX));
+      state.lastAge = n;
+      q('ageRange').value = n;
+    }
+    calc();
+  });
+  q('ageNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastAge;
+    var n = round1(clamp(v, AGE_MIN, AGE_MAX));
+    this.value = fmtAge(n);
+    q('ageRange').value = n;
+    state.lastAge = n;
+    calc();
+  });
+
+  q('slatW').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) state.lastSlatW = round1(clamp(v, SLATW_MIN, SLATW_MAX));
+    calc();
+  });
+  q('slatW').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastSlatW;
+    var n = round1(clamp(v, SLATW_MIN, SLATW_MAX));
+    this.value = n.toFixed(1);
+    state.lastSlatW = n;
+    calc();
+  });
+  q('gap').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) state.lastGap = round1(clamp(v, GAP_MIN, GAP_MAX));
+    calc();
+  });
+  q('gap').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = state.lastGap;
+    var n = round1(clamp(v, GAP_MIN, GAP_MAX));
+    this.value = n.toFixed(1);
+    state.lastGap = n;
+    calc();
+  });
+
+  var bradios = document.querySelectorAll('input[name="brand"]');
+  for (var i = 0; i < bradios.length; i++) {
+    bradios[i].addEventListener('change', function () {
+      if (this.checked) { state.brand = this.value; markBrand(); calc(); }
+    });
+  }
+  q('topSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b || b.disabled) return;
+    var v = b.getAttribute('data-top');
+    if (v !== 'quilted' && v !== 'flat') return;
+    state.top = v;
+    markSeg(q('topSeg'), 'data-top', v);
+    calc();
+  });
+  q('bedSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-bed');
+    if (v !== 'twin' && v !== 'queen') return;
+    state.bed = v;
+    markSeg(q('bedSeg'), 'data-bed', v);
+    calc();
+  });
+  q('frameSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-frame');
+    if (v !== 'adequate' && v !== 'insufficient') return;
+    state.frame = v;
+    markSeg(q('frameSeg'), 'data-frame', v);
+    calc();
+  });
+  q('slatSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-slat');
+    if (v !== 'no' && v !== 'yes') return;
+    state.slat = v;
+    markSeg(q('slatSeg'), 'data-slat', v);
+    q('slatBox').hidden = v !== 'yes';
+    q('baseBox').hidden = v === 'yes';
+    calc();
+  });
+  q('baseSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-base');
+    if (v !== 'box' && v !== 'plywood') return;
+    state.base = v;
+    markSeg(q('baseSeg'), 'data-base', v);
+    calc();
+  });
+  q('stainSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-stains');
+    if (v !== 'no' && v !== 'yes') return;
+    state.stains = v;
+    markSeg(q('stainSeg'), 'data-stains', v);
+    calc();
+  });
+
+  /* ---------- actions ---------- */
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('csv').addEventListener('click', function () {
+    try {
+      var blob = new Blob([state.csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'mattress-warranty-sag-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      flash('CSV downloaded');
+    } catch (e) {
+      copyText(state.csv, 'CSV copied');
+    }
+  });
+  q('reset').addEventListener('click', function () {
+    state.brand = 'sealy'; state.top = 'quilted'; state.bed = 'queen'; state.frame = 'adequate';
+    state.slat = 'no'; state.base = 'box'; state.stains = 'no';
+    state.lastSag = 1.6; state.lastAge = 3; state.lastSlatW = 3.0; state.lastGap = 3.5;
+    q('sagNum').value = '1.60'; q('sagRange').value = 1.6;
+    q('ageNum').value = '3'; q('ageRange').value = 3;
+    q('slatW').value = '3.0'; q('gap').value = '3.5';
+    q('slatBox').hidden = true; q('baseBox').hidden = false;
+    markBrand();
+    markSeg(q('topSeg'), 'data-top', state.top);
+    markSeg(q('bedSeg'), 'data-bed', state.bed);
+    markSeg(q('frameSeg'), 'data-frame', state.frame);
+    markSeg(q('slatSeg'), 'data-slat', state.slat);
+    markSeg(q('baseSeg'), 'data-base', state.base);
+    markSeg(q('stainSeg'), 'data-stains', state.stains);
+    calc();
+    flash('Reset to defaults');
+  });
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      try { q('embedcode').focus(); q('embedcode').select(); } catch (e) {}
+    }
+    notifyHeight();
+  });
+  q('embedcode').addEventListener('focus', function () { this.select(); });
+
+  markBrand();
+  markSeg(q('topSeg'), 'data-top', state.top);
+  markSeg(q('bedSeg'), 'data-bed', state.bed);
+  markSeg(q('frameSeg'), 'data-frame', state.frame);
+  markSeg(q('slatSeg'), 'data-slat', state.slat);
+  markSeg(q('baseSeg'), 'data-base', state.base);
+  markSeg(q('stainSeg'), 'data-stains', state.stains);
+  q('slatBox').hidden = state.slat !== 'yes';
+  q('baseBox').hidden = state.slat === 'yes';
+  calc();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__mattressSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
