@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 8종(한국어 4종·영어 4종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 4 Korean and 4 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, monitor and desk ergonomics, sitting offset and sleep earplug NRR derating.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 9종(한국어 5종·영어 4종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 5 Korean and 4 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, monitor and desk ergonomics, sitting offset and sleep earplug NRR derating.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -9,7 +9,7 @@
 
 수치·세부 기준은 각 위젯·해설 글과 공식 출처 원문을 기준으로 확인하세요. `changes.json`은 본문 수치를 복제하지 않은 경량 유효성 인덱스이며, 항목별 `status`(confirmed / projected / ongoing / pending / sunset), `effective_date`, `last_verified`, `next_review_date`, `primary_source_url`을 담고 있습니다.
 
-## 한국어 위젯 (홈리빙랩 · 4종)
+## 한국어 위젯 (홈리빙랩 · 5종)
 
 ### 탄소중립포인트 에너지 감축률·예상 인센티브 계산기
 - 계산기: https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/
@@ -42,6 +42,14 @@
 - 상태: confirmed · effective 2026-12-08 · 기준일 2026-12-20
 - 상세 해설 글: [월 2,500원, TV 수신료 면제·등록말소 조건과 선납 감액 계산법 (전기요금 통합징수·50kWh 기준)](https://homelivinglab26.tistory.com/47)
 - 공식 출처: https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033327821
+
+### 일배책 누수 자기부담금 & 중복보험 보상액 계산기
+- 계산기: https://dongguri1211-svg.github.io/Pickle/water-leak-liability-2026/
+- 기능: 인정 손해액(만 원)과 가입 계약 수(단독 1개·중복 2개), 계약별 자기부담금(2만·20만·50만 원 또는 직접입력)을 넣으면 단독 가입 보험금 지급액·본인 부담금과 중복 가입 독립 보상책임액·손해액 한도 내 비례 분담(참고용 단순 예시)을 계산하고, 같은 손해액 기준 가입 구조별 비교표를 보여 줍니다.
+- 공식 근거: 대법원 2022. 3. 31. 선고 2021다201085·201092 판결(손해방지비용 판단 기준) · 금융감독원 일상생활배상책임보험 금융꿀팁·누수 분쟁 소비자 안내 및 중복보험 비례보상 안내 · 보험 표준약관상 자기부담금·비례분담 원칙
+- 상태: ongoing · 기준일 2026-12-20
+- 상세 해설 글: [20만 원과 50만 원, 일배책 누수 자기부담금과 중복보험 보상액 계산법](https://homelivinglab26.tistory.com/) (44호 발행 후 확정 URL로 역연결 예정)
+- 공식 출처: https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=4&searchOption=&searchWord=&seqnum=8333
 
 ## English widgets (Rest & Posture Lab · 4 tools)
 
@@ -80,7 +88,7 @@
 ## 공통 안내 (Notes)
 
 - 모든 계산기는 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다.
-- 계산 결과는 공개된 기준으로 계산한 참고용 모의 결과이며 법적 효력이 없습니다. 실제 환급·공제·면제·납부·처분은 담당 기관(지자체·국세청·한국가스공사·한국전력·KBS 등)의 확인과 처분으로 정해집니다.
+- 계산 결과는 공개된 기준으로 계산한 참고용 모의 결과이며 법적 효력이 없습니다. 실제 환급·공제·면제·납부·처분·보험금은 담당 기관(지자체·국세청·한국가스공사·한국전력·KBS 등)이나 보험사의 확인과 약관에 따라 정해집니다.
 - 각 페이지는 블로그 본문에 iframe으로도 삽입되어 있으며, 삽입된 화면에서는 상세 해설 링크가 숨겨지고 계산기와 결과 복사·퍼가기 기능만 표시됩니다.
 - 각 위젯은 렌더링된 높이를 부모 페이지에 `calc-widget-resize` 메시지로 보내, iframe이 데스크톱·모바일에서 실제 높이를 따라가게 합니다.
 - 인용 시 기준 시점(2026년 12월)과 근거 법령·고시·공식 지침을 함께 표기해 주세요. `changes.json`의 `last_verified`와 `next_review_date`를 함께 확인하면 유효성을 판단하기 쉽습니다.
