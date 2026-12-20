@@ -773,7 +773,7 @@
               </div>
             </div>
           </div>
-          <p class="hint">Sealy: cross slats must be at least <b>3.0" wide</b> and no more than <b>4.0" apart</b> when no foundation is used.</p>
+          <p class="hint" data-role="slatHint">Sealy: cross slats must be at least <b>3.0" wide</b> and no more than <b>4.0" apart</b> when no foundation is used.</p>
         </div>
         <div class="subseg" data-role="baseBox">
           <span class="subseg-lbl">What is directly under the mattress?</span>
@@ -1115,6 +1115,9 @@
       ? 'Adequate = <b>5+ legs</b> with one leg as a <b>rigid center support</b> for Queen / King / Cal King.'
       : 'Adequate = at least <b>4 legs</b> for Twin / Full.';
     q('lgThr').textContent = fmtThr(threshold);
+    q('slatHint').innerHTML = isSealy
+      ? 'Sealy: cross slats must be at least <b>3.0" wide</b> and no more than <b>4.0" apart</b> when no foundation is used.'
+      : 'Cross slats must be at least <b>3.0" wide</b> and no more than <b>4.0" apart</b>. Beautyrest also asks for a solid platform when slat gaps exceed <b>2 in (5 cm)</b>.';
 
     /* ---------- presets highlight ---------- */
     var pbs = q('sagPresets').querySelectorAll('button');
@@ -1261,10 +1264,10 @@
     rows.push(['Margin vs. threshold', over ? '+' + fmt2(margin) + '" over' : (atBar ? '0.00" — at the bar (not over)' : '−' + fmt2(-margin) + '" under'), 'Sag is ' + (over ? 'greater' : 'not greater') + ' than ' + fmtThr(threshold)]);
     rows.push(['Bed size', bedName, state.bed === 'queen' ? 'Needs 5+ legs & a rigid center support' : 'Needs 4+ legs']);
     rows.push(['Frame legs & center support', frameAdequate ? 'Adequate' : 'Insufficient', state.bed === 'queen' ? '5+ legs with one leg as a rigid center support (Queen / King / Cal King)' : '4+ legs (Twin / Full)']);
-    rows.push(['Slatted frame without foundation', slatOnly ? 'Yes — slatted frame only' : 'No — box spring / solid platform', slatOnly ? 'Cross slats ≥ 3" wide and ≤ 4" apart (Sealy)' : 'Base: ' + baseText]);
+    rows.push(['Slatted frame without foundation', slatOnly ? 'Yes — slatted frame only' : 'No — box spring / solid platform', slatOnly ? (isSealy ? 'Cross slats ≥ 3" wide and ≤ 4" apart (Sealy)' : 'Cross slats ≥ 3" wide and ≤ 4" apart · Beautyrest: solid platform if gaps > 2"') : 'Base: ' + baseText]);
     if (slatOnly) {
-      rows.push(['Slat width', fmtIn(slatW) + '"', 'Minimum 3.0" (Sealy)']);
-      rows.push(['Gap between slats', fmtIn(gap) + '"', 'Maximum 4.0" (Sealy)']);
+      rows.push(['Slat width', fmtIn(slatW) + '"', isSealy ? 'Minimum 3.0" (Sealy)' : 'Minimum 3.0" (cross-slat rule)']);
+      rows.push(['Gap between slats', fmtIn(gap) + '"', isSealy ? 'Maximum 4.0" (Sealy)' : 'Maximum 4.0" · Beautyrest: platform if gaps > 2"']);
     } else {
       rows.push(['Base under the mattress', baseText, 'Sealy: plywood & plastic liners are inadequate bases · Beautyrest: a hardboard, plywood or particle-board platform is accepted over wide slats']);
     }
@@ -1306,7 +1309,7 @@
 
     if (slatOnly) {
       if (!slatBad) {
-        checks.push(['ok', 'Slatted frame: <b>' + fmtIn(slatW) + '" wide</b> slats with a <b>' + fmtIn(gap) + '" gap</b> — meets Sealy\'s ≥ 3.0" wide and ≤ 4.0" apart rule.']);
+        checks.push(['ok', 'Slatted frame: <b>' + fmtIn(slatW) + '" wide</b> slats with a <b>' + fmtIn(gap) + '" gap</b> — meets the ≥ 3.0" wide and ≤ 4.0" apart cross-slat rule.']);
       } else {
         var sp = [];
         if (slatWidthBad) sp.push('slat width <b>' + fmtIn(slatW) + '"</b> is under the 3.0" minimum');
