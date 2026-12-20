@@ -1347,9 +1347,9 @@
     /* ---------- copy text ---------- */
     var verdictPlain;
     if (statusKey === 'meets') {
-      verdictPlain = 'Likely Meets Threshold — ' + fmt2(sag) + '" is ' + fmt2(margin) + '" over the ' + fmtThr(threshold) + '" bar and the frame, base and condition pass.' + (prorated ? ' Coverage is in the prorated period (year ' + (b.nonPro + 1) + '–' + b.total + ').' : '');
+      verdictPlain = 'Likely Meets Threshold — ' + fmt2(sag) + '" is ' + fmt2(margin) + '" over the ' + fmtThr(threshold) + ' bar and the frame, base and condition pass.' + (prorated ? ' Coverage is in the prorated period (year ' + (b.nonPro + 1) + '–' + b.total + ').' : '');
     } else if (statusKey === 'below') {
-      verdictPlain = 'Below Threshold — ' + fmt2(sag) + '" is ' + (atBar ? 'exactly at' : fmt2(-margin) + '" under') + ' the ' + fmtThr(threshold) + '" bar (normal impression, not covered).';
+      verdictPlain = 'Below Threshold — ' + fmt2(sag) + '" is ' + (atBar ? 'exactly at' : fmt2(-margin) + '" under') + ' the ' + fmtThr(threshold) + ' bar (normal impression, not covered).';
     } else if (statusKey === 'expired') {
       verdictPlain = 'Below Threshold — warranty expired at year ' + fmtAge(age) + ' of ' + b.total + '.';
     } else {
