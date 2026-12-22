@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 10종(한국어 5종·영어 5종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 5 Korean and 5 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating and mattress warranty sag thresholds.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 11종(한국어 6종·영어 5종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 6 Korean and 5 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating and mattress warranty sag thresholds.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -9,7 +9,7 @@
 
 수치·세부 기준은 각 위젯·해설 글과 공식 출처 원문을 기준으로 확인하세요. `changes.json`은 본문 수치를 복제하지 않은 경량 유효성 인덱스이며, 항목별 `status`(confirmed / projected / ongoing / pending / sunset), `effective_date`, `last_verified`, `next_review_date`, `primary_source_url`을 담고 있습니다.
 
-## 한국어 위젯 (홈리빙랩 · 5종)
+## 한국어 위젯 (홈리빙랩 · 6종)
 
 ### 탄소중립포인트 에너지 감축률·예상 인센티브 계산기
 - 계산기: https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/
@@ -50,6 +50,14 @@
 - 상태: ongoing · 기준일 2026-12-20
 - 상세 해설 글: [20만 원과 50만 원, 일배책 누수 자기부담금과 중복보험 보상액 계산법](https://homelivinglab26.tistory.com/48)
 - 공식 출처: https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=4&searchOption=&searchWord=&seqnum=8333
+
+### 주거이전 우편물 전송서비스 비용 계산기 · 2026.7.1 시행 16개 권역
+- 계산기: https://dongguri1211-svg.github.io/Pickle/postal-mail-forwarding-2026/
+- 기능: 신청 구분(개인 1인당 / 단체 법인·사업자), 출발·도착 권역(2026. 7. 1. 시행 16개 권역), 신청 인원수(개인 1~10명·단체 1~5건), 총 이용 기간(3·6·9·12개월)을 고르면 동일·타 권역 자동 판정(서울 → 경기·인천도 타 권역)과 최초 3개월·3개월 연장 요금, 총 예상 요금, 같은 기간·인원 기준 4개 구분 비교표를 보여 줍니다.
+- 공식 근거: 우편법 제31조의2(우편물의 전송) · 우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내(2026. 7. 1. 시행 우편요금표·16개 권역 구분) · 민사소송법 제185조(송달장소변경의 신고의무)
+- 상태: confirmed · effective 2026-07-01 · 다음 검토 2027-01-01 · 기준일 2026-12-22
+- 상세 해설 글: [서울에서 경기로 이사하면 7,000원? 2027년에도 확인할 우편물 주거이전 서비스 비용과 16개 권역](https://homelivinglab26.tistory.com/) (45호 발행 후 확정 URL로 역연결 예정)
+- 공식 출처: http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal
 
 ## English widgets (Rest & Posture Lab · 5 tools)
 

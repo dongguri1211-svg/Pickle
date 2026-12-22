@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주거이전 우편물 전송서비스 비용 계산기 · 2026.7.1 시행 16개 권역</title>
+<meta name="description" content="2026년 7월 1일 시행 우편요금표 기준으로 우체국 주거이전 우편물 전송서비스(우편물 전입지 전송)의 예상 요금을 계산합니다. 개인(1인당)·단체(법인·사업자), 16개 권역 출발·도착, 신청 인원수, 이용 기간(3·6·9·12개월)별 최초 3개월·연장 요금을 확인하세요.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #eef2f8;
+    color: #16233a;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+
+  .pm-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d9e1ec;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(13, 33, 64, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 9px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.16);
+    border: 1px solid rgba(255, 214, 107, 0.45);
+    color: #ffd66b;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; }
+  .og-bar a {
+    flex: 0 0 auto;
+    color: #ffd66b;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .pm-hero {
+    position: relative;
+    padding: 22px 24px 20px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(94, 148, 255, 0.28) 0%, rgba(94, 148, 255, 0) 58%),
+      linear-gradient(160deg, #0c1c36 0%, #142b4d 52%, #1c3c66 100%);
+    color: #ffffff;
+  }
+  .pm-hero .kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    color: #c7d8f6;
+  }
+  .pm-hero h1 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .pm-hero h1 em { font-style: normal; color: #ffd66b; }
+  .pm-hero p.desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b7c8e2;
+  }
+  .pm-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pm-hero-tags span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #dbe7f8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* ---------- body ---------- */
+  .pm-body { padding: 18px 20px 20px; }
+
+  .pm-step {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 16px 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #33465f;
+    letter-spacing: -0.1px;
+  }
+  .pm-step:first-of-type { margin-top: 4px; }
+  .pm-step i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #16305a; color: #ffffff;
+    font-size: 10.5px; font-style: normal; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .pm-step span { font-weight: 500; color: #7f8ea4; }
+
+  /* segmented control */
+  .pm-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background: #eef2f8;
+    border-radius: 12px;
+  }
+  .pm-seg button {
+    min-width: 0;
+    padding: 9px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #4c5a72;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .pm-seg button small { display: block; font-size: 9.5px; font-weight: 500; color: #8591a5; margin-top: 2px; }
+  .pm-seg button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #12294d;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .pm-seg button[aria-pressed="true"] small { color: #5b7396; }
+  .pm-seg button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+
+  /* zones */
+  .pm-zonerow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    gap: 8px;
+  }
+  .pm-zonefield { display: block; min-width: 0; }
+  .pm-zonefield .zl {
+    display: block;
+    margin: 0 2px 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #52678a;
+  }
+  .pm-select {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 0 34px 0 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #12294d;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234c5a72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    border: 1px solid #cfdaea;
+    border-radius: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  .pm-select:focus { outline: none; border-color: #2c5f9e; box-shadow: 0 0 0 2px rgba(44, 95, 158, 0.14); }
+  .pm-swap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    margin-bottom: 2px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: #1d3a62;
+    background: #f2f6fb;
+    border: 1px solid #c5d5e8;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .pm-swap:hover { background: #e7eff9; border-color: #86a9d3; }
+  .pm-swap:active { transform: translateY(1px); }
+  .pm-swap:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+
+  .pm-verdict {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px;
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: #f6f9fc;
+    border: 1px solid #dce4ef;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #3c5374;
+  }
+  .pm-vchip {
+    flex: 0 0 auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pm-vchip.ok { background: #1f6b4f; color: #eafff3; }
+  .pm-vchip.paid { background: #8a5a1a; color: #fff3d9; }
+  .pm-vtxt { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #33465f; }
+  .pm-vtxt b { color: #12294d; font-variant-numeric: tabular-nums; }
+  .pm-hint { margin: 7px 2px 0; font-size: 10.5px; line-height: 1.55; color: #8291a6; }
+
+  /* count stepper */
+  .pm-countrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .pm-stepper {
+    display: inline-flex; align-items: center;
+    overflow: hidden;
+    border: 1px solid #cfdaea;
+    border-radius: 10px;
+    background: #ffffff;
+  }
+  .pm-stepper:focus-within { border-color: #2c5f9e; box-shadow: 0 0 0 2px rgba(44, 95, 158, 0.14); }
+  .pm-stepper button {
+    width: 42px; height: 40px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1;
+    color: #1d3a62;
+    background: #f2f6fb;
+    border: 0;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .pm-stepper button:hover { background: #e7eff9; }
+  .pm-stepper button:disabled { color: #b3c0d3; cursor: default; background: #f7f9fc; }
+  .pm-stepper button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: -2px; }
+  .pm-stepper input {
+    width: 54px; height: 40px;
+    padding: 0 2px;
+    border: 0;
+    border-left: 1px solid #e2e9f2;
+    border-right: 1px solid #e2e9f2;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #12294d;
+    text-align: center;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .pm-stepper .unit { padding: 0 11px 0 7px; font-size: 11.5px; font-weight: 700; color: #6b7f99; }
+  .pm-counthint { font-size: 11px; color: #75859c; }
+  .pm-counthint b { color: #1f4a7a; font-weight: 700; }
+
+  /* duration buttons */
+  .pm-durs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pm-durs button {
+    min-width: 0;
+    padding: 9px 4px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #4c5a72;
+    background: #ffffff;
+    border: 1px solid #d7e1ee;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .pm-durs button small { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 600; color: #8591a5; }
+  .pm-durs button:hover { background: #eef4fb; border-color: #9fbad9; }
+  .pm-durs button[aria-pressed="true"] {
+    background: #16386a;
+    border-color: #16386a;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .pm-durs button[aria-pressed="true"] small { color: #c5d5ea; }
+  .pm-durs button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+
+  /* result */
+  .pm-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0d1f3a 0%, #1a3a63 100%);
+    color: #ffffff;
+  }
+  .pm-result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 10px; }
+  .pm-result-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #c8d8ee; letter-spacing: -0.2px; }
+  .pm-status {
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe3a1;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .pm-status.ok { background: #1f6b4f; border-color: #2f8a68; color: #eafff3; }
+  .pm-status.part { background: #1d4f86; border-color: #3372b5; color: #e8f2ff; }
+  .pm-status.paid { background: #8a5a1a; border-color: #b47b2c; color: #fff3d9; }
+  .pm-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pm-sum div {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .pm-sum span { display: block; font-size: 10px; line-height: 1.35; color: #a9c0db; margin-bottom: 4px; }
+  .pm-sum strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .pm-sum em { display: block; font-style: normal; margin-top: 3px; font-size: 10px; font-weight: 600; line-height: 1.4; color: #a9c0db; }
+  .pm-sum .hi strong { color: #ffd66b; }
+  .pm-sum .hi span { color: #e6d097; }
+  .pm-sum .hi em { color: #e6d097; }
+  .pm-break { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: #b9cee2; }
+  .pm-break b { color: #ffffff; font-weight: 600; }
+
+  /* callout (dynamic assumptions) */
+  .pm-callout {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .pm-callout b { color: #7c2f12; }
+  .pm-callout .callout-row + .callout-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #eac4ab; }
+
+  /* warning badges */
+  .pm-badges-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 15px 0 7px; }
+  .pm-badges-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .pm-badges-title span { font-size: 10px; color: #8596ab; }
+  .pm-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .pm-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 11px;
+    border-radius: 11px;
+    border: 1px solid #efd9a8;
+    background: #fffaef;
+    line-height: 1.5;
+  }
+  .pm-badge i {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #8a5a1a;
+    color: #fff7e3;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 800;
+  }
+  .pm-badge .bt { display: block; font-size: 11px; font-weight: 800; color: #7a4d0d; letter-spacing: -0.1px; }
+  .pm-badge .bd { display: block; margin-top: 2px; font-size: 10.5px; color: #8a6a2a; }
+
+  /* comparison table */
+  .pm-table-wrap { margin-top: 15px; }
+  .pm-table-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .pm-table-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .pm-table-title span { font-size: 10px; color: #8596ab; }
+  table.pm-tb { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.pm-tb th, table.pm-tb td { padding: 8px 7px; border-bottom: 1px solid #e8edf4; text-align: left; vertical-align: middle; }
+  table.pm-tb th { font-size: 10.5px; font-weight: 600; color: #7f8ea4; background: #f6f9fc; white-space: nowrap; }
+  table.pm-tb th:nth-child(2), table.pm-tb td:nth-child(2),
+  table.pm-tb th:nth-child(3), table.pm-tb td:nth-child(3),
+  table.pm-tb th:nth-child(4), table.pm-tb td:nth-child(4) { text-align: right; }
+  table.pm-tb td { color: #26405f; font-variant-numeric: tabular-nums; }
+  table.pm-tb td:first-child { font-weight: 600; white-space: nowrap; }
+  table.pm-tb tr.now td { background: #eef5fd; color: #123f73; font-weight: 700; }
+  table.pm-tb tr.now td:first-child { box-shadow: inset 3px 0 0 #2c5f9e; }
+  .pm-row-mark { display: none; margin-left: 4px; font-size: 9.5px; font-weight: 700; color: #1f6b57; }
+  table.pm-tb tr.now .pm-row-mark { display: inline; }
+
+  /* notices */
+  .pm-warn {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .pm-warn b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #7c2f12; }
+  .pm-info {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #cfe0f3;
+    background: #f1f7fd;
+    color: #2a4a70;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .pm-info b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #173a63; }
+  .pm-info ul { margin: 4px 0 0; padding-left: 15px; }
+  .pm-info li + li { margin-top: 3px; }
+  .pm-info a { color: #1a5aa0; text-decoration: none; font-weight: 700; }
+  .pm-info a:hover { text-decoration: underline; }
+
+  /* actions */
+  .pm-actions { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 7px; margin-top: 14px; }
+  .pm-actions button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f3c64;
+    background: #ffffff;
+    border: 1px solid #cddaea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .pm-actions button:hover { background: #f1f6fc; border-color: #8fb0d4; }
+  .pm-actions button:active { transform: translateY(1px); }
+  .pm-actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .pm-actions button.primary { background: #16386a; border-color: #16386a; color: #ffffff; }
+  .pm-actions button.primary:hover { background: #1d4a85; border-color: #1d4a85; }
+  .pm-actions button.embed { border-style: dashed; border-color: #9fb6d2; color: #1f3c64; }
+
+  .pm-embed { margin-top: 9px; }
+  .pm-embed p { margin: 0 0 6px; font-size: 10.5px; line-height: 1.5; color: #7b8ba1; }
+  .pm-embed textarea {
+    width: 100%;
+    height: 96px;
+    padding: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #2e4a6b;
+    background: #f6f9fc;
+    border: 1px solid #d5e1ee;
+    border-radius: 9px;
+    resize: vertical;
+  }
+  .pm-toast {
+    margin-top: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #e4f0fb;
+    color: #1b4a80;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .pm-toast.err { background: #fdece4; color: #9c4222; }
+
+  .pm-note {
+    margin: 13px 2px 0;
+    padding-top: 11px;
+    border-top: 1px dashed #dbe4ee;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #7f8ea4;
+  }
+  .pm-note b { color: #52678a; }
+  .pm-note a { color: #1a5aa0; text-decoration: none; font-weight: 600; }
+  .pm-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .pm-wrap { border-radius: 16px; }
+    .og-bar { padding: 8px 15px; font-size: 10px; }
+    .pm-hero { padding: 18px 16px 16px; }
+    .pm-hero h1 { font-size: 18.5px; }
+    .pm-hero p.desc { font-size: 12px; }
+    .pm-body { padding: 15px 14px 17px; }
+    .pm-seg button { font-size: 11.5px; padding: 8px 4px; }
+    .pm-seg button small { font-size: 9px; }
+    .pm-zonerow { grid-template-columns: 1fr; gap: 7px; }
+    .pm-swap { justify-self: center; margin: -1px 0; transform: rotate(90deg); font-size: 15px; }
+    .pm-select { height: 44px; font-size: 14px; }
+    .pm-durs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pm-badges { grid-template-columns: 1fr; }
+    .pm-sum { grid-template-columns: 1fr; gap: 6px; }
+    .pm-sum div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 8px 11px; }
+    .pm-sum span { margin: 0; }
+    .pm-sum strong { font-size: 15px; }
+    .pm-sum em { flex: 1 1 100%; margin-top: 0; text-align: right; }
+    .pm-actions { grid-template-columns: 1fr 1fr; }
+    .pm-actions button[data-act="embed"] { grid-column: 1 / -1; }
+    table.pm-tb { display: block; }
+    table.pm-tb thead { display: none; }
+    table.pm-tb tbody, table.pm-tb tr, table.pm-tb td { display: block; }
+    table.pm-tb tr { position: relative; padding: 8px 9px; border-bottom: 1px solid #e8edf4; }
+    table.pm-tb tr.now { border-radius: 9px; border-bottom-color: transparent; }
+    table.pm-tb tr.now td:first-child { box-shadow: none; }
+    table.pm-tb td { padding: 1px 0; border: 0; text-align: left !important; font-size: 11.5px; white-space: normal !important; }
+    table.pm-tb td:first-child { font-weight: 700; font-size: 12px; }
+    table.pm-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #93a3b8; font-weight: 500; }
+  }
+</style>
+</head>
+<body>
+<div class="pm-wrap">
+  <div class="og-bar">
+    <span class="og-tag">공식 근거</span>
+    <span class="og-law">우편법 제31조의2 · 우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내 (2026. 7. 1. 시행 우편요금표·16개 권역) · 기준일 2026-12-22</span>
+    <a href="http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal" target="_blank" rel="noopener">인터넷우체국 안내 ↗</a>
+  </div>
+
+  <header class="pm-hero">
+    <span class="kicker">홈리빙랩 계산기 · 주거이전 우편물 전송서비스</span>
+    <h1>주거이전 우편물 전송서비스<br><em>비용</em> 계산기</h1>
+    <p class="desc">이사 후 이전 주소로 오는 우편물을 새 주소로 받으려면 신청하는 우체국 주거이전 우편물 전송서비스. 2026년 7월 1일 시행 우편요금표 기준으로 개인(1인당)·단체(법인·사업자), 출발·도착 16개 권역, 신청 인원수, 이용 기간(3·6·9·12개월)에 따른 예상 요금을 바로 계산해요.</p>
+    <div class="pm-hero-tags">
+      <span>2026.7.1 시행 16개 권역</span>
+      <span>개인 1인당 · 단체 1건</span>
+      <span>서울·경기·인천 별도 권역</span>
+      <span>참고용 예상 요금</span>
+    </div>
+  </header>
+
+  <div class="pm-body">
+    <div class="pm-step"><i>1</i>신청 구분 <span>개인은 1인당, 단체는 1건 기준으로 계산해요</span></div>
+    <div class="pm-seg" role="group" aria-label="신청 구분">
+      <button type="button" data-party="personal" aria-pressed="true">개인 (1인당)<small>같은 권역 최초 3개월 무료</small></button>
+      <button type="button" data-party="org" aria-pressed="false">단체 (법인·사업자)<small>건별 요금 · 최초 3개월부터</small></button>
+    </div>
+
+    <div class="pm-step"><i>2</i>출발·도착 권역 <span>2026년 7월 1일 시행 16개 권역 기준</span></div>
+    <div class="pm-zonerow">
+      <label class="pm-zonefield">
+        <span class="zl">출발 권역 (이전 주소)</span>
+        <select class="pm-select" id="pmFrom" data-role="from" aria-label="출발 권역"></select>
+      </label>
+      <button type="button" class="pm-swap" data-act="swap" aria-label="출발·도착 권역 바꾸기" title="출발·도착 권역 바꾸기">⇄</button>
+      <label class="pm-zonefield">
+        <span class="zl">도착 권역 (새 주소)</span>
+        <select class="pm-select" id="pmTo" data-role="to" aria-label="도착 권역"></select>
+      </label>
+    </div>
+    <div class="pm-verdict" aria-live="polite">
+      <span class="pm-vchip paid" data-role="vchip">타 권역</span>
+      <span class="pm-vtxt" data-role="vtxt"></span>
+    </div>
+    <p class="pm-hint">권역은 이사 거리가 아니라 시·도 기준이에요. 서울·경기·인천은 각각 다른 권역이라 서울 → 경기·인천도 타 권역 요금이 붙어요.</p>
+
+    <div class="pm-step"><i>3</i><span data-role="countLabel">신청 인원수</span> <span data-role="countSub">개인 1~10명 · 전송받을 가족 수 기준</span></div>
+    <div class="pm-countrow">
+      <div class="pm-stepper">
+        <button type="button" data-act="minus" aria-label="인원 줄이기">−</button>
+        <input type="text" inputmode="numeric" autocomplete="off" value="1" data-role="countInput" aria-label="신청 인원수">
+        <span class="unit" data-role="countUnit">명</span>
+        <button type="button" data-act="plus" aria-label="인원 늘리기">+</button>
+      </div>
+      <span class="pm-counthint" data-role="countHint"></span>
+    </div>
+
+    <div class="pm-step"><i>4</i>총 이용 기간 <span>최초 3개월 + 연장 3개월 단위 (3·6·9·12개월)</span></div>
+    <div class="pm-durs" role="group" aria-label="총 이용 기간">
+      <button type="button" data-months="3" aria-pressed="true">3개월<small>연장 0회</small></button>
+      <button type="button" data-months="6" aria-pressed="false">6개월<small>연장 1회</small></button>
+      <button type="button" data-months="9" aria-pressed="false">9개월<small>연장 2회</small></button>
+      <button type="button" data-months="12" aria-pressed="false">12개월<small>연장 3회</small></button>
+    </div>
+
+    <div class="pm-result" data-role="resultCard">
+      <div class="pm-result-head">
+        <h2>예상 요금 계산 결과 · 2026. 7. 1. 시행 기준</h2>
+        <span class="pm-status paid" data-role="statusChip">타 권역</span>
+      </div>
+      <div class="pm-sum">
+        <div class="hi"><span>총 예상 요금</span><strong data-role="rTotal">7,000원</strong><em data-role="rTotalSub"></em></div>
+        <div><span>최초 3개월</span><strong data-role="rBase">7,000원</strong><em data-role="rBaseSub"></em></div>
+        <div><span data-role="rExtLabel">3개월 연장 0회</span><strong data-role="rExt">0원</strong><em data-role="rExtSub"></em></div>
+      </div>
+      <p class="pm-break" data-role="breakdown"></p>
+    </div>
+
+    <div class="pm-callout" data-role="callout" hidden></div>
+
+    <div class="pm-badges-title"><b>꼭 확인하세요</b><span>2026-12-22 기준 인터넷우체국 안내</span></div>
+    <div class="pm-badges">
+      <div class="pm-badge"><i>1</i><div><span class="bt">서울·경기·인천은 별도 권역</span><span class="bd">서울(①)·인천(⑤)·경기(⑨)는 각각 다른 권역이에요. 서울에서 경기·인천으로 이사해도 타 권역 요금이 붙어요.</span></div></div>
+      <div class="pm-badge"><i>2</i><div><span class="bt">개인 1인당 과금 (가족 대리·미성년자 인터넷 신청 불가)</span><span class="bd">전송받을 가족 수만큼 요금이 붙어요. 인터넷우체국은 본인 인증 후 본인 건만 신청할 수 있어요.</span></div></div>
+      <div class="pm-badge"><i>3</i><div><span class="bt">결제는 전입신고일 포함 7일 이내(토·공휴일 제외), 3일 후 개시, 연장은 창구 방문</span><span class="bd">기한 안에 결제하지 않으면 자동 취소돼요. 서비스는 결제일로부터 3일 후(토·공휴일 제외) 시작하고, 연장은 우체국 창구에서만 가능해요.</span></div></div>
+      <div class="pm-badge"><i>4</i><div><span class="bt">법원 송달장소 별도 신고 필요 (민사소송법 제185조)</span><span class="bd">소송이 진행 중이면 송달장소 변경을 법원에 따로 신고해야 해요. 우편물 전송서비스 신청이 이를 대신하지 않아요.</span></div></div>
+    </div>
+
+    <div class="pm-table-wrap">
+      <p class="pm-table-title"><b>같은 기간·인원 기준 요금 비교</b><span data-role="tableBasis"></span></p>
+      <table class="pm-tb">
+        <thead>
+          <tr><th>구분</th><th>최초 3개월</th><th>3개월 연장 1회</th><th data-role="thTotal">총 예상 요금</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="p-same">
+            <td data-l="구분">개인 · 동일 권역<span class="pm-row-mark" data-role="mark-p-same">● 현재</span></td>
+            <td data-l="최초 3개월" data-c="base">–</td>
+            <td data-l="3개월 연장 1회" data-c="ext">–</td>
+            <td data-l="총 예상 요금" data-c="total">–</td>
+          </tr>
+          <tr data-row="p-diff">
+            <td data-l="구분">개인 · 타 권역<span class="pm-row-mark" data-role="mark-p-diff">● 현재</span></td>
+            <td data-l="최초 3개월" data-c="base">–</td>
+            <td data-l="3개월 연장 1회" data-c="ext">–</td>
+            <td data-l="총 예상 요금" data-c="total">–</td>
+          </tr>
+          <tr data-row="o-same">
+            <td data-l="구분">단체 · 동일 권역<span class="pm-row-mark" data-role="mark-o-same">● 현재</span></td>
+            <td data-l="최초 3개월" data-c="base">–</td>
+            <td data-l="3개월 연장 1회" data-c="ext">–</td>
+            <td data-l="총 예상 요금" data-c="total">–</td>
+          </tr>
+          <tr data-row="o-diff">
+            <td data-l="구분">단체 · 타 권역<span class="pm-row-mark" data-role="mark-o-diff">● 현재</span></td>
+            <td data-l="최초 3개월" data-c="base">–</td>
+            <td data-l="3개월 연장 1회" data-c="ext">–</td>
+            <td data-l="총 예상 요금" data-c="total">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pm-warn">
+      <b class="t">참고용 예상 요금이에요 — 2026. 7. 1. 시행 요금표 기준</b>
+      이 계산기는 2026년 7월 1일 시행 우편요금표와 인터넷우체국 안내만으로 계산한 예상 요금이에요. <b>2027년에 신청할 때는 요금·권역이 바뀌었을 수 있으니</b> 인터넷우체국과 우정사업본부의 최신 요금표·권역 안내를 다시 확인하세요. 실제 요금은 신청 경로와 전입신고 내용, 우체국 확인에 따라 달라질 수 있어요. 이 서비스는 은행·보험·카드·통신·공공기관에 등록된 주소를 자동으로 바꿔 주지 않아요.
+    </div>
+    <div class="pm-info">
+      <b class="t">신청 경로별 체크리스트</b>
+      <ul>
+        <li><b>주민센터·정부24 전입신고 때 신청한 경우:</b> 수수료 안내문자로 받은 접수번호(N 또는 6으로 시작하는 14자리)로 결제해요. 당일 신청 건은 익일부터 조회·결제할 수 있어요.</li>
+        <li><b>이미 신청됐는지 먼저 확인:</b> 인터넷우체국에서 무료 ‘우편물 전입지 전송서비스’ 조회·취소로 신청 여부를 확인한 뒤 결제하세요.</li>
+        <li><b>인터넷우체국에서 새로 신청하는 경우:</b> 본인 인증과 주민등록번호 인증을 거쳐 본인 건만 신청할 수 있어요(세대원 대리·미성년자 신청 불가).</li>
+        <li><b>연장:</b> 우체국 창구에서만 가능해요. 서비스 종료 3일 전까지 연장 신청이 없으면 종료 다음 날부터 우편물이 보내는 분에게 반송될 수 있어요.</li>
+      </ul>
+      공식 안내: <a href="http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal" target="_blank" rel="noopener">인터넷우체국 주거이전 우편물 전송서비스</a> · <a href="https://www.koreapost.go.kr/kpost/subIndex/225.do" target="_blank" rel="noopener">우정사업본부 주소이전신고제도</a>
+    </div>
+
+    <div class="pm-actions">
+      <button type="button" class="primary" data-act="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        결과 복사
+      </button>
+      <button type="button" data-act="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+        CSV 내보내기
+      </button>
+      <button type="button" class="embed" data-act="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+    </div>
+    <div class="pm-embed" hidden>
+      <p>이 코드를 붙여 넣으면 계산기가 그 자리에 나타나요. 홈리빙랩 원문으로 연결되는 출처 링크가 함께 들어갑니다.</p>
+      <textarea readonly data-role="embedCode" aria-label="퍼가기 코드"></textarea>
+    </div>
+    <div class="pm-toast" role="status" aria-live="polite" data-role="toast" hidden></div>
+
+    <p class="pm-note">
+      <b>계산 기준</b> · 우편법 제31조의2(우편물의 전송) · 우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내(2026. 7. 1. 시행 우편요금표·16개 권역). 개인(1인당)은 동일 권역 최초 3개월 무료·연장 3개월마다 4,000원, 타 권역 최초 3개월 7,000원·연장 3개월마다 7,000원. 단체(법인·사업자)는 동일 권역 최초 3개월 무료·연장 3개월마다 53,000원, 타 권역 최초 3개월 70,000원·연장 3개월마다 70,000원. 총 이용 기간은 최초 3개월 + 연장 3개월 단위(3·6·9·12개월)로 계산했어요.
+      <br><b>공식 출처</b> · <a href="http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal" target="_blank" rel="noopener">인터넷우체국 주거이전 우편물 전송서비스</a> · <a href="https://www.koreapost.go.kr/kpost/subIndex/225.do" target="_blank" rel="noopener">우정사업본부 주소이전신고제도</a> · <a href="https://www.law.go.kr/법령/민사소송법/제185조" target="_blank" rel="noopener">민사소송법 제185조</a>
+      <br>2026년 7월 1일 시행 요금표 기준 참고용 예상 요금이에요. 2027년 신청 전 최신 공지를 확인하세요.
+      · <a href="https://homelivinglab26.tistory.com/" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-22
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/postal-mail-forwarding-2026/';
+  /* 45호 발행 후 확정 글 주소로 교체 (역연결 커밋) */
+  var BLOG_URL = 'https://homelivinglab26.tistory.com/';
+
+  var ZONES = ['서울', '전남광주통합특별시', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
+
+  var RATES = {
+    personal: { same: { base: 0, ext: 4000 }, diff: { base: 7000, ext: 7000 } },
+    org:      { same: { base: 0, ext: 53000 }, diff: { base: 70000, ext: 70000 } }
+  };
+  var MAX_COUNT = { personal: 10, org: 5 };
+
+  var state = { party: 'personal', from: '서울', to: '경기', count: 1, months: 3 };
+
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function fmtNum(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtWon(n) { return fmtNum(n) + '원'; }
+
+  function partyLabel() { return state.party === 'personal' ? '개인' : '단체'; }
+  function perLabel() { return state.party === 'personal' ? '1인당' : '1건당'; }
+  function countUnit() { return state.party === 'personal' ? '명' : '건'; }
+  function countLabel() { return state.party === 'personal' ? '신청 인원수' : '신청 건수'; }
+  function isSame() { return state.from === state.to; }
+  function extCount() { return state.months / 3 - 1; }
+
+  /* ---------- build zone selects ---------- */
+  var fromSel = $('[data-role="from"]');
+  var toSel = $('[data-role="to"]');
+  ZONES.forEach(function (z) {
+    var o1 = document.createElement('option');
+    o1.value = z; o1.textContent = z;
+    fromSel.appendChild(o1);
+    var o2 = document.createElement('option');
+    o2.value = z; o2.textContent = z;
+    toSel.appendChild(o2);
+  });
+
+  var partyBtns = $all('[data-party]');
+  var durBtns = $all('[data-months]');
+  var countInput = $('[data-role="countInput"]');
+  var minusBtn = $('[data-act="minus"]');
+  var plusBtn = $('[data-act="plus"]');
+
+  function computeFor(party, same, count, months) {
+    var rate = RATES[party][same ? 'same' : 'diff'];
+    var extN = months / 3 - 1;
+    var perUnit = rate.base + rate.ext * extN;
+    return {
+      base: rate.base, ext: rate.ext, extN: extN, count: count,
+      baseTotal: rate.base * count,
+      extTotal: rate.ext * extN * count,
+      perUnit: perUnit,
+      total: perUnit * count
+    };
+  }
+
+  function clampCount(v) {
+    var max = MAX_COUNT[state.party];
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > max) v = max;
+    return v;
+  }
+
+  function syncUI() {
+    partyBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-party') === state.party));
+    });
+    durBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-months'), 10) === state.months));
+    });
+    if (fromSel.value !== state.from) fromSel.value = state.from;
+    if (toSel.value !== state.to) toSel.value = state.to;
+    if (document.activeElement !== countInput) countInput.value = state.count;
+
+    var max = MAX_COUNT[state.party];
+    minusBtn.disabled = state.count <= 1;
+    plusBtn.disabled = state.count >= max;
+
+    $('[data-role="countLabel"]').textContent = countLabel();
+    $('[data-role="countSub"]').textContent = state.party === 'personal'
+      ? '개인 1~10명 · 전송받을 가족 수 기준'
+      : '단체 1~5건 · 법인·사업자 명의 신청 기준';
+    $('[data-role="countUnit"]').textContent = countUnit();
+    $('[data-role="countHint"]').innerHTML = '최대 <b>' + max + countUnit() + '</b>까지 선택할 수 있어요 · ' + perLabel() + ' 과금';
+    countInput.setAttribute('aria-label', countLabel());
+  }
+
+  function render() {
+    state.count = clampCount(state.count);
+    syncUI();
+
+    var same = isSame();
+    var res = computeFor(state.party, same, state.count, state.months);
+    window.__pmResult = res;
+
+    /* zone verdict */
+    var vchip = $('[data-role="vchip"]');
+    var vtxt = $('[data-role="vtxt"]');
+    var r0 = RATES[state.party][same ? 'same' : 'diff'];
+    vchip.textContent = same ? '동일 권역' : '타 권역';
+    vchip.className = 'pm-vchip ' + (same ? 'ok' : 'paid');
+    if (same) {
+      vtxt.innerHTML = partyLabel() + ' ' + perLabel() + ' · 최초 3개월 <b>무료</b> · 연장 3개월 <b>' + fmtWon(r0.ext) + '</b>';
+    } else {
+      vtxt.innerHTML = partyLabel() + ' ' + perLabel() + ' · 최초 3개월 <b>' + fmtWon(r0.base) + '</b> · 연장 3개월 <b>' + fmtWon(r0.ext) + '</b>';
+    }
+
+    /* status chip */
+    var chip = $('[data-role="statusChip"]');
+    var chipTxt, chipCls;
+    if (same && res.extN === 0) { chipTxt = '동일 권역 · 최초 3개월 무료'; chipCls = 'ok'; }
+    else if (same) { chipTxt = '동일 권역 · 연장 ' + res.extN + '회'; chipCls = 'part'; }
+    else { chipTxt = '타 권역 · ' + partyLabel() + ' ' + state.count + countUnit() + ' · ' + state.months + '개월'; chipCls = 'paid'; }
+    chip.textContent = chipTxt;
+    chip.className = 'pm-status ' + chipCls;
+
+    /* summary cards */
+    $('[data-role="rTotal"]').textContent = fmtWon(res.total);
+    $('[data-role="rTotalSub"]').textContent = state.count > 1
+      ? perLabel() + ' ' + fmtWon(res.perUnit) + ' × ' + state.count + countUnit()
+      : perLabel() + ' ' + fmtWon(res.perUnit) + ' · ' + state.months + '개월';
+
+    $('[data-role="rBase"]').textContent = res.baseTotal === 0 ? '무료' : fmtWon(res.baseTotal);
+    $('[data-role="rBaseSub"]').textContent = res.base === 0
+      ? '동일 권역 최초 3개월 무료'
+      : perLabel() + ' ' + fmtWon(res.base) + (state.count > 1 ? ' × ' + state.count + countUnit() : '');
+
+    $('[data-role="rExtLabel"]').textContent = '3개월 연장 ' + res.extN + '회';
+    $('[data-role="rExt"]').textContent = fmtWon(res.extTotal);
+    $('[data-role="rExtSub"]').textContent = res.extN === 0
+      ? '연장 없음 (3개월 이용)'
+      : perLabel() + ' ' + fmtWon(res.ext) + (state.count > 1 ? ' × ' + state.count + countUnit() : '') + ' × ' + res.extN + '회';
+
+    /* breakdown */
+    var lines = [];
+    if (res.base === 0) {
+      lines.push('최초 3개월 = 동일 권역 무료 <b>0원</b>');
+    } else {
+      lines.push('최초 3개월 = ' + perLabel() + ' ' + fmtWon(res.base) + (state.count > 1 ? ' × ' + state.count + countUnit() : '') + ' = <b>' + fmtWon(res.baseTotal) + '</b>');
+    }
+    if (res.extN > 0) {
+      lines.push('3개월 연장 ' + res.extN + '회 = ' + perLabel() + ' ' + fmtWon(res.ext) + (state.count > 1 ? ' × ' + state.count + countUnit() : '') + ' × ' + res.extN + '회 = <b>' + fmtWon(res.extTotal) + '</b>');
+    } else {
+      lines.push('연장 없음 (총 3개월)');
+    }
+    lines.push('총 예상 요금 = <b>' + fmtWon(res.total) + '</b>' + (state.count > 1 ? ' (' + perLabel() + ' ' + fmtWon(res.perUnit) + ')' : ''));
+    $('[data-role="breakdown"]').innerHTML = lines.join('<br>');
+
+    /* dynamic callout */
+    var call = $('[data-role="callout"]');
+    var notes = [];
+    if (same) {
+      notes.push(state.party === 'personal'
+        ? '<b>동일 권역 개인은 최초 3개월 무료</b> 무료는 구주소 기준 1회예요. 무료 서비스를 개시한 뒤 취소하고 같은 구주소로 다시 신청하면 유료로 바뀔 수 있어요.'
+        : '<b>동일 권역 단체는 최초 3개월만 무료</b> 연장부터 3개월마다 1건당 53,000원이 붙어요.');
+    } else {
+      if ((state.from === '서울' || state.from === '경기' || state.from === '인천') &&
+          (state.to === '서울' || state.to === '경기' || state.to === '인천')) {
+        notes.push('<b>수도권이어도 별도 권역</b> 서울·경기·인천은 각각 다른 권역이라 ' + state.from + ' → ' + state.to + '도 타 권역 요금(개인 1인당 7,000원, 단체 1건당 70,000원)이 적용돼요.');
+      } else {
+        notes.push('<b>타 권역 요금</b> ' + state.from + ' → ' + state.to + '는 서로 다른 권역이라 ' + perLabel() + ' 최초 3개월부터 ' + fmtWon(r0.base) + '이 붙어요.');
+      }
+    }
+    if (state.party === 'personal' && state.count >= 2) {
+      notes.push('<b>개인 요금은 1인당</b> 가족 중 한 명만 신청해도 다른 가족의 우편물까지 전송되지는 않아요. 전송받으려는 가족 구성원마다 신청 여부를 확인하세요.');
+    }
+    if (state.party === 'org') {
+      notes.push('<b>단체(법인·사업자) 요금</b> 개인 요금과 따로 책정돼요. 서류와 처리 방식은 사업자 유형과 신청 경로에 따라 다를 수 있어요.');
+    }
+    if (res.extN > 0) {
+      notes.push('<b>연장은 창구 방문</b> 연장은 3개월 단위이고 우체국 창구에서만 신청할 수 있어요. 서비스 종료 3일 전까지 연장 신청이 없으면 종료 다음 날부터 우편물이 보내는 분에게 반송될 수 있어요.');
+    }
+    if (notes.length) {
+      call.innerHTML = notes.map(function (t) { return '<div class="callout-row">' + t + '</div>'; }).join('');
+      call.hidden = false;
+    } else {
+      call.hidden = true;
+      call.innerHTML = '';
+    }
+
+    /* comparison table */
+    $('[data-role="tableBasis"]').textContent = '개인 ' + state.count + '명 · 단체 ' + state.count + '건 · 총 ' + state.months + '개월 기준';
+    $('[data-role="thTotal"]').textContent = '총 예상 요금 (' + state.months + '개월)';
+    var scenarios = [
+      { key: 'p-same', party: 'personal', same: true },
+      { key: 'p-diff', party: 'personal', same: false },
+      { key: 'o-same', party: 'org', same: true },
+      { key: 'o-diff', party: 'org', same: false }
+    ];
+    scenarios.forEach(function (sc) {
+      var r = computeFor(sc.party, sc.same, state.count, state.months);
+      var tr = document.querySelector('.pm-tb tr[data-row="' + sc.key + '"]');
+      tr.querySelector('[data-c="base"]').textContent = r.baseTotal === 0 ? '무료' : fmtWon(r.baseTotal);
+      tr.querySelector('[data-c="ext"]').textContent = fmtWon(r.extTotal);
+      tr.querySelector('[data-c="total"]').textContent = fmtWon(r.total);
+      var cur = (state.party === sc.party) && (same === sc.same);
+      tr.classList.toggle('now', cur);
+    });
+
+    setTimeout(notifyHeight, 0);
+  }
+
+  function notifyHeight() {
+    if (typeof window.__pmSendHeight === 'function') {
+      try { window.__pmSendHeight(); } catch (e) {}
+    }
+  }
+
+  /* ---------- controls ---------- */
+  partyBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.party = b.getAttribute('data-party');
+      state.count = clampCount(state.count);
+      render();
+    });
+  });
+  fromSel.addEventListener('change', function () { state.from = fromSel.value; render(); });
+  toSel.addEventListener('change', function () { state.to = toSel.value; render(); });
+  $('[data-act="swap"]').addEventListener('click', function () {
+    var t = state.from; state.from = state.to; state.to = t;
+    render();
+  });
+  durBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.months = parseInt(b.getAttribute('data-months'), 10);
+      render();
+    });
+  });
+  minusBtn.addEventListener('click', function () {
+    state.count = clampCount(state.count - 1);
+    render();
+  });
+  plusBtn.addEventListener('click', function () {
+    state.count = clampCount(state.count + 1);
+    render();
+  });
+  countInput.addEventListener('input', function () {
+    var digits = countInput.value.replace(/[^0-9]/g, '');
+    if (digits === '') { state.count = 1; countInput.value = ''; render(); return; }
+    var v = clampCount(parseInt(digits, 10) || 0);
+    state.count = v;
+    countInput.value = v;
+    render();
+  });
+  countInput.addEventListener('blur', function () {
+    state.count = clampCount(state.count);
+    countInput.value = state.count;
+    render();
+  });
+
+  /* ---------- clipboard ---------- */
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) {
+        document.body.removeChild(ta);
+        reject(e);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  var toastTimer = null;
+  function toast(msg, err) {
+    var t = $('[data-role="toast"]');
+    t.textContent = msg;
+    t.className = 'pm-toast' + (err ? ' err' : '');
+    t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; notifyHeight(); }, 2600);
+    notifyHeight();
+  }
+
+  /* ---------- text outputs ---------- */
+  function summaryText() {
+    var res = window.__pmResult || computeFor(state.party, isSame(), state.count, state.months);
+    var same = isSame();
+    var lines = ['[주거이전 우편물 전송서비스 비용 계산 결과]'];
+    lines.push('· 구분: ' + (state.party === 'personal' ? '개인 (1인당)' : '단체 (법인·사업자, 1건 기준)'));
+    lines.push('· 이사 권역: ' + state.from + ' → ' + state.to + ' (' + (same ? '동일 권역' : '타 권역') + ')');
+    lines.push('· 신청 ' + (state.party === 'personal' ? '인원수' : '건수') + ': ' + state.count + countUnit());
+    lines.push('· 총 이용 기간: ' + state.months + '개월 (최초 3개월 + 3개월 연장 ' + res.extN + '회)');
+    lines.push('· 최초 3개월: ' + (res.base === 0 ? '무료 (0원)' : fmtWon(res.baseTotal) + ' (' + perLabel() + ' ' + fmtWon(res.base) + (state.count > 1 ? ' × ' + state.count + countUnit() : '') + ')'));
+    lines.push('· 3개월 연장 ' + res.extN + '회: ' + fmtWon(res.extTotal) + (res.extN === 0 ? ' (연장 없음)' : ' (' + perLabel() + ' ' + fmtWon(res.ext) + (state.count > 1 ? ' × ' + state.count + countUnit() : '') + ' × ' + res.extN + '회)'));
+    lines.push('· 총 예상 요금: ' + fmtWon(res.total) + (state.count > 1 ? ' (' + perLabel() + ' ' + fmtWon(res.perUnit) + ')' : ''));
+    lines.push('· 확인: 서울·경기·인천은 별도 권역 · 개인 1인당 과금(가족 대리·미성년자 인터넷 신청 불가) · 결제는 전입신고일 포함 7일 이내(토·공휴일 제외), 3일 후 개시, 연장은 창구 방문 · 법원 송달장소 별도 신고(민사소송법 제185조)');
+    lines.push('기준: 우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내 · 2026. 7. 1. 시행 우편요금표(16개 권역)');
+    lines.push('※ 참고용 예상 요금입니다. 2027년 신청 전 최신 요금표·권역 안내를 확인하세요.');
+    lines.push('출처: 홈리빙랩 주거이전 우편물 전송서비스 비용 계산기 ' + EMBED_URL);
+    return lines.join('\n');
+  }
+
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function csvText() {
+    var res = window.__pmResult || computeFor(state.party, isSame(), state.count, state.months);
+    var rows = [
+      ['항목', '값'],
+      ['구분', state.party === 'personal' ? '개인 (1인당)' : '단체 (법인·사업자)'],
+      ['출발 권역', state.from],
+      ['도착 권역', state.to],
+      ['권역 판정', isSame() ? '동일 권역' : '타 권역'],
+      ['신청 인원수/건수', state.count],
+      ['총 이용 기간(개월)', state.months],
+      ['3개월 연장 횟수', res.extN],
+      ['최초 3개월(원)', res.baseTotal],
+      ['3개월 연장 1회(원)', res.extTotal],
+      [perLabel() + ' 총 예상 요금(원)', res.perUnit],
+      ['총 예상 요금(원)', res.total],
+      ['기준', '우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내 · 2026. 7. 1. 시행 우편요금표(16개 권역)'],
+      ['출처', EMBED_URL]
+    ];
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  function embedCode() {
+    return '<iframe src="' + EMBED_URL + '" style="width:100%;border:0 !important;overflow:hidden;min-height:2050px" scrolling="no" loading="lazy" title="주거이전 우편물 전송서비스 비용 계산기"></iframe>\n' +
+      '<p style="font-size:11px;color:#7f8ea4;text-align:right;margin:6px 2px 0">계산기 출처: <a href="' + BLOG_URL + '" target="_blank" rel="noopener">홈리빙랩 주거이전 우편물 전송서비스 비용 계산기</a></p>';
+  }
+
+  /* ---------- actions ---------- */
+  $all('[data-act]').forEach(function (b) {
+    if (b.getAttribute('data-act') === 'swap' || b.getAttribute('data-act') === 'minus' || b.getAttribute('data-act') === 'plus') return;
+    b.addEventListener('click', function () {
+      var act = b.getAttribute('data-act');
+      if (act === 'copy') {
+        copyText(summaryText()).then(function () {
+          toast('결과를 복사했어요. 카톡·메모에 붙여 넣으세요.');
+        }).catch(function () {
+          toast('복사가 막혔어요. 브라우저가 클립보드를 막은 경우 직접 선택해 복사해 주세요.', true);
+        });
+      } else if (act === 'csv') {
+        try {
+          var blob = new Blob([csvText()], { type: 'text/csv;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'postal-mail-forwarding-2026.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          toast('CSV 파일을 내려받았어요.');
+        } catch (e) {
+          copyText(csvText()).then(function () { toast('CSV 파일 대신 표 내용을 복사했어요.'); }).catch(function () {
+            toast('CSV 내보내기가 막혔어요. 잠시 뒤 다시 시도해 주세요.', true);
+          });
+        }
+      } else if (act === 'embed') {
+        var box = document.querySelector('.pm-embed');
+        var code = box.querySelector('[data-role="embedCode"]');
+        code.value = embedCode();
+        box.hidden = !box.hidden;
+        notifyHeight();
+        if (!box.hidden) {
+          try { code.focus(); code.select(); } catch (e) {}
+          copyText(embedCode()).then(function () { toast('퍼가기 코드를 복사했어요.'); }).catch(function () {});
+        }
+      }
+    });
+  });
+
+  render();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__pmSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
