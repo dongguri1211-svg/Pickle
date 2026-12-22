@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 11종(한국어 6종·영어 5종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 6 Korean and 5 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating and mattress warranty sag thresholds.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 12종(한국어 6종·영어 6종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 6 Korean and 6 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds and weighted blanket weights.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -59,7 +59,7 @@
 - 상세 해설 글: [서울에서 경기로 이사하면 7,000원? 2027년에도 확인할 우편물 주거이전 서비스 비용과 16개 권역](https://homelivinglab26.tistory.com/) (45호 발행 후 확정 URL로 역연결 예정)
 - 공식 출처: http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal
 
-## English widgets (Rest & Posture Lab · 5 tools)
+## English widgets (Rest & Posture Lab · 6 tools)
 
 ### Monitor Height & Viewing Distance Calculator
 - Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
@@ -100,6 +100,14 @@
 - Status: ongoing · last verified 2026-12-20
 - Full guide: [0.75" vs. 1.5": Mattress Warranty Sagging Rules, Slat Spacing, and Law Tag Codes](https://restposturelab.blogspot.com/2026/12/mattress-warranty-sag-threshold-slat-gap-guide.html)
 - Primary source: https://www.sealy.com/warranty-information/mattress-flat-foundation-warranty/
+
+### Weighted Blanket Weight Calculator: 10% Rule, Safety Round-Down & Size Chart
+- Calculator: https://dongguri1211-svg.github.io/Pickle/weighted-blanket-weight-2026/
+- What it does: pick a profile (healthy adult / hot sleeper / child 4+ / infant or toddler under 4 / couple sharing bed), enter body weight in lbs or kg, tick health and safety flags, choose bed size (Twin / Full / Queen / King) and fabric preference to get the 10% rule ceiling (weight × 0.10), a safety round-down to a standard blanket size (10 / 12 / 15 / 20 / 25 lb; kids 4+ 3–10 lb) and bed-fit guidance — with a red Do Not Use warning for under 4 years or anyone who cannot lift the blanket off independently.
+- Official basis: UPMC HealthBeat — How to Use a Weighted Blanket (published July 27, 2021: no more than 10% of body weight, don't get one larger than your needs, wait until at least 4 years old for suffocation and SIDS risk, talk to a doctor with asthma, sleep apnea, diabetes/circulation or claustrophobia) · American Journal of Occupational Therapy — Weighted Blanket Use: A Systematic Review
+- Status: ongoing · last verified 2026-12-22
+- Full guide: [Rest & Posture Lab](https://restposturelab.blogspot.com/) (45호 발행 후 확정 URL로 역연결 예정)
+- Primary source: https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket
 
 ## 공통 안내 (Notes)
 

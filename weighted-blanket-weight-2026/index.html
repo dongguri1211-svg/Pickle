@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Blanket Weight Calculator: 10% Rule, Safety Round-Down &amp; Size Chart</title>
+<meta name="description" content="Enter your body weight (lbs or kg) to apply the UPMC 10% rule, round down to a standard weighted blanket size (10–25 lb; kids 4+ 3–10 lb), and check age, health flags and bed size before you buy.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  [hidden] { display: none !important; }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(143, 192, 212, 0.16);
+    border: 1px solid rgba(143, 192, 212, 0.48);
+    color: #9fd0e2;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; overflow-wrap: anywhere; }
+  .og-bar a { flex: 0 0 auto; color: #9fd0e2; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero .subtitle {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e3f0f7;
+    line-height: 1.4;
+  }
+  .hero p.desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 660px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+    overflow-wrap: anywhere;
+  }
+  .badges .warn-badge {
+    background: rgba(204, 108, 52, 0.34);
+    border-color: rgba(255, 186, 138, 0.62);
+    color: #ffe1cc;
+    font-weight: 700;
+  }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 15px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field { min-width: 0; }
+  .field.span2 { grid-column: 1 / -1; }
+  .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .lblrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .lblrow .lbl { margin-bottom: 0; }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8d99; white-space: nowrap; }
+  .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+  input[type="range"] {
+    width: 100%;
+    display: block;
+    margin: 9px 0 2px;
+    accent-color: #2f6f8b;
+    cursor: pointer;
+  }
+  .rscale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #8a9ba5;
+    padding: 0 2px;
+  }
+  .nrow { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .nrow .hrow { flex: 0 0 112px; }
+  .nrow input[type="range"] { flex: 1 1 auto; margin: 0; }
+  .field .hint { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: #7f919c; }
+  .field .hint b { color: #4d6b7c; }
+
+  .unit-toggle { display: flex; gap: 4px; width: 118px; flex: 0 0 auto; }
+  .unit-toggle button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 7px;
+    padding: 5px 4px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .unit-toggle button:hover { border-color: #7fa9bd; }
+  .unit-toggle button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+
+  .topt-list { display: flex; flex-direction: column; gap: 6px; }
+  .topt-list.cols2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .topt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .topt:hover { border-color: #7fa9bd; }
+  .topt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .topt-body { flex: 1 1 auto; min-width: 0; }
+  .topt-body b { display: block; font-size: 12px; line-height: 1.3; color: #1c4358; font-weight: 700; }
+  .topt-body small { display: block; font-size: 10.5px; line-height: 1.4; color: #7f919c; margin-top: 2px; }
+  .topt-dot { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid #b9cad4; background: #ffffff; }
+  .topt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .topt.on .topt-dot { border-color: #14344e; background: #14344e; box-shadow: inset 0 0 0 3px #ffffff; }
+  .topt.dangeropt.on { border-color: #c0563a; background: #fbece6; box-shadow: inset 0 0 0 1px #c0563a; }
+  .topt.dangeropt.on .topt-dot { border-color: #c0563a; background: #c0563a; }
+  .topt.dangeropt.on .topt-body b { color: #8d3118; }
+  .topt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  /* ---------- health checklist ---------- */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .chkopt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .chkopt:hover { border-color: #7fa9bd; }
+  .chkopt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .chkbox {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    border: 2px solid #b9cad4;
+    border-radius: 5px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chkopt input:checked + .chkbox { background: #14344e; border-color: #14344e; }
+  .chkopt input:checked + .chkbox::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    border-left: 2.2px solid #ffffff;
+    border-bottom: 2.2px solid #ffffff;
+    transform: rotate(-45deg) translate(0.5px, -1px);
+  }
+  .chktext { font-size: 11.5px; line-height: 1.3; font-weight: 600; color: #1c4358; overflow-wrap: anywhere; }
+  .chkopt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .chkopt.warn.on { border-color: #c0563a; background: #fbece6; box-shadow: inset 0 0 0 1px #c0563a; }
+  .chkopt.warn.on .chkbox { background: #c0563a; border-color: #c0563a; }
+  .chkopt.warn.on .chktext { color: #8d3118; }
+  .chkopt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  /* ---------- alerts ---------- */
+  .alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .field > .alert:first-child { margin-top: 0; }
+  .alert svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+  .alert > div { min-width: 0; }
+  .alert b.a-title { display: block; font-size: 13px; line-height: 1.35; letter-spacing: 0.01em; }
+  .alert p { margin: 3px 0 0; }
+  .alert ul { margin: 4px 0 0; padding-left: 17px; }
+  .alert li { margin: 1px 0; }
+  .alert + .alert { margin-top: 7px; }
+  .alert.danger {
+    background: #fbece6;
+    border-color: #e8b7a6;
+    border-left: 4px solid #c0563a;
+    color: #7a2e17;
+  }
+  .alert.danger b.a-title { color: #9c3417; }
+  .alert.danger svg { color: #c0563a; }
+  .alert.amber {
+    background: #fdf5ee;
+    border-color: #efd8c4;
+    border-left: 4px solid #b9854f;
+    color: #6f4c30;
+  }
+  .alert.amber b.a-title { color: #7a4a2d; }
+  .alert.amber svg { color: #c25f2f; }
+
+  .segs { display: flex; gap: 5px; }
+  .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+    white-space: normal;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .segs button:hover { border-color: #7fa9bd; }
+  .segs button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .segs button small { display: block; font-size: 9px; font-weight: 600; opacity: 0.72; line-height: 1.2; margin-top: 1px; }
+  .segs.seg-group button { padding: 7px 5px; font-size: 11.5px; }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    margin: 16px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    background: #14344e;
+    color: #ffffff;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+    min-width: 0;
+  }
+  .card.good { border-top-color: #2f7d5b; }
+  .card.amber { border-top-color: #b9854f; }
+  .card.bad { border-top-color: #c0563a; }
+  .card.featured { background: #fffdf9; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    line-height: 1.45;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+    overflow-wrap: anywhere;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .card.good .big { color: #1f5f45; }
+  .card.bad .big { color: #9c4324; }
+  .card .pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .card.good .pill { background: #e6f4ec; color: #1f5f45; }
+  .card.amber .pill { background: #fdf1e6; color: #8a5a2d; }
+  .card.bad .pill { background: #fbece6; color: #9c4324; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; overflow-wrap: anywhere; }
+  .sub b { color: #22495f; }
+  .sub .f { font-weight: 700; color: #3f6a80; }
+  .cards-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.55; color: #7f919c; }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 14px 15px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .verdict.good { border-top-color: #2f7d5b; }
+  .verdict.amber { border-top-color: #b9854f; }
+  .verdict.bad { border-top-color: #c0563a; }
+  .verdict-top { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: flex-start; }
+  .verdict-main { flex: 1 1 250px; min-width: 0; }
+  .verdict-main .k { margin: 0 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #7b8d98; }
+  .vbadge {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.1px;
+    color: #12455f;
+    background: #eef4f7;
+    border-radius: 10px;
+    padding: 5px 11px;
+    overflow-wrap: anywhere;
+  }
+  .verdict.good .vbadge { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vbadge { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vbadge { background: #fbece6; color: #9c4324; }
+  .vpill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: 3px;
+    max-width: 100%;
+  }
+  .verdict.good .vpill { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vpill { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vpill { background: #fbece6; color: #9c4324; }
+  .vlevel { flex: 0 0 auto; text-align: right; }
+  .vlevel .big { font-size: 26px; }
+  .vcap { font-size: 10px; color: #8496a0; font-weight: 600; margin-top: 2px; }
+  .gauge { position: relative; margin-top: 12px; padding-top: 2px; }
+  .gauge-track { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #e4edf1; }
+  .gauge-track .gz { display: block; height: 100%; }
+  .gz.rec { background: #74b894; }
+  .gline {
+    position: absolute;
+    top: -0.5px;
+    width: 2px;
+    height: 15px;
+    background: #b9854f;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+  .gmark {
+    position: absolute;
+    top: -1.5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #14344e;
+    box-shadow: 0 1px 4px rgba(16,42,60,0.32);
+    transform: translateX(-50%);
+    transition: left .2s ease;
+  }
+  .gscale { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 1px; font-size: 10px; color: #8a9ba5; line-height: 1; }
+  .gauge-legend { display: flex; flex-wrap: wrap; gap: 3px 11px; margin-top: 5px; font-size: 10.5px; color: #7f919c; line-height: 1.4; }
+  .gauge-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .gauge-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+  .lg.r { background: #74b894; }
+  .lg.t { background: #b9854f; }
+  .verdict-foot { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #43565e; }
+
+  /* ---------- diagram ---------- */
+  .diagram {
+    margin-top: 12px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 8px 8px 7px;
+  }
+  .diagram .cap {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #7f919c;
+    margin: 2px 6px 2px;
+  }
+  .diagram svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+    overflow-wrap: anywhere;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check.note .tag { background: #eef4f7; color: #526f7e; }
+  .check.note { color: #526f7e; }
+  .check b { color: #1c4358; }
+  .check.warn b { color: #6a3a1e; }
+  .check > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- cautions ---------- */
+  .caution-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .caution-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #f4f8fa;
+    border: 1px solid #dbe7ed;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3f5764;
+  }
+  .caution-item svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #b9854f; }
+  .caution-item.warn { background: #fdf5ee; border-color: #efd8c4; color: #6f4c30; }
+  .caution-item.warn svg { color: #c25f2f; }
+  .caution-item b { display: block; color: #12455f; }
+  .caution-item.warn b { color: #7a4a2d; }
+  .caution-item span { display: block; font-size: 11.5px; color: #647882; margin-top: 2px; }
+  .caution-item.warn span { color: #7b5a3d; }
+  .caution-item > div { min-width: 0; overflow-wrap: anywhere; }
+
+  .disclaimer {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: #f4f8fa;
+    border-left: 3px solid #2f6f8b;
+    border-radius: 0 9px 9px 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #526f7e;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- sources ---------- */
+  .sources {
+    margin-top: 14px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 11px 13px 9px;
+  }
+  .sources .src-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .sources ul { list-style: none; margin: 0; padding: 0; }
+  .sources li { font-size: 12px; line-height: 1.5; padding: 5px 0; border-top: 1px dashed #e3ebef; overflow-wrap: anywhere; }
+  .sources li:first-child { border-top: 0; padding-top: 2px; }
+  .sources a { color: #1f5d7c; font-weight: 600; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .og-bar { padding: 8px 14px; font-size: 10px; }
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .hero .subtitle { font-size: 12.5px; }
+    .hero p.desc { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 11px; padding: 11px; }
+    .field.span2 { grid-column: auto; }
+    .topt-list.cols2 { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    .vlevel .big { font-size: 24px; }
+    .vbadge { font-size: 15px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="og-bar">
+    <span class="og-tag">Source</span>
+    <span class="og-law">UPMC HealthBeat · Last reviewed: 2026-12-22</span>
+    <a href="https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket" target="_blank" rel="noopener">UPMC ↗</a>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Weighted blanket calculator</p>
+    <h1>Weighted Blanket Weight Calculator</h1>
+    <p class="subtitle">The 10% rule, safety round-down &amp; standard sizes — and who should not use one</p>
+    <p class="desc">UPMC's rule of thumb: choose a weighted blanket no more than 10% of your body weight. Enter your weight to multiply by 0.10 and round down to a standard blanket size — never up. The calculator also checks age, health flags and bed size, and stops with a red warning when a weighted blanket should not be used.</p>
+    <div class="badges">
+      <span>10% rule · weight × 0.10</span>
+      <span>Standard sizes 10–25 lb</span>
+      <span>Kids 4+ · low-weight 3–10 lb</span>
+      <span class="warn-badge" data-role="heroBadge" hidden></span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field span2">
+        <span class="lbl" id="profile-lbl">1 · User profile</span>
+        <div class="topt-list cols2" role="radiogroup" aria-labelledby="profile-lbl">
+          <label class="topt profileopt on" data-profile="adult">
+            <input type="radio" name="profile" value="adult" checked>
+            <span class="topt-body"><b>Healthy adult</b><small>Standard 10% rule · one blanket</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt profileopt" data-profile="hot">
+            <input type="radio" name="profile" value="hot">
+            <span class="topt-body"><b>Hot sleeper</b><small>Same 10% rule · cooling fill &amp; breathable cover</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt profileopt" data-profile="child">
+            <input type="radio" name="profile" value="child">
+            <span class="topt-body"><b>Child (4+ yrs, supervised)</b><small>Low-weight 3–10 lb · ask a pediatrician</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt profileopt dangeropt" data-profile="infant">
+            <input type="radio" name="profile" value="infant">
+            <span class="topt-body"><b>Infant / toddler (under 4 yrs)</b><small>Do Not Use — suffocation &amp; SIDS risk</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="topt profileopt" data-profile="couple">
+            <input type="radio" name="profile" value="couple">
+            <span class="topt-body"><b>Couple sharing bed</b><small>Two separate single blankets, one per sleeper</small></span>
+            <span class="topt-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="hint">UPMC: most manufacturers recommend waiting until a child is <b>at least 4 years old</b>. A weighted blanket can be difficult to maneuver under and pull off, so <b>don't get one larger than your needs</b>.</p>
+      </div>
+
+      <div class="field span2" data-role="dangerField" hidden>
+        <div class="alert danger" data-role="dangerBanner" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.7L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg>
+          <div data-role="dangerBody"></div>
+        </div>
+      </div>
+
+      <div class="field span2" data-role="healthField" hidden>
+        <div class="alert amber" data-role="healthBanner" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"></path><path d="M12 10v4"></path><circle cx="12" cy="16.6" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+          <div data-role="healthBody"></div>
+        </div>
+      </div>
+
+      <div class="field span2">
+        <div class="lblrow">
+          <label class="lbl" for="weight-num" data-role="weightLabel">2 · Body weight</label>
+          <div class="unit-toggle" data-role="unitSeg" role="group" aria-label="Weight unit">
+            <button type="button" data-unit="lb" class="on" aria-pressed="true">lbs</button>
+            <button type="button" data-unit="kg" aria-pressed="false">kg</button>
+          </div>
+        </div>
+        <div class="nrow">
+          <div class="hrow">
+            <input id="weight-num" type="number" inputmode="decimal" min="20" max="400" step="1" value="150" data-role="weightNum" aria-label="Body weight">
+            <span class="unit" data-role="weightUnit">lb</span>
+          </div>
+          <input id="weight-range" type="range" min="20" max="400" step="1" value="150" data-role="weightRange" aria-label="Body weight slider">
+        </div>
+        <div class="rscale" data-role="weightScale"><span>20 lb</span><span>100</span><span>200</span><span>300</span><span>400 lb</span></div>
+        <p class="hint">UPMC rule of thumb: pick a blanket that's <b>no more than 10% of your body weight</b> (weight × 0.10). Example: a person weighing <b>150 lb should not use a blanket heavier than 15 lb</b>.</p>
+      </div>
+
+      <div class="field span2">
+        <span class="lbl" id="health-lbl">3 · Health &amp; safety checklist</span>
+        <div class="checklist" role="group" aria-labelledby="health-lbl">
+          <label class="chkopt" data-health="asthma"><input type="checkbox" data-health="asthma"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Asthma</span></label>
+          <label class="chkopt" data-health="apnea"><input type="checkbox" data-health="apnea"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Sleep apnea</span></label>
+          <label class="chkopt" data-health="cardiac"><input type="checkbox" data-health="cardiac"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Cardiac or circulatory condition</span></label>
+          <label class="chkopt" data-health="epilepsy"><input type="checkbox" data-health="epilepsy"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Epilepsy</span></label>
+          <label class="chkopt" data-health="mobility"><input type="checkbox" data-health="mobility"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Limited mobility</span></label>
+          <label class="chkopt warn" data-health="cantlift"><input type="checkbox" data-health="cantlift"><span class="chkbox" aria-hidden="true"></span><span class="chktext">Cannot lift off independently</span></label>
+        </div>
+        <p class="hint">Check anything that applies. <b>Any check → talk to a healthcare provider before using a weighted blanket.</b> If you <b>cannot lift the blanket off independently</b>, do not use one.</p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="bed-lbl">4 · Bed / mattress size</span>
+        <div class="segs seg-group" data-role="bedSeg" role="group" aria-labelledby="bed-lbl">
+          <button type="button" data-bed="twin" aria-pressed="false">Twin<small>38 × 75 in</small></button>
+          <button type="button" data-bed="full" aria-pressed="false">Full<small>54 × 75 in</small></button>
+          <button type="button" data-bed="queen" class="on" aria-pressed="true">Queen<small>60 × 80 in</small></button>
+          <button type="button" data-bed="king" aria-pressed="false">King<small>76 × 80 in</small></button>
+        </div>
+        <p class="hint" data-role="bedHint"></p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="fabric-lbl">5 · Fabric / season preference</span>
+        <div class="segs seg-group" data-role="fabricSeg" role="group" aria-labelledby="fabric-lbl">
+          <button type="button" data-fabric="hot" class="on" aria-pressed="true">Hot sleeper / Summer</button>
+          <button type="button" data-fabric="cold" aria-pressed="false">Cold sleeper / Winter</button>
+        </div>
+        <p class="hint" data-role="fabricHint"></p>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="num">1</span> Your numbers at a glance</div>
+    <div class="cards">
+      <div class="card" data-role="card1">
+        <h3>10% rule ceiling</h3>
+        <div class="big" data-role="c1Big">–</div>
+        <span class="pill" data-role="c1Pill">–</span>
+        <div class="sub" data-role="c1Sub"></div>
+      </div>
+      <div class="card" data-role="card2">
+        <h3>Recommended standard size</h3>
+        <div class="big" data-role="c2Big">–</div>
+        <span class="pill" data-role="c2Pill">–</span>
+        <div class="sub" data-role="c2Sub"></div>
+      </div>
+      <div class="card featured" data-role="card3">
+        <h3>Bed fit &amp; fabric</h3>
+        <div class="big" data-role="c3Big">–</div>
+        <span class="pill" data-role="c3Pill">–</span>
+        <div class="sub" data-role="c3Sub"></div>
+      </div>
+    </div>
+    <p class="cards-note">The recommendation below applies all three: the UPMC 10% rule rounded down (never up), your age and health-flag check, and a blanket size that fits your bed without being harder to pull off than it needs to be.</p>
+
+    <div class="section-title"><span class="num">2</span> Recommended blanket</div>
+    <div class="verdict" data-role="verdict">
+      <div class="verdict-top">
+        <div class="verdict-main">
+          <p class="k">Blanket match · UPMC HealthBeat 10% rule</p>
+          <div><span class="vbadge" data-role="vBadge">–</span><span class="vpill" data-role="vPill">–</span></div>
+          <div class="sub" data-role="vSub"></div>
+        </div>
+        <div class="vlevel">
+          <div class="big" data-role="vNum">–</div>
+          <div class="vcap" data-role="vCap">recommended max</div>
+        </div>
+      </div>
+      <div class="gauge" data-role="gauge" aria-hidden="true">
+        <div class="gauge-track"><span class="gz rec" data-role="gRec"></span></div>
+        <span class="gline" data-role="gline"></span>
+        <span class="gmark" data-role="gmark"></span>
+      </div>
+      <div class="gscale" data-role="gscale" aria-hidden="true"></div>
+      <div class="gauge-legend" data-role="gaugeLegend" aria-hidden="true">
+        <span><i class="lg r"></i>Recommended standard size: <b data-role="lgRec">–</b></span>
+        <span><i class="lg t"></i>10% ceiling: <b data-role="lgCeil">–</b></span>
+      </div>
+      <div class="verdict-foot" data-role="vFoot"></div>
+    </div>
+
+    <div class="diagram" data-role="diagram">
+      <svg viewBox="0 0 460 150" data-role="ladderSvg" role="img" aria-label="Standard weighted blanket sizes plotted against your 10% body weight ceiling.">
+        <line x1="34" y1="104" x2="426" y2="104" stroke="#d7e2e8" stroke-width="2" stroke-linecap="round"></line>
+        <line data-role="ceilLine" x1="34" y1="44" x2="34" y2="118" stroke="#b9854f" stroke-width="1.6" stroke-dasharray="4 3"></line>
+        <g data-role="ladderBoxes"></g>
+        <text data-role="ceilLabel" x="40" y="34" font-family="sans-serif" font-size="10" font-weight="700" fill="#a9662f">10% ceiling</text>
+        <text data-role="ceilVal" x="40" y="20" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#12455f">15 lb</text>
+      </svg>
+      <div class="cap" data-role="diagCap"></div>
+    </div>
+
+    <div class="tbl-title">Your numbers, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Measurement</th><th scope="col">Your result</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="tbl-title">Why this recommendation</div>
+    <div class="checks" data-role="checks"></div>
+
+    <div class="tbl-title">Before you buy — checklist</div>
+    <div class="checks">
+      <div class="check"><span class="tag">STEP</span><span><b>Take 10%, then round down.</b> Multiply the sleeper's body weight by 0.10 and pick the nearest standard size at or below that number — never round up past the ceiling.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Size it to the bed, no larger than needed.</b> Weighted blankets are difficult to maneuver under and to pull off, so don't get one larger than your needs.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Check the cover and seams.</b> Make sure the blanket does not rip open — the filling inside could be a risk if ingested.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>For a child: 4 years or older, supervised.</b> Ask a pediatrician whether a weighted blanket is appropriate (especially with autism spectrum disorder), and if the child doesn't want to use it, don't force them.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Keep it easy to remove.</b> If the sleeper cannot lift the blanket off independently, do not use a weighted blanket.</span></div>
+    </div>
+
+    <div class="caution-box">
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.7L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Never use a weighted blanket for a child under 4.</b>
+          <span>UPMC: the weight carries a risk of suffocation and sudden infant death syndrome (SIDS), and most manufacturers recommend waiting to use a weighted blanket until a child is at least 4 years or older.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path><path d="M3 3l18 18"></path></svg>
+        <div>
+          <b>Talk to your doctor before use if you have a health condition.</b>
+          <span>UPMC names asthma and sleep apnea (the weight can make breathing more difficult) and diabetes (the extra weight can further restrict circulation), plus claustrophobia. Weighted blankets can worsen symptoms of some medical conditions — check with your provider first.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"></path><path d="M3 17h18"></path><path d="M7 7V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v2"></path></svg>
+        <div>
+          <b>Don't let a too-large blanket hang off the bed.</b>
+          <span>A blanket wider or longer than the sleeper needs can slide as you turn, bunch up and trap heat — and a bulky, slipping blanket is harder to pull off quickly if you need to get up at night (or for a child or someone at fall risk). Match the footprint to the mattress and keep it no larger than needed.</span>
+        </div>
+      </div>
+      <div class="caution-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>General guidance based on the UPMC HealthBeat guide; fill and fabric notes are shopping tips, not medical claims.</b>
+          <span>Direct evidence on weighted-blanket benefits is limited and often inconclusive. Stop using one if it feels wrong, gets hard to breathe under, or the cover is torn.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" data-role="disclaimer">Educational only — not medical advice. Consult a healthcare provider if you have respiratory, cardiac, mobility, or neurological conditions.</div>
+
+    <div class="sources">
+      <div class="src-title">Official sources</div>
+      <ul>
+        <li><a href="https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket" target="_blank" rel="noopener">UPMC HealthBeat — How to Use a Weighted Blanket (published July 27, 2021) ↗</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/32204779/" target="_blank" rel="noopener">American Journal of Occupational Therapy — Weighted Blanket Use: A Systematic Review (cited by UPMC) ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy Result
+      </button>
+      <button type="button" data-role="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        Export CSV
+      </button>
+      <button type="button" data-role="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        Reset
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the numbers, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · <b>UPMC HealthBeat rule of thumb:</b> choose a weighted blanket that is no more than <b>10% of body weight</b> — multiply body weight by 0.10. UPMC's example: a person weighing 150 lb should not use a blanket heavier than 15 lb. This calculator takes that 10% ceiling and <b>rounds down</b> (whole-pound floor, then the nearest standard size at or below the ceiling) using typical retail sizes of <b>10 / 12 / 15 / 20 / 25 lb</b> for adults and <b>3 / 5 / 7 / 10 lb</b> for children 4+ — UPMC notes weighted blankets can weigh from 5 to 30 lb and come in increments of 2 to 5 lb depending on the manufacturer, so follow the label of the blanket you actually buy. <b>Age:</b> UPMC says most manufacturers recommend waiting to use a weighted blanket until a child is at least 4 years or older; for a child with autism spectrum disorder, ask their pediatrician, supervise use, and don't force it if the child doesn't want the blanket. <b>Health:</b> UPMC advises talking to a doctor before use with asthma or sleep apnea (the weight can make breathing more difficult), diabetes (the extra weight can further restrict circulation) or claustrophobia; a blanket must also be easy to lift off. <b>Size:</b> UPMC notes weighted blankets come in different dimensions to fit the bed or to throw over the lap, and that they are difficult to maneuver under and pull off — so don't get one larger than your needs. Footprints and mattress dimensions (Twin 38 × 75 in, Full 54 × 75 in, Queen 60 × 80 in, King 76 × 80 in) are standard US retail sizes and typical single-user blanket sizes, not UPMC figures. <b>Fill and fabric:</b> UPMC lists plastic pellets, glass beads or other filling materials; glass-bead fill with a cotton, bamboo or lyocell cover (hot sleeper / summer) and plush or minky covers (cold sleeper / winter) are general shopping guidance, not a UPMC claim. <b>Educational only — not medical advice. Consult a healthcare provider if you have respiratory, cardiac, mobility, or neurological conditions.</b></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var POST_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/weighted-blanket-weight-2026/';
+  var SOURCE_URL = 'https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket';
+  var DISCLAIMER = 'Educational only — not medical advice. Consult a healthcare provider if you have respiratory, cardiac, mobility, or neurological conditions.';
+  var LB_PER_KG = 2.2046226218;
+  var ADULT_SIZES = [10, 12, 15, 20, 25];
+  var CHILD_SIZES = [3, 5, 7, 10];
+  var WEIGHT_MIN_LB = 20, WEIGHT_MAX_LB = 400;
+  var EPS = 0.05;
+
+  var PROFILES = {
+    adult:  { name: 'Healthy adult', short: 'Healthy adult' },
+    hot:    { name: 'Hot sleeper', short: 'Hot sleeper' },
+    child:  { name: 'Child (4+ yrs, supervised)', short: 'Child 4+' },
+    infant: { name: 'Infant / toddler (under 4 yrs)', short: 'Under 4 years' },
+    couple: { name: 'Couple sharing bed', short: 'Couple · two singles' }
+  };
+  var HEALTH = [
+    { key: 'asthma', label: 'Asthma' },
+    { key: 'apnea', label: 'Sleep apnea' },
+    { key: 'cardiac', label: 'Cardiac or circulatory condition' },
+    { key: 'epilepsy', label: 'Epilepsy' },
+    { key: 'mobility', label: 'Limited mobility' },
+    { key: 'cantlift', label: 'Cannot lift off independently' }
+  ];
+  var BEDS = {
+    twin:  { name: 'Twin',  w: 38, l: 75, fp: '48 × 72 in', fpw: 48, fpl: 72, fit: 'ok',
+      note: 'a 48 × 72 in throw/small single sits with about 5 in of overhang per side — skip the 60 × 80 (11 in per side, and harder to pull off)' },
+    full:  { name: 'Full',  w: 54, l: 75, fp: '48 × 72 in', fpw: 48, fpl: 72, fit: 'ok',
+      note: 'a 48 × 72 in single sits inside the mattress edges with no overhang — a 60 × 80 adds about 3 in per side' },
+    queen: { name: 'Queen', w: 60, l: 80, fp: '60 × 80 in', fpw: 60, fpl: 80, fit: 'ok',
+      note: 'a 60 × 80 in single matches the mattress exactly — a 48 × 72 would leave 6 in uncovered on each side' },
+    king:  { name: 'King',  w: 76, l: 80, fp: '60 × 80 in', fpw: 60, fpl: 80, fit: 'note',
+      note: 'a 60 × 80 in single leaves 8 in uncovered on each side for one sleeper — a wider shared blanket would be harder to lift off' }
+  };
+  var FABRICS = {
+    hot:  { name: 'Hot sleeper / Summer', short: 'Glass beads + cotton / bamboo / lyocell cover',
+      fill: 'Glass-bead fill + breathable cover (cotton, bamboo or lyocell)',
+      hint: '<b>Hot sleeper / Summer:</b> glass-bead fill with a breathable cotton, bamboo or lyocell cover — a common pick for hot sleepers. (General shopping guidance, not a UPMC claim.)' },
+    cold: { name: 'Cold sleeper / Winter', short: 'Plush / minky cover · breathable reverse',
+      fill: 'Plush / minky cover (breathable reverse)',
+      hint: '<b>Cold sleeper / Winter:</b> plush or minky cover — cozy, but it traps heat; look for a breathable cotton reverse and remove the blanket if you feel overheated. (General shopping guidance, not a UPMC claim.)' }
+  };
+
+  var state = {
+    profile: 'adult', unit: 'lb', bed: 'queen', fabric: 'hot',
+    weightLb: 150,
+    flags: {}
+  };
+
+  function num(v) { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmt1(v) { var r = Math.round(v * 10) / 10; return (Math.abs(r - Math.round(r)) < 1e-9) ? String(Math.round(r)) : r.toFixed(1); }
+  function strip(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, ''); }
+  function unitLabel() { return state.unit === 'kg' ? 'kg' : 'lb'; }
+  function weightInUnit() { return state.unit === 'kg' ? state.weightLb / LB_PER_KG : state.weightLb; }
+  function weightTxt() { return fmt1(weightInUnit()) + ' ' + unitLabel(); }
+  function weightTxtBoth() {
+    return state.unit === 'kg'
+      ? fmt1(state.weightLb / LB_PER_KG) + ' kg (' + fmt1(state.weightLb) + ' lb)'
+      : fmt1(state.weightLb) + ' lb (' + fmt1(state.weightLb / LB_PER_KG) + ' kg)';
+  }
+  function findBtn(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'BUTTON') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function notifyHeight() {
+    clearTimeout(notifyHeight._t);
+    notifyHeight._t = setTimeout(function () {
+      if (window.__blanketSendHeight) window.__blanketSendHeight();
+    }, 20);
+  }
+
+  function markSeg(seg, attr, val) {
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute(attr) === val;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function markProfiles() {
+    var opts = document.querySelectorAll('.profileopt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-profile') === state.profile;
+      opts[i].classList.toggle('on', on);
+      var inp = opts[i].querySelector('input');
+      if (inp) inp.checked = on;
+    }
+  }
+  function syncWeightUI(keepInput) {
+    var w = weightInUnit();
+    if (!keepInput) q('weightNum').value = fmt1(w);
+    var range = q('weightRange');
+    if (state.unit === 'kg') {
+      range.min = '10'; range.max = '180'; range.step = '0.5';
+      q('weightNum').min = '10'; q('weightNum').max = '180'; q('weightNum').step = '0.5';
+      q('weightScale').innerHTML = '<span>10 kg</span><span>50</span><span>100</span><span>150</span><span>180 kg</span>';
+    } else {
+      range.min = '20'; range.max = '400'; range.step = '1';
+      q('weightNum').min = '20'; q('weightNum').max = '400'; q('weightNum').step = '1';
+      q('weightScale').innerHTML = '<span>20 lb</span><span>100</span><span>200</span><span>300</span><span>400 lb</span>';
+    }
+    range.value = state.unit === 'kg' ? String(Math.round(clamp(w, 10, 180) * 2) / 2) : String(Math.round(clamp(w, 20, 400)));
+    q('weightUnit').textContent = unitLabel();
+    q('weightNum').setAttribute('aria-label', state.profile === 'child' ? "Child's body weight in " + (state.unit === 'kg' ? 'kilograms' : 'pounds') : (state.profile === 'couple' ? 'Body weight of this sleeper in ' + (state.unit === 'kg' ? 'kilograms' : 'pounds') : 'Body weight in ' + (state.unit === 'kg' ? 'kilograms' : 'pounds')));
+  }
+
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+
+  function calc() {
+    var weightLb = state.weightLb;
+    var profile = state.profile;
+    var isChild = profile === 'child';
+    var isInfant = profile === 'infant';
+    var isCouple = profile === 'couple';
+    var isHot = state.fabric === 'hot';
+    var sizes = isChild ? CHILD_SIZES : ADULT_SIZES;
+    var bed = BEDS[state.bed];
+    var fabric = FABRICS[state.fabric];
+
+    /* ---------- flags ---------- */
+    var activeFlags = [];
+    var healthOther = [];
+    var cantLift = false;
+    for (var h = 0; h < HEALTH.length; h++) {
+      if (state.flags[HEALTH[h].key]) {
+        activeFlags.push(HEALTH[h].label);
+        if (HEALTH[h].key === 'cantlift') cantLift = true;
+        else healthOther.push(HEALTH[h].label);
+      }
+    }
+    var hasHealthOther = healthOther.length > 0;
+    var doNotUse = isInfant || cantLift;
+
+    /* ---------- 10% rule ---------- */
+    var ceilingLb = weightLb * 0.10;
+    var floorLb = Math.floor(ceilingLb + 1e-9);
+    var rec = null, nextUp = null;
+    if (!isInfant) {
+      for (var i = 0; i < sizes.length; i++) {
+        if (sizes[i] <= ceilingLb + EPS) rec = sizes[i];
+      }
+      for (var j = 0; j < sizes.length; j++) {
+        if (sizes[j] > ceilingLb + EPS) { nextUp = sizes[j]; break; }
+      }
+    }
+    var ceilMain = state.unit === 'kg' ? fmt1(ceilingLb / LB_PER_KG) : fmt1(ceilingLb);
+    var ceilOther = state.unit === 'kg' ? fmt1(ceilingLb) : fmt1(ceilingLb / LB_PER_KG);
+    var ceilTxt = ceilMain + ' ' + unitLabel();
+    var ceilBoth = state.unit === 'kg'
+      ? ceilMain + ' kg (' + ceilOther + ' lb)'
+      : ceilMain + ' lb (' + ceilOther + ' kg)';
+
+    /* ---------- status ---------- */
+    var statusKey, badge, cls;
+    if (doNotUse) { statusKey = 'donotuse'; badge = 'Do Not Use'; cls = 'bad'; }
+    else if (rec === null) { statusKey = 'none'; badge = 'No Standard Size'; cls = 'amber'; }
+    else if (hasHealthOther) { statusKey = 'caution'; badge = 'Ask a Provider First'; cls = 'amber'; }
+    else if (isChild) { statusKey = 'child'; badge = 'Child 4+ — Supervise'; cls = 'amber'; }
+    else { statusKey = 'ok'; badge = 'Recommended'; cls = 'good'; }
+
+    /* ---------- profile-specific label ---------- */
+    q('weightLabel').textContent = isChild ? "2 · Child's body weight" : (isCouple ? '2 · Body weight (this sleeper)' : '2 · Body weight');
+    syncWeightUI(true);
+
+    /* ---------- danger banner ---------- */
+    var dBodies = [];
+    if (isInfant) {
+      dBodies.push('<b class="a-title">Do Not Use — child under 4 years</b>' +
+        '<p>Weighted blankets carry a <b>suffocation and sudden infant death syndrome (SIDS) risk</b> for infants and young children. UPMC: most manufacturers recommend waiting to use a weighted blanket until a child is <b>at least 4 years old</b>.</p>');
+    }
+    if (cantLift) {
+      dBodies.push('<b class="a-title">Do Not Use — cannot lift the blanket off independently</b>' +
+        '<p>A weighted blanket must be easy to maneuver under and pull off. If you cannot lift it off by yourself, the weight can trap you or make breathing harder.</p>');
+    }
+    if (dBodies.length) {
+      q('dangerField').hidden = false;
+      q('dangerBody').innerHTML = dBodies.join('');
+    } else {
+      q('dangerField').hidden = true;
+      q('dangerBody').innerHTML = '';
+    }
+
+    /* ---------- health banner ---------- */
+    if (hasHealthOther) {
+      q('healthField').hidden = false;
+      q('healthBody').innerHTML = '<b class="a-title">Talk to a healthcare provider before using a weighted blanket</b>' +
+        '<p>You checked: <b>' + healthOther.join(' · ') + '</b>.</p>' +
+        '<p>The weight can make breathing harder (asthma, sleep apnea) or further restrict circulation (cardiac or circulatory conditions), and weighted blankets can worsen symptoms of some medical conditions. Ask your provider first.</p>';
+    } else {
+      q('healthField').hidden = true;
+      q('healthBody').innerHTML = '';
+    }
+
+    /* ---------- hints ---------- */
+    q('bedHint').innerHTML = isCouple
+      ? 'Couple: <b>two separate single blankets</b>, one per sleeper. On a ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in), place them side by side and size each to its own sleeper\'s 10% ceiling.'
+      : 'Single sleeper on a ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in): <b>' + bed.fp + '</b> — ' + bed.note + '.';
+    q('fabricHint').innerHTML = fabric.hint;
+
+    /* ---------- section 1: cards ---------- */
+    if (isInfant) {
+      q('card1').className = 'card bad';
+      q('c1Big').innerHTML = 'Do Not Use';
+      q('c1Pill').textContent = 'Under 4 years';
+      q('c1Sub').innerHTML = '<span class="f">Suffocation &amp; SIDS risk</span><br>UPMC: wait until at least <b>4 years old</b> — no weight recommendation applies.';
+
+      q('card2').className = 'card amber';
+      q('c2Big').innerHTML = '—';
+      q('c2Pill').textContent = 'No blanket recommended';
+      q('c2Sub').innerHTML = '<span class="f">10% rule not applied</span><br>Most manufacturers recommend waiting until a child is at least 4 years or older.';
+
+      q('card3').className = 'card';
+      q('c3Big').innerHTML = '—';
+      q('c3Pill').textContent = 'Not applicable';
+      q('c3Sub').innerHTML = '<span class="f">' + bed.name + ' · ' + bed.w + ' × ' + bed.l + ' in</span><br>Keep weighted blankets off an infant or toddler\'s sleep surface.';
+    } else {
+      /* card 1 — 10% ceiling */
+      q('card1').className = 'card';
+      q('c1Big').innerHTML = ceilMain + ' <span class="u">' + unitLabel() + '</span>';
+      q('c1Pill').textContent = '10% of ' + weightTxt();
+      q('c1Sub').innerHTML = '<span class="f">' + weightTxt() + ' × 0.10 = ' + ceilBoth + '</span><br>' + (cantLift ? 'Ceiling only — do not use a weighted blanket (see warning above).' : 'Never size a blanket above this ceiling.');
+
+      /* card 2 — recommended size */
+      if (cantLift) {
+        q('card2').className = 'card bad';
+        q('c2Big').innerHTML = 'Do Not Use';
+        q('c2Pill').textContent = 'Cannot lift off independently';
+        q('c2Sub').innerHTML = '<span class="f">A blanket you cannot pull off on your own can trap you.</span><br>Talk to your provider about alternatives that are easy to remove.';
+      } else if (rec === null) {
+        q('card2').className = 'card amber';
+        q('c2Big').innerHTML = 'No size';
+        q('c2Pill').textContent = 'Ceiling below ' + sizes[0] + ' lb';
+        q('c2Sub').innerHTML = '<span class="f">' + ceilTxt + ' is under the smallest ' + (isChild ? 'kids\u2019 low-weight' : 'standard adult') + ' size (' + sizes[0] + ' lb).</span><br>Don\u2019t size up past the 10% ceiling.';
+      } else {
+        q('card2').className = 'card good';
+        q('c2Big').innerHTML = rec + ' <span class="u">lb</span>';
+        q('c2Pill').textContent = isChild ? 'Kids\u2019 low-weight size (3\u201310 lb)' : 'Standard size at or below the ceiling';
+        q('c2Sub').innerHTML = '<span class="f">= ' + fmt1(rec / LB_PER_KG) + ' kg · whole-lb floor ' + floorLb + ' lb</span><br>' +
+          (nextUp !== null
+            ? 'Next size up: <b>' + nextUp + ' lb</b> — ' + fmt1(nextUp - ceilingLb) + ' lb over the ' + ceilTxt + ' ceiling.'
+            : 'Largest standard size in the list — still within the ceiling.');
+      }
+
+      /* card 3 — bed fit & fabric */
+      q('card3').className = 'card';
+      if (isCouple) {
+        q('c3Big').innerHTML = '2 × singles';
+        q('c3Pill').textContent = bed.name + ' · one blanket per sleeper';
+        q('c3Sub').innerHTML = '<span class="f">' + fabric.short + '</span><br>Size each blanket to that sleeper\u2019s own 10% ceiling — not the couple\u2019s combined weight.';
+      } else {
+        q('c3Big').innerHTML = bed.fp.replace(' in', ' <span class="u">in</span>');
+        q('c3Pill').textContent = bed.name + ' · ' + bed.w + ' × ' + bed.l + ' in mattress';
+        q('c3Sub').innerHTML = '<span class="f">' + fabric.short + '</span><br>' + (bed.fit === 'ok' ? 'Fits a single sleeper without excess bulk.' : 'Narrower than the bed — center it on one side, no wider than needed.');
+      }
+    }
+
+    /* ---------- section 2: verdict ---------- */
+    var vSub, vNumHtml, vCapTxt, vFoot;
+    if (isInfant) {
+      vSub = 'A weighted blanket is <b>not safe</b> for an infant or toddler under 4: the weight carries a <b>suffocation and SIDS risk</b>. UPMC: most manufacturers recommend waiting until a child is <b>at least 4 years old</b> — and ask a pediatrician first.';
+      vNumHtml = '—';
+      vCapTxt = 'do not use';
+      vFoot = 'Wait until at least 4 years and ask a pediatrician before any weighted blanket. For a child with autism spectrum disorder, check with their doctor; don\u2019t force it if they don\u2019t want it.';
+    } else if (cantLift) {
+      vSub = 'Do not use a weighted blanket: you <b>cannot lift it off independently</b>. A blanket you can\u2019t pull off easily can trap you or make breathing harder. Talk to your healthcare provider about alternatives that are easy to remove.';
+      vNumHtml = '—';
+      vCapTxt = 'do not use';
+      vFoot = 'A weighted blanket has to be easy to maneuver under and pull off. Ask your provider about lighter or open alternatives.';
+    } else if (rec === null) {
+      vSub = '10% of <b>' + weightTxt() + '</b> is <b>' + ceilTxt + '</b> — below the smallest ' + (isChild ? 'kids\u2019 low-weight' : 'standard adult') + ' size (' + sizes[0] + ' lb). A ' + sizes[0] + ' lb blanket would be heavier than the 10% ceiling, so none is recommended without a provider\u2019s guidance.';
+      vNumHtml = '—';
+      vCapTxt = 'below ' + sizes[0] + ' lb';
+      vFoot = 'The 10% ceiling is below the smallest standard size — a smaller lap blanket or a provider\u2019s advice is the safer route. Never round up past the ceiling.';
+    } else {
+      var baseSub = '10% of <b>' + weightTxt() + '</b> is <b>' + ceilBoth + '</b>. The nearest ' + (isChild ? 'kids\u2019 low-weight' : 'standard') + ' size at or below that ceiling is <b>' + rec + ' lb</b> (≈ ' + fmt1(rec / LB_PER_KG) + ' kg). Never round up' +
+        (nextUp !== null ? ' — the next size, <b>' + nextUp + ' lb</b>, is <b>' + fmt1(nextUp - ceilingLb) + ' lb over</b> the ceiling.' : '.');
+      if (hasHealthOther) baseSub += ' <b>Health flag:</b> ' + healthOther.join(' · ') + ' — talk to a healthcare provider first.';
+      if (isChild) baseSub += ' <b>Child use:</b> low-weight range only, supervise, and ask a pediatrician first.';
+      if (isCouple) baseSub += ' <b>For two sleepers:</b> buy two separate single blankets, one sized to each person\u2019s own ceiling.';
+      vSub = baseSub;
+      vNumHtml = rec + ' <span class="u">lb</span>';
+      vCapTxt = 'recommended max';
+      if (statusKey === 'caution') {
+        vFoot = 'Hold off until a healthcare provider confirms a weighted blanket is safe for you — the weight can worsen breathing or circulation problems.';
+      } else if (statusKey === 'child') {
+        vFoot = 'Use the low-weight 3–10 lb range, supervise use, ask a pediatrician first (especially for autism spectrum disorder), and stop if the child doesn\u2019t want it.';
+      } else if (isCouple) {
+        vFoot = 'Each sleeper gets a single blanket sized to their own ' + rec + ' lb-equivalent ceiling — check the label and keep the cover intact.';
+      } else {
+        vFoot = 'A ' + rec + ' lb blanket sits at or under your ' + ceilTxt + ' ceiling. Pick a single size that fits your ' + bed.name + ' bed — not larger than you need — and make sure the cover is intact.';
+      }
+    }
+
+    q('verdict').className = 'verdict ' + cls;
+    q('vBadge').textContent = badge;
+    q('vPill').textContent = PROFILES[profile].short;
+    q('vSub').innerHTML = vSub;
+    q('vNum').innerHTML = vNumHtml;
+    q('vCap').textContent = vCapTxt;
+    q('vFoot').textContent = vFoot;
+
+    /* ---------- gauge ---------- */
+    var maxScale = isChild ? 12 : 30;
+    var showGauge = (!doNotUse && rec !== null);
+    q('gauge').hidden = !showGauge;
+    q('gscale').hidden = !showGauge;
+    q('gaugeLegend').hidden = !showGauge;
+    if (showGauge) {
+      q('gRec').style.width = clamp(rec / maxScale * 100, 0, 100).toFixed(2) + '%';
+      q('gline').style.left = clamp(ceilingLb / maxScale * 100, 1, 99).toFixed(2) + '%';
+      q('gmark').style.left = clamp(rec / maxScale * 100, 1.5, 98.5).toFixed(1) + '%';
+      q('gmark').style.borderColor = statusKey === 'ok' ? '#2f7d5b' : '#b9854f';
+      q('lgRec').textContent = rec + ' lb';
+      q('lgCeil').textContent = ceilBoth;
+      var ticks = isChild ? [0, 3, 6, 9, 12] : [0, 10, 20, 30];
+      var tHtml = '';
+      for (var t = 0; t < ticks.length; t++) tHtml += '<span>' + ticks[t] + (t === ticks.length - 1 ? ' lb' : '') + '</span>';
+      q('gscale').innerHTML = tHtml;
+    }
+
+    /* ---------- ladder diagram ---------- */
+    var showDiagram = !isInfant && !cantLift;
+    q('diagram').hidden = !showDiagram;
+    if (showDiagram) {
+      var x0 = 34, span = 392;
+      var boxW = 38, boxH = 30, boxY = 60;
+      var boxesHtml = '';
+      for (var s = 0; s < sizes.length; s++) {
+        var sz = sizes[s];
+        var cx = x0 + clamp(sz / maxScale, 0, 1) * span;
+        var bx = cx - boxW / 2;
+        var isRec = (rec === sz);
+        var isOver = (sz > ceilingLb + EPS);
+        var fill = isRec ? '#14344e' : (isOver ? '#fbece6' : '#f1f6f8');
+        var stroke = isRec ? '#14344e' : (isOver ? '#e8c4b4' : '#d7e2e8');
+        var tcol = isRec ? '#ffffff' : (isOver ? '#9c4324' : '#26536e');
+        boxesHtml += '<g>' +
+          '<line x1="' + cx.toFixed(1) + '" y1="94" x2="' + cx.toFixed(1) + '" y2="104" stroke="' + stroke + '" stroke-width="2"></line>' +
+          '<rect x="' + bx.toFixed(1) + '" y="' + boxY + '" width="' + boxW + '" height="' + boxH + '" rx="7" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4"></rect>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (boxY + 19) + '" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="' + tcol + '">' + sz + ' lb</text>' +
+          (isRec ? '<text x="' + cx.toFixed(1) + '" y="' + (boxY - 6) + '" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#14344e">YOUR PICK</text>' : '') +
+          '</g>';
+      }
+      q('ladderBoxes').innerHTML = boxesHtml;
+      var ceilX = x0 + clamp(ceilingLb / maxScale, 0, 1) * span;
+      q('ceilLine').setAttribute('x1', ceilX.toFixed(1));
+      q('ceilLine').setAttribute('x2', ceilX.toFixed(1));
+      var labelOnLeft = ceilX > 320;
+      var labelX = (labelOnLeft ? ceilX - 6 : ceilX + 6).toFixed(1);
+      q('ceilLabel').setAttribute('x', labelX);
+      q('ceilVal').setAttribute('x', labelX);
+      q('ceilLabel').setAttribute('text-anchor', labelOnLeft ? 'end' : 'start');
+      q('ceilVal').setAttribute('text-anchor', labelOnLeft ? 'end' : 'start');
+      q('ceilLabel').textContent = '10% ceiling';
+      q('ceilVal').textContent = ceilTxt;
+
+      var diagCap;
+      if (rec === null) {
+        diagCap = 'No ' + (isChild ? 'kids\u2019 low-weight' : 'standard') + ' size sits at or below your ' + ceilTxt + ' ceiling (smallest listed: ' + sizes[0] + ' lb).';
+      } else {
+        diagCap = (isChild ? 'Kids\u2019 low-weight sizes' : 'Standard sizes') + ' (lb) against your ' + ceilTxt + ' ceiling — pick <b>' + rec + ' lb</b>' +
+          (nextUp !== null ? '; the next size up, ' + nextUp + ' lb, is over the line.' : '.');
+      }
+      q('diagCap').innerHTML = diagCap;
+      q('ladderSvg').setAttribute('aria-label', 'Standard weighted blanket sizes ' + sizes.join(', ') + ' lb plotted against a ' + ceilTxt + ' ceiling; recommended pick ' + (rec !== null ? rec + ' lb' : 'none') + '.');
+    }
+
+    /* ---------- table ---------- */
+    var rows = [];
+    var flagTxt = activeFlags.length ? activeFlags.join('; ') : 'None checked';
+    if (isInfant) {
+      rows.push(['Profile', PROFILES.infant.name, 'UPMC: most manufacturers recommend waiting until at least 4 years']);
+      rows.push(['Body weight', weightTxtBoth(), '10% rule not applied — no blanket recommended']);
+      rows.push(['Safety status', 'Do Not Use — under 4 years', 'Suffocation and SIDS risk (UPMC)']);
+      rows.push(['Bed size', bed.name + ' (' + bed.w + ' × ' + bed.l + ' in)', 'Keep weighted blankets off an infant or toddler\u2019s sleep surface']);
+      rows.push(['Fabric / season', fabric.name, fabric.fill + ' (not applicable under 4)']);
+      rows.push(['Health & safety flags', flagTxt, 'Any flag → talk to a healthcare provider first']);
+      rows.push(['Status', 'Do Not Use', 'Weighted blanket not recommended']);
+    } else {
+      rows.push(['Profile', PROFILES[profile].name, isCouple ? 'One blanket per sleeper' : (isChild ? 'Low-weight 3–10 lb · supervised' : 'UPMC 10% rule of thumb')]);
+      rows.push(['Body weight', weightTxtBoth(), 'Multiply by 0.10 — UPMC: no more than 10% of body weight']);
+      rows.push(['10% rule ceiling (raw)', ceilBoth, weightTxt() + ' × 0.10']);
+      rows.push(['Safety round-down (whole lb)', floorLb + ' lb', 'Floor, never round up — stay at or under the ceiling']);
+      rows.push(['Recommended standard size', rec !== null ? rec + ' lb (≈ ' + fmt1(rec / LB_PER_KG) + ' kg)' : 'None at or under the ceiling', (isChild ? 'Kids\u2019 low-weight sizes: 3 / 5 / 7 / 10 lb' : 'Standard sizes: 10 / 12 / 15 / 20 / 25 lb')]);
+      rows.push(['Next size up', nextUp !== null ? nextUp + ' lb (' + fmt1(nextUp - ceilingLb) + ' lb over the ceiling)' : 'None listed — ' + (rec !== null ? rec + ' lb is the largest size' : '—'), nextUp !== null ? 'Exceeds the 10% rule — too heavy' : 'Still within the ceiling']);
+      rows.push(['Bed size', bed.name + ' (' + bed.w + ' × ' + bed.l + ' in)', 'Standard US mattress dimensions']);
+      rows.push(['Blanket footprint', isCouple ? 'Two separate single blankets' : bed.fp, isCouple ? 'One per sleeper, each sized to its own ceiling' : 'Single-user size — no larger than needed (UPMC)']);
+      rows.push(['Fabric / season', fabric.name, fabric.fill]);
+      rows.push(['Health & safety flags', flagTxt, 'Any flag → talk to a healthcare provider first']);
+      rows.push(['Status', badge, 'Combined: 10% rule + age + health flags']);
+    }
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<tr><td>' + r[0] + '</td><td class="val">' + r[1] + '</td><td class="ref">' + r[2] + '</td></tr>';
+    });
+    q('rows').innerHTML = html;
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    if (isInfant) {
+      checks.push(['warn', 'Age: <b>under 4 years</b> — UPMC: weighted blankets carry suffocation and SIDS risk; most manufacturers recommend waiting until at least <b>4 years old</b>.']);
+    } else {
+      checks.push(['ok', '10% rule: <b>' + weightTxt() + ' × 0.10 = ' + ceilBoth + '</b> — the ceiling comes straight from UPMC\u2019s rule of thumb (no more than 10% of body weight).']);
+      if (cantLift) {
+        checks.push(['warn', 'Cannot lift off independently: <b>do not use</b> a weighted blanket — a blanket you can\u2019t pull off easily can trap you or make breathing harder.']);
+      }
+      if (rec !== null && !cantLift) {
+        checks.push(['ok', 'Safety round-down: <b>' + fmt1(ceilingLb) + ' lb</b> ceiling floored to <b>' + floorLb + ' lb</b> whole pounds, then matched to the nearest ' + (isChild ? 'kids\u2019 low-weight' : 'standard') + ' size at or below: <b>' + rec + ' lb</b> (' + sizes.join(' / ') + ' lb).']);
+        if (nextUp !== null) {
+          checks.push(['note', 'Next size up: <b>' + nextUp + ' lb</b> is <b>' + fmt1(nextUp - ceilingLb) + ' lb over</b> the ceiling — don\u2019t round up to it.']);
+        } else {
+          checks.push(['note', 'Largest listed size: <b>' + rec + ' lb</b> — still at or under your ceiling. UPMC notes blankets can weigh up to 30 lb; check the label.']);
+        }
+      } else if (rec === null) {
+        checks.push(['warn', 'Size: the <b>' + ceilTxt + '</b> ceiling is below the smallest ' + (isChild ? 'kids\u2019 low-weight' : 'standard') + ' size (<b>' + sizes[0] + ' lb</b>) — none is recommended without a provider\u2019s guidance.']);
+      }
+      if (isChild) {
+        checks.push(['note', 'Child 4+: UPMC — ask a pediatrician whether a weighted blanket is appropriate (especially with autism spectrum disorder), supervise use, and don\u2019t force it if the child doesn\u2019t want it. Low-weight <b>3–10 lb</b> sizes only.']);
+      } else {
+        checks.push(['ok', 'Age: adult — UPMC notes that for most adults, trying out a weighted blanket is low risk.']);
+      }
+      if (hasHealthOther) {
+        checks.push(['warn', 'Health flag: <b>' + healthOther.join(' · ') + '</b> — talk to your doctor or healthcare provider before using a weighted blanket. The weight can make breathing harder or further restrict circulation.']);
+      } else if (!cantLift) {
+        checks.push(['ok', 'Health &amp; safety flags: none checked.']);
+      }
+      checks.push(['ok', 'Bed fit: ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in) → <b>' + (isCouple ? 'two single blankets, one per sleeper' : bed.fp + ' single-user') + '</b> — ' + bed.note + '.']);
+      if (isCouple) {
+        checks.push(['note', 'Couple: buy <b>two separate single blankets</b>, each sized to its own sleeper\u2019s 10% ceiling — not one shared blanket sized to a combined weight.']);
+      }
+      checks.push([isHot ? 'note' : 'note', isHot
+        ? 'Fabric / season: hot sleeper / summer → <b>glass-bead fill with a cotton, bamboo or lyocell cover</b>. (General shopping guidance, not a UPMC claim.)'
+        : 'Fabric / season: cold sleeper / winter → <b>plush or minky cover</b> — it traps heat, so look for a breathable reverse and remove the blanket if you overheat. (General shopping guidance, not a UPMC claim.)']);
+    }
+    var chHtml = '';
+    checks.forEach(function (c) {
+      chHtml += '<div class="check ' + (c[0] === 'ok' ? '' : c[0]) + '"><span class="tag">' +
+        (c[0] === 'ok' ? 'OK' : (c[0] === 'warn' ? 'CHECK' : 'NOTE')) + '</span><span>' + c[1] + '</span></div>';
+    });
+    q('checks').innerHTML = chHtml;
+
+    /* ---------- hero badge ---------- */
+    var hb = q('heroBadge');
+    if (doNotUse) {
+      hb.hidden = false;
+      hb.textContent = 'Do Not Use · ' + (isInfant ? 'under 4 years' : 'cannot lift off independently');
+    } else if (statusKey === 'caution') {
+      hb.hidden = false;
+      hb.textContent = 'Provider check · ' + healthOther.join(' · ');
+    } else if (statusKey === 'child') {
+      hb.hidden = false;
+      hb.textContent = 'Child 4+ · supervised · ask a pediatrician';
+    } else if (statusKey === 'none') {
+      hb.hidden = false;
+      hb.textContent = 'Ceiling below ' + sizes[0] + ' lb';
+    } else if (isCouple) {
+      hb.hidden = false;
+      hb.textContent = 'Couple · two separate single blankets';
+    } else {
+      hb.hidden = true;
+      hb.textContent = '';
+    }
+
+    /* ---------- copy text ---------- */
+    var resultPlain;
+    if (isInfant) resultPlain = 'Do Not Use — infant/toddler under 4 years (suffocation and SIDS risk; wait until at least 4 years).';
+    else if (cantLift) resultPlain = 'Do Not Use — cannot lift the blanket off independently.';
+    else if (rec === null) resultPlain = 'No Standard Size — the ' + ceilTxt + ' ceiling is below the smallest size (' + sizes[0] + ' lb).';
+    else if (statusKey === 'caution') resultPlain = 'Ask a Provider First — ' + rec + ' lb max by the 10% rule, but health flags checked: ' + healthOther.join(', ') + '.';
+    else if (statusKey === 'child') resultPlain = 'Child 4+ — ' + rec + ' lb max by the 10% rule (low-weight range), supervised, ask a pediatrician first.';
+    else resultPlain = 'Recommended — ' + rec + ' lb blanket (10% ceiling ' + ceilBoth + ', rounded down, never up).' + (isCouple ? ' Buy two separate single blankets, one per sleeper.' : '');
+
+    var lines = [];
+    lines.push('Weighted Blanket Weight Calculator — Rest & Posture Lab');
+    lines.push(PROFILES[profile].name + ' · weight ' + weightTxtBoth() + ' · ' + bed.name + ' bed · ' + fabric.name);
+    lines.push('');
+    lines.push('RESULT: ' + resultPlain);
+    lines.push('');
+    lines.push('THREE NUMBERS');
+    if (isInfant) {
+      lines.push('· 10% ceiling: not applicable — Do Not Use under 4 years');
+      lines.push('· Recommended size: none');
+      lines.push('· Bed & fabric: not applicable');
+    } else {
+      lines.push('· 10% ceiling: ' + weightTxt() + ' × 0.10 = ' + ceilBoth);
+      lines.push('· Recommended size: ' + (rec !== null ? rec + ' lb (≈ ' + fmt1(rec / LB_PER_KG) + ' kg) — whole-lb floor ' + floorLb + ' lb' + (nextUp !== null ? '; next size up ' + nextUp + ' lb is ' + fmt1(nextUp - ceilingLb) + ' lb over' : '') : 'none at or under the ceiling'));
+      lines.push('· Bed & fabric: ' + (isCouple ? 'two separate single blankets (one per sleeper)' : bed.fp + ' for a ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in)') + ' · ' + fabric.fill);
+    }
+    lines.push('');
+    lines.push('YOUR NUMBERS');
+    rows.forEach(function (r) { lines.push('· ' + r[0] + ': ' + strip(r[1]) + ' — ' + strip(r[2])); });
+    lines.push('');
+    lines.push('BEFORE YOU BUY — CHECKLIST');
+    lines.push('· Take 10% of body weight and round down to a standard size — never up.');
+    lines.push('· Size it to the bed, no larger than needed (a bulky blanket is difficult to pull off).');
+    lines.push('· Check the cover and seams — the filling could be a risk if ingested.');
+    lines.push('· For a child: 4 years or older, supervised, ask a pediatrician first; don\u2019t force it if they don\u2019t want it.');
+    lines.push('· Keep it easy to remove — if the sleeper cannot lift it off independently, do not use one.');
+    lines.push('');
+    lines.push(DISCLAIMER);
+    lines.push('Basis: UPMC HealthBeat — How to Use a Weighted Blanket (https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket). Fill and fabric notes are general shopping guidance, not medical claims.');
+    lines.push(WIDGET_URL);
+    state.copy = lines.join('\n');
+
+    /* ---------- CSV ---------- */
+    var crow = [['Item', 'Value', 'Note']];
+    rows.forEach(function (r) { crow.push([strip(r[0]), strip(r[1]), strip(r[2])]); });
+    crow.push(['Result', badge, resultPlain]);
+    crow.push(['Disclaimer', DISCLAIMER, '']);
+    crow.push(['Basis', 'UPMC HealthBeat — How to Use a Weighted Blanket', 'https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket']);
+    crow.push(['Source', WIDGET_URL, '']);
+    state.csv = '\uFEFF' + crow.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+
+    /* ---------- embed code ---------- */
+    q('embedcode').value = '<iframe src="' + WIDGET_URL + '" title="Weighted Blanket Weight Calculator (10% rule)" ' +
+      'style="width:100%;border:0 !important;display:block" height="2000" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + POST_URL + '">Rest &amp; Posture Lab</a></p>';
+
+    notifyHeight();
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); notifyHeight(); }, 2200);
+    notifyHeight();
+  }
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- inputs ---------- */
+  var profRadios = document.querySelectorAll('input[name="profile"]');
+  for (var p = 0; p < profRadios.length; p++) {
+    profRadios[p].addEventListener('change', function () {
+      if (this.checked) { state.profile = this.value; markProfiles(); calc(); }
+    });
+  }
+
+  var hBoxes = document.querySelectorAll('input[data-health]');
+  for (var hb = 0; hb < hBoxes.length; hb++) {
+    hBoxes[hb].addEventListener('change', function () {
+      var key = this.getAttribute('data-health');
+      state.flags[key] = this.checked;
+      var lab = this.closest ? this.closest('.chkopt') : this.parentNode;
+      if (lab && lab.classList) lab.classList.toggle('on', this.checked);
+      calc();
+    });
+  }
+
+  q('unitSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var u = b.getAttribute('data-unit');
+    if (u !== 'lb' && u !== 'kg') return;
+    if (u === state.unit) return;
+    state.unit = u;
+    markSeg(q('unitSeg'), 'data-unit', u);
+    syncWeightUI(false);
+    calc();
+  });
+
+  q('weightRange').addEventListener('input', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) return;
+    state.weightLb = clamp(state.unit === 'kg' ? v * LB_PER_KG : v, WEIGHT_MIN_LB, WEIGHT_MAX_LB);
+    q('weightNum').value = fmt1(weightInUnit());
+    calc();
+  });
+  q('weightNum').addEventListener('input', function () {
+    var v = num(this.value);
+    if (isFinite(v)) {
+      state.weightLb = clamp(state.unit === 'kg' ? v * LB_PER_KG : v, WEIGHT_MIN_LB, WEIGHT_MAX_LB);
+      q('weightRange').value = weightRangeValue();
+    }
+    calc();
+  });
+  function weightRangeValue() {
+    var w = weightInUnit();
+    if (state.unit === 'kg') return String(Math.round(clamp(w, 10, 180) * 2) / 2);
+    return String(Math.round(clamp(w, 20, 400)));
+  }
+  q('weightNum').addEventListener('change', function () {
+    var v = num(this.value);
+    if (!isFinite(v)) v = weightInUnit();
+    state.weightLb = clamp(state.unit === 'kg' ? v * LB_PER_KG : v, WEIGHT_MIN_LB, WEIGHT_MAX_LB);
+    this.value = fmt1(weightInUnit());
+    q('weightRange').value = weightRangeValue();
+    calc();
+  });
+
+  q('bedSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-bed');
+    if (!BEDS[v]) return;
+    state.bed = v;
+    markSeg(q('bedSeg'), 'data-bed', v);
+    calc();
+  });
+  q('fabricSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-fabric');
+    if (!FABRICS[v]) return;
+    state.fabric = v;
+    markSeg(q('fabricSeg'), 'data-fabric', v);
+    calc();
+  });
+
+  /* ---------- actions ---------- */
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('csv').addEventListener('click', function () {
+    try {
+      var blob = new Blob([state.csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'weighted-blanket-weight-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      flash('CSV downloaded');
+    } catch (e) {
+      copyText(state.csv, 'CSV copied');
+    }
+  });
+  q('reset').addEventListener('click', function () {
+    state.profile = 'adult'; state.unit = 'lb'; state.bed = 'queen'; state.fabric = 'hot';
+    state.weightLb = 150; state.flags = {};
+    for (var k = 0; k < hBoxes.length; k++) {
+      hBoxes[k].checked = false;
+      var lab = hBoxes[k].closest ? hBoxes[k].closest('.chkopt') : hBoxes[k].parentNode;
+      if (lab && lab.classList) lab.classList.remove('on');
+    }
+    markProfiles();
+    markSeg(q('unitSeg'), 'data-unit', 'lb');
+    markSeg(q('bedSeg'), 'data-bed', 'queen');
+    markSeg(q('fabricSeg'), 'data-fabric', 'hot');
+    syncWeightUI(false);
+    calc();
+    flash('Reset to defaults');
+  });
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      try { q('embedcode').focus(); q('embedcode').select(); } catch (e) {}
+    }
+    notifyHeight();
+  });
+  q('embedcode').addEventListener('focus', function () { this.select(); });
+
+  markProfiles();
+  markSeg(q('unitSeg'), 'data-unit', state.unit);
+  markSeg(q('bedSeg'), 'data-bed', state.bed);
+  markSeg(q('fabricSeg'), 'data-fabric', state.fabric);
+  syncWeightUI(false);
+  calc();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__blanketSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
