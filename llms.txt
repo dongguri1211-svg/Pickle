@@ -106,7 +106,7 @@
 - What it does: pick a profile (healthy adult / hot sleeper / child 4+ / infant or toddler under 4 / couple sharing bed), enter body weight in lbs or kg, tick health and safety flags, choose bed size (Twin / Full / Queen / King) and fabric preference to get the 10% rule ceiling (weight × 0.10), a safety round-down to a standard blanket size (10 / 12 / 15 / 20 / 25 lb; kids 4+ 3–10 lb) and bed-fit guidance — with a red Do Not Use warning for under 4 years or anyone who cannot lift the blanket off independently.
 - Official basis: UPMC HealthBeat — How to Use a Weighted Blanket (published July 27, 2021: no more than 10% of body weight, don't get one larger than your needs, wait until at least 4 years old for suffocation and SIDS risk, talk to a doctor with asthma, sleep apnea, diabetes/circulation or claustrophobia) · American Journal of Occupational Therapy — Weighted Blanket Use: A Systematic Review
 - Status: ongoing · last verified 2026-12-22
-- Full guide: [Rest & Posture Lab](https://restposturelab.blogspot.com/) (45호 발행 후 확정 URL로 역연결 예정)
+- Full guide: [10% of Your Body Weight: Weighted Blanket Sizing, Overheating, and Safety Limits](https://restposturelab.blogspot.com/2026/12/weighted-blanket-weight-10-percent-rule-safety-guide.html)
 - Primary source: https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket
 
 ## 공통 안내 (Notes)

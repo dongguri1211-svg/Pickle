@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T09:40:00+09:00",
+  "updated_at": "2026-12-22T09:55:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -213,14 +213,13 @@
       "channel": "Rest & Posture Lab",
       "category": "Sleep · Bedding",
       "widget_url": "https://dongguri1211-svg.github.io/Pickle/weighted-blanket-weight-2026/",
-      "article_url": "https://restposturelab.blogspot.com/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/weighted-blanket-weight-10-percent-rule-safety-guide.html",
       "effective_date": null,
       "status": "ongoing",
       "legal_basis": "UPMC HealthBeat — How to Use a Weighted Blanket (published 2021-07-27): 10% rule of thumb (weight × 0.10), don't get one larger than your needs, wait until at least 4 years old (suffocation & SIDS risk), talk to a doctor with asthma or sleep apnea / diabetes(circulation) / claustrophobia · American Journal of Occupational Therapy — Weighted Blanket Use: A Systematic Review",
       "key_changes": [
         "체중(lbs/kg 토글) 입력 → 10% 규칙 상한(weight × 0.10)과 안전 내림(정수 파운드 floor → 상용 사이즈 10/12/15/20/25 lb, 아동 4세 이상 저중량 3~10 lb) 추천. 만 4세 미만·혼자 들 수 없음은 즉시 Do Not Use 경고",
-        "프로필 5종(Healthy adult·Hot sleeper·Child 4+·Infant/toddler under 4·Couple sharing bed), 건강·안전 체크박스 6종(천식·수면무호흡·심장/순환기·뇌전증·거동 제한·혼자 들 수 없음) 경고 배너, Twin/Full/Queen/King 침대별 1인용 풋프린트와 커플용 개별 블랭킷 권장, 핫슬리퍼(유리구슬+면·대나무·리오셀) vs 콜드슬리퍼(플러시·밍키) 원단 안내",
-        "45호 발행 후 확정 URL로 article_url 역연결 예정(현재는 Rest & Posture Lab 루트 임시 연결)"
+        "프로필 5종(Healthy adult·Hot sleeper·Child 4+·Infant/toddler under 4·Couple sharing bed), 건강·안전 체크박스 6종(천식·수면무호흡·심장/순환기·뇌전증·거동 제한·혼자 들 수 없음) 경고 배너, Twin/Full/Queen/King 침대별 1인용 풋프린트와 커플용 개별 블랭킷 권장, 핫슬리퍼(유리구슬+면·대나무·리오셀) vs 콜드슬리퍼(플러시·밍키) 원단 안내"
       ],
       "primary_source_url": "https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket",
       "last_verified": "2026-12-22",
