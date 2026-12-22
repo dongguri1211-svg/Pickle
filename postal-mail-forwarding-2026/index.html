@@ -787,6 +787,8 @@
     var max = MAX_COUNT[state.party];
     minusBtn.disabled = state.count <= 1;
     plusBtn.disabled = state.count >= max;
+    minusBtn.setAttribute('aria-label', countLabel() + ' 줄이기');
+    plusBtn.setAttribute('aria-label', countLabel() + ' 늘리기');
 
     $('[data-role="countLabel"]').textContent = countLabel();
     $('[data-role="countSub"]').textContent = state.party === 'personal'
@@ -828,9 +830,11 @@
 
     /* summary cards */
     $('[data-role="rTotal"]').textContent = fmtWon(res.total);
-    $('[data-role="rTotalSub"]').textContent = state.count > 1
-      ? perLabel() + ' ' + fmtWon(res.perUnit) + ' × ' + state.count + countUnit()
-      : perLabel() + ' ' + fmtWon(res.perUnit) + ' · ' + state.months + '개월';
+    $('[data-role="rTotalSub"]').textContent = res.total === 0
+      ? '동일 권역 최초 3개월 무료'
+      : (state.count > 1
+        ? perLabel() + ' ' + fmtWon(res.perUnit) + ' × ' + state.count + countUnit()
+        : perLabel() + ' ' + fmtWon(res.perUnit) + ' · ' + state.months + '개월');
 
     $('[data-role="rBase"]').textContent = res.baseTotal === 0 ? '무료' : fmtWon(res.baseTotal);
     $('[data-role="rBaseSub"]').textContent = res.base === 0
@@ -891,16 +895,17 @@
     }
 
     /* comparison table */
-    $('[data-role="tableBasis"]').textContent = '개인 ' + state.count + '명 · 단체 ' + state.count + '건 · 총 ' + state.months + '개월 기준';
+    var orgN = Math.min(state.count, MAX_COUNT.org);
+    $('[data-role="tableBasis"]').textContent = '개인 ' + state.count + '명 · 단체 ' + orgN + '건 · 총 ' + state.months + '개월 기준';
     $('[data-role="thTotal"]').textContent = '총 예상 요금 (' + state.months + '개월)';
     var scenarios = [
-      { key: 'p-same', party: 'personal', same: true },
-      { key: 'p-diff', party: 'personal', same: false },
-      { key: 'o-same', party: 'org', same: true },
-      { key: 'o-diff', party: 'org', same: false }
+      { key: 'p-same', party: 'personal', same: true, n: state.count },
+      { key: 'p-diff', party: 'personal', same: false, n: state.count },
+      { key: 'o-same', party: 'org', same: true, n: orgN },
+      { key: 'o-diff', party: 'org', same: false, n: orgN }
     ];
     scenarios.forEach(function (sc) {
-      var r = computeFor(sc.party, sc.same, state.count, state.months);
+      var r = computeFor(sc.party, sc.same, sc.n, state.months);
       var tr = document.querySelector('.pm-tb tr[data-row="' + sc.key + '"]');
       tr.querySelector('[data-c="base"]').textContent = r.baseTotal === 0 ? '무료' : fmtWon(r.baseTotal);
       tr.querySelector('[data-c="ext"]').textContent = fmtWon(r.extTotal);
