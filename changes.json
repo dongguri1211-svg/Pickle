@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T09:55:00+09:00",
+  "updated_at": "2026-12-22T10:00:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -194,14 +194,14 @@
       "channel": "홈리빙랩",
       "category": "생활·우편",
       "widget_url": "https://dongguri1211-svg.github.io/Pickle/postal-mail-forwarding-2026/",
-      "article_url": "https://homelivinglab26.tistory.com/",
+      "article_url": "https://homelivinglab26.tistory.com/49",
       "effective_date": "2026-07-01",
       "status": "confirmed",
       "legal_basis": "우편법 제31조의2(우편물의 전송) · 우정사업본부/인터넷우체국 주거이전 우편물 전송서비스 안내(2026. 7. 1. 시행 우편요금표·16개 권역 구분) · 민사소송법 제185조(송달장소변경의 신고의무)",
       "key_changes": [
         "개인(1인당)·단체(법인·사업자) 구분, 출발·도착 16개 권역(서울·경기·인천 별도 권역 자동 판정), 신청 인원수(개인 1~10명·단체 1~5건), 총 이용 기간(3·6·9·12개월)별 최초 3개월·3개월 연장 요금과 총 예상 요금 계산",
         "동일 권역 개인 최초 3개월 무료·연장 3개월 4,000원, 타 권역 7,000원·7,000원, 단체 동일 권역 무료·53,000원, 타 권역 70,000원·70,000원 기준 비교표와 주의 배지 4종",
-        "45호 발행 후 확정 URL로 article_url 역연결 예정(현재는 홈리빙랩 루트 임시 연결)"
+        "45호 발행 글(https://homelivinglab26.tistory.com/49)로 연결"
       ],
       "primary_source_url": "http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal",
       "last_verified": "2026-12-22",
