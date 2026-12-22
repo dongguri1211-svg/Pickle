@@ -1343,11 +1343,12 @@
     q('diagram').hidden = !showDiagram;
     if (showDiagram) {
       var x0 = 34, span = 392;
+      var diaMax = isChild ? Math.max(12, Math.ceil(ceilingLb / 4) * 4) : Math.max(30, Math.ceil(ceilingLb / 10) * 10);
       var boxW = 38, boxH = 30, boxY = 60;
       var boxesHtml = '';
       for (var s = 0; s < sizes.length; s++) {
         var sz = sizes[s];
-        var cx = x0 + clamp(sz / maxScale, 0, 1) * span;
+        var cx = x0 + clamp(sz / diaMax, 0, 1) * span;
         var bx = cx - boxW / 2;
         var isRec = (rec === sz);
         var isOver = (sz > ceilingLb + EPS);
@@ -1362,7 +1363,7 @@
           '</g>';
       }
       q('ladderBoxes').innerHTML = boxesHtml;
-      var ceilX = x0 + clamp(ceilingLb / maxScale, 0, 1) * span;
+      var ceilX = x0 + clamp(ceilingLb / diaMax, 0, 1) * span;
       q('ceilLine').setAttribute('x1', ceilX.toFixed(1));
       q('ceilLine').setAttribute('x2', ceilX.toFixed(1));
       var labelOnLeft = ceilX > 320;
@@ -1401,8 +1402,8 @@
       rows.push(['Body weight', weightTxtBoth(), 'Multiply by 0.10 — UPMC: no more than 10% of body weight']);
       rows.push(['10% rule ceiling (raw)', ceilBoth, weightTxt() + ' × 0.10']);
       rows.push(['Safety round-down (whole lb)', floorLb + ' lb', 'Floor, never round up — stay at or under the ceiling']);
-      rows.push(['Recommended standard size', rec !== null ? rec + ' lb (≈ ' + fmt1(rec / LB_PER_KG) + ' kg)' : 'None at or under the ceiling', (isChild ? 'Kids\u2019 low-weight sizes: 3 / 5 / 7 / 10 lb' : 'Standard sizes: 10 / 12 / 15 / 20 / 25 lb')]);
-      rows.push(['Next size up', nextUp !== null ? nextUp + ' lb (' + fmt1(nextUp - ceilingLb) + ' lb over the ceiling)' : 'None listed — ' + (rec !== null ? rec + ' lb is the largest size' : '—'), nextUp !== null ? 'Exceeds the 10% rule — too heavy' : 'Still within the ceiling']);
+      rows.push(['Recommended standard size', cantLift ? 'Do Not Use' : (rec !== null ? rec + ' lb (≈ ' + fmt1(rec / LB_PER_KG) + ' kg)' : 'None at or under the ceiling'), cantLift ? 'Cannot lift off independently' : (isChild ? 'Kids\u2019 low-weight sizes: 3 / 5 / 7 / 10 lb' : 'Standard sizes: 10 / 12 / 15 / 20 / 25 lb')]);
+      rows.push(['Next size up', cantLift ? '—' : (nextUp !== null ? nextUp + ' lb (' + fmt1(nextUp - ceilingLb) + ' lb over the ceiling)' : 'None listed — ' + (rec !== null ? rec + ' lb is the largest size' : '—')), cantLift ? 'Not applicable — do not use' : (nextUp !== null ? 'Exceeds the 10% rule — too heavy' : 'Still within the ceiling')]);
       rows.push(['Bed size', bed.name + ' (' + bed.w + ' × ' + bed.l + ' in)', 'Standard US mattress dimensions']);
       rows.push(['Blanket footprint', isCouple ? 'Two separate single blankets' : bed.fp, isCouple ? 'One per sleeper, each sized to its own ceiling' : 'Single-user size — no larger than needed (UPMC)']);
       rows.push(['Fabric / season', fabric.name, fabric.fill]);
@@ -1444,7 +1445,11 @@
       } else if (!cantLift) {
         checks.push(['ok', 'Health &amp; safety flags: none checked.']);
       }
-      checks.push(['ok', 'Bed fit: ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in) → <b>' + (isCouple ? 'two single blankets, one per sleeper' : bed.fp + ' single-user') + '</b> — ' + bed.note + '.']);
+      if (isCouple) {
+        checks.push(['ok', 'Bed fit: ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in) → <b>two separate single blankets side by side</b>, one per sleeper. Size each to its owner\u2019s ceiling and no wider than needed.']);
+      } else {
+        checks.push(['ok', 'Bed fit: ' + bed.name + ' (' + bed.w + ' × ' + bed.l + ' in) → <b>' + bed.fp + ' single-user</b> — ' + bed.note + '.']);
+      }
       if (isCouple) {
         checks.push(['note', 'Couple: buy <b>two separate single blankets</b>, each sized to its own sleeper\u2019s 10% ceiling — not one shared blanket sized to a combined weight.']);
       }
