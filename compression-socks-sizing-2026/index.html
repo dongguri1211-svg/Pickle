@@ -967,10 +967,10 @@
   var DISCLAIMER = 'Educational only — not medical advice. Consult a qualified healthcare professional if you have a medical condition, circulation symptoms, unexplained swelling, wounds, numbness, or a history of blood clots.';
 
   var DURATIONS = {
-    'lt2':   { label: '<2 h',   name: 'Under 2 hours', hours: 1.5 },
-    '2-4':   { label: '2–4 h',  name: '2–4 hours',     hours: 3 },
-    '4-8':   { label: '4–8 h',  name: '4–8 hours',     hours: 6 },
-    '8plus': { label: '8 h+',   name: '8+ hours',      hours: 9 }
+    'lt2':   { label: '<2 h',   name: 'Under 2 hours', adj: 'under-2-hour', hours: 1.5 },
+    '2-4':   { label: '2–4 h',  name: '2–4 hours',     adj: '2–4-hour',     hours: 3 },
+    '4-8':   { label: '4–8 h',  name: '4–8 hours',     adj: '4–8-hour',     hours: 6 },
+    '8plus': { label: '8 h+',   name: '8+ hours',      adj: '8+-hour',      hours: 9 }
   };
   var SETTINGS = {
     flight: { name: 'Flight / travel', short: 'Flight' },
@@ -1150,7 +1150,7 @@
         pillLabel = 'Short flight (<4 h) · mention risk factors';
         pressureBig = '15–20'; pressureCap = 'mmHg · optional';
         card1Big = '15–20 <span class="u">mmHg</span>'; card1Pill = 'Moderate · optional for comfort';
-        vSub = 'On a <b>' + dur.name + '</b> flight, CDC Yellow Book 2026 says the risk of symptomatic VTE is negligible. With your risk factor(s) — <b>' + riskLabels.join(' · ') + '</b> — a <b>15–20 mmHg</b> moderate sock is optional for comfort or swelling, but tell a clinician about your risk factors before travel.';
+        vSub = 'On an <b>' + dur.adj + '</b> flight, CDC Yellow Book 2026 says the risk of symptomatic VTE is negligible. With your risk factor(s) — <b>' + riskLabels.join(' · ') + '</b> — a <b>15–20 mmHg</b> moderate sock is optional for comfort or swelling, but tell a clinician about your risk factors before travel.';
         vFoot = 'A short flight doesn\'t require anti-clot stockings, but one risk factor doesn\'t settle your overall travel plan. Mention your history to a healthcare professional before longer trips, keep moving when you can, and don\'t choose a firmer sock on your own.';
         checks.push(['warn', 'Risk factors: <b>' + riskLabels.join(' · ') + '</b> — the risk stays low on flights under about 4 hours, but talk to a clinician before longer travel.']);
         checks.push(['note', 'CDC Yellow Book 2026: for flights &lt;4 hours, the risk of symptomatic VTE is negligible.']);
@@ -1172,7 +1172,7 @@
         pillLabel = 'Moderate · comfort, not clot prevention';
         pressureBig = '15–20'; pressureCap = 'mmHg · moderate';
         card1Big = '15–20 <span class="u">mmHg</span>'; card1Pill = 'Moderate · optional for comfort';
-        vSub = 'With <b>no extra risk factors</b> on a <b>' + dur.name + '</b> flight, <b>15–20 mmHg</b> moderate socks are an optional comfort choice for leg heaviness or mild swelling. They\'re not routinely needed for clot prevention' +
+        vSub = 'With <b>no extra risk factors</b> on an <b>' + dur.adj + '</b> flight, <b>15–20 mmHg</b> moderate socks are an optional comfort choice for leg heaviness or mild swelling. They\'re not routinely needed for clot prevention' +
           ((state.duration === 'lt2' || state.duration === '2-4') ? ' — under about 4 hours, symptomatic VTE risk is negligible.' : ' — travelers without extra risk factors aren\'t routinely advised to use stockings for clot prevention.');
         vFoot = 'Move regularly, bend and straighten your ankles and tense your calf muscles while seated, and pick an aisle seat when possible. Staying hydrated is sensible for comfort, but it doesn\'t replace movement or medical advice.';
         checks.push(['ok', 'Risk factors: none checked.']);
@@ -1221,7 +1221,7 @@
 
     /* ---------- measurement checks ---------- */
     if (isFinite(state.ankle) && isFinite(state.calf)) {
-      var mTxt = 'Ankle <b>' + fmt1(state.ankle) + ' cm</b> · calf <b>' + fmt1(state.calf) + ' cm</b>. ';
+      var mTxt = 'Ankle <b>' + fmt1(state.ankle) + ' cm</b> · calf <b>' + fmt1(state.calf) + ' cm</b> — ';
       if (mcheck.ok) {
         checks.push(['ok', 'Measurements: ' + mTxt + 'in the typical adult range. Use the exact brand\'s size chart — small, medium and large aren\'t standardized across manufacturers. If ankle and calf land in different size categories, ask the manufacturer or a qualified fitter.']);
       } else {
@@ -1268,7 +1268,7 @@
     } else if (highRisk) {
       c1Sub = '<span class="f">' + riskLabels.join(' · ') + '</span><br>Under 4 hours, symptomatic VTE risk is negligible; mention your risk factors to a clinician before longer trips.';
     } else {
-      c1Sub = '<span class="f">' + (flight ? dur.name + ' flight' : dur.name + ' at a desk') + ' · no extra risk factors</span><br>15–20 mmHg is a common moderate option for leg heaviness or mild swelling — optional for comfort, not routinely needed for clot prevention.';
+      c1Sub = '<span class="f">' + (flight ? dur.adj + ' flight' : dur.name + ' at a desk') + ' · no extra risk factors</span><br>15–20 mmHg is a common moderate option for leg heaviness or mild swelling — optional for comfort, not routinely needed for clot prevention.';
     }
     q('c1Sub').innerHTML = c1Sub;
 
