@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T06:30:00+09:00",
+  "updated_at": "2026-12-24T06:36:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -244,6 +244,24 @@
       "primary_source_url": "https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&lsId=012079",
       "last_verified": "2026-12-24",
       "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "compression-socks-sizing-2026",
+      "title": "Compression Socks for Flights & Desk Work: 15–20 vs 20–30 mmHg Checker",
+      "channel": "Rest & Posture Lab",
+      "category": "Travel Health · Leg Circulation",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/compression-socks-sizing-2026/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/compression-socks-flight-desk-sitting-mmHg-sizing.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "CDC Yellow Book 2026 — Deep Vein Thrombosis and Pulmonary Embolism (reviewed 2025-04-23): symptomatic VTE risk negligible on flights under 4 h; ACCP >6 h increased risk — properly fitted below-knee graduated 15–30 mmHg stockings at ankle + movement; ASH >4 h substantially increased risk · common consumer pressure ranges · morning measurement guidance (Mayo Clinic Store · Northwestern Medicine) · Cochrane 2021 review (12 trials, 2,918 airline passengers)",
+      "key_changes": [
+        "Flight/desk setting, duration (<2 / 2–4 / 4–8 / 8+ h), risk factors (prior DVT/PE, recent surgery, pregnancy/postpartum, varicose veins), medical contraindications (diabetes/neuropathy, PAD, wound/infection, severe heart failure/kidney disease) and morning ankle/calf measurements in cm → 15–20 vs 20–30 mmHg vs clinician-guided 15–30 mmHg verdict",
+        "Below-knee knee-high length, morning or pre-boarding timing, 3-card summary, red stop-and-consult warning for contraindications, fit checklist and emergency signs, copy/CSV/embed"
+      ],
+      "primary_source_url": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/deep-vein-thrombosis-and-pulmonary-embolism.html",
+      "last_verified": "2026-12-24",
+      "next_review_date": null
     }
   ]
 }

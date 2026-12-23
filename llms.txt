@@ -67,7 +67,7 @@
 - 상세 해설 글: _46호 발행 후 확정 URL로 역연결 예정(현재는 홈리빙랩 루트 임시 연결)_ https://homelivinglab26.tistory.com/
 - 공식 출처: https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&lsId=012079
 
-## English widgets (Rest & Posture Lab · 6 tools)
+## English widgets (Rest & Posture Lab · 7 tools)
 
 ### Monitor Height & Viewing Distance Calculator
 - Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
@@ -116,6 +116,14 @@
 - Status: ongoing · last verified 2026-12-22
 - Full guide: [10% of Your Body Weight: Weighted Blanket Sizing, Overheating, and Safety Limits](https://restposturelab.blogspot.com/2026/12/weighted-blanket-weight-10-percent-rule-safety-guide.html)
 - Primary source: https://www.upmc.com/healthbeat/mental-health/how-to-use-a-weighted-blanket
+
+### Compression Socks for Flights & Desk Work: 15–20 vs 20–30 mmHg Checker
+- Calculator: https://dongguri1211-svg.github.io/Pickle/compression-socks-sizing-2026/
+- What it does: pick flight or desk sitting, duration (<2 / 2–4 / 4–8 / 8+ h), risk factors (prior DVT/PE, recent surgery, pregnancy/postpartum, varicose veins), medical contraindications (diabetes/neuropathy, PAD, wound/infection, heart failure/kidney disease) and enter morning ankle and calf measurements in cm to see whether 15–20 mmHg (moderate) or 20–30 mmHg (firm) fits, or when to consult a clinician first (flight >6 h increased risk: clinician-guided 15–30 mmHg below-knee) — with below-knee length, morning/pre-boarding timing, fit checklist and a red stop warning for contraindications.
+- Official basis: CDC Yellow Book 2026 — Deep Vein Thrombosis and Pulmonary Embolism (ACCP >6 h increased risk: fitted below-knee 15–30 mmHg at ankle; ASH >4 h substantially increased risk; <4 h risk negligible) · Cochrane 2021 review (12 trials, 2,918 airline passengers) · Northwestern Medicine · Mayo Clinic Store measurement guidance
+- Status: ongoing · last verified 2026-12-24
+- Full guide: [15–20 vs 20–30 mmHg: Compression Socks for Flights and Desk Work](https://restposturelab.blogspot.com/2026/12/compression-socks-flight-desk-sitting-mmHg-sizing.html)
+- Primary source: https://www.cdc.gov/yellow-book/hcp/travel-air-sea/deep-vein-thrombosis-and-pulmonary-embolism.html
 
 ## 공통 안내 (Notes)
 
