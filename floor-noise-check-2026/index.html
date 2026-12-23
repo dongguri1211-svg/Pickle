@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>층간소음 기준 판정 계산기 · 주간 39·야간 34dB · 급배수 소리 제외</title>
+<meta name="description" content="「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조·제3조·별표 기준으로 소음 유형(직접충격·공기전달·급배수·외부설비), 주간/야간, 건물 승인 시기(2005.6.30 이전 +2dB 완화), 건물 유형에 따라 법정 층간소음 해당 여부와 적용 dB 기준, 3단계 신고·분쟁조정 경로를 판정합니다.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #eef2f8;
+    color: #16233a;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+
+  .fn-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d9e1ec;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(13, 33, 64, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 9px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.16);
+    border: 1px solid rgba(255, 214, 107, 0.45);
+    color: #ffd66b;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; }
+  .og-bar a {
+    flex: 0 0 auto;
+    color: #ffd66b;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .fn-hero {
+    position: relative;
+    padding: 22px 24px 20px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(94, 148, 255, 0.28) 0%, rgba(94, 148, 255, 0) 58%),
+      linear-gradient(160deg, #0c1c36 0%, #142b4d 52%, #1c3c66 100%);
+    color: #ffffff;
+  }
+  .fn-hero .kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    color: #c7d8f6;
+  }
+  .fn-hero h1 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .fn-hero h1 em { font-style: normal; color: #ffd66b; }
+  .fn-hero p.desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b7c8e2;
+  }
+  .fn-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .fn-hero-tags span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #dbe7f8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* ---------- body ---------- */
+  .fn-body { padding: 18px 20px 20px; }
+
+  .fn-step {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 16px 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #33465f;
+    letter-spacing: -0.1px;
+  }
+  .fn-step:first-of-type { margin-top: 4px; }
+  .fn-step i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #16305a; color: #ffffff;
+    font-size: 10.5px; font-style: normal; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .fn-step span { font-weight: 500; color: #7f8ea4; }
+  .fn-step .fn-stepnote {
+    font-weight: 700; color: #9c4a1f; background: #fdeee6;
+    border: 1px solid #f2cdb9; border-radius: 999px; padding: 1px 8px; font-size: 9.5px;
+  }
+  .fn-mute .fn-seg { opacity: 0.5; transition: opacity .15s ease; }
+  .fn-mute .fn-seg:hover { opacity: 0.85; }
+
+  /* noise type cards */
+  .fn-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .fn-type {
+    display: block; width: 100%; min-width: 0; text-align: left;
+    padding: 11px 12px;
+    font-family: inherit;
+    background: #ffffff;
+    border: 1px solid #d7e1ee;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .fn-type:hover { background: #f3f7fc; border-color: #9fbad9; }
+  .fn-type .tt {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; color: #1c3557;
+  }
+  .fn-type .tag {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px; font-weight: 700; line-height: 1.5;
+    white-space: nowrap;
+  }
+  .fn-type .tag.in { background: #e3f2ea; color: #1f6b4f; border: 1px solid #bfe0cf; }
+  .fn-type .tag.out { background: #fdeee6; color: #9c4a1f; border: 1px solid #f2cdb9; }
+  .fn-type .tag.gray { background: #eef1f6; color: #5a6a82; border: 1px solid #d8dfe9; }
+  .fn-type small { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: #75859c; }
+  .fn-type[aria-pressed="true"] {
+    background: #16386a;
+    border-color: #16386a;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .fn-type[aria-pressed="true"] .tt { color: #ffffff; }
+  .fn-type[aria-pressed="true"] small { color: #c5d5ea; }
+  .fn-type[aria-pressed="true"] .tag.in { background: rgba(255,255,255,.16); color: #c6f2dd; border-color: rgba(255,255,255,.28); }
+  .fn-type[aria-pressed="true"] .tag.out { background: rgba(255,255,255,.16); color: #ffd9c4; border-color: rgba(255,255,255,.28); }
+  .fn-type[aria-pressed="true"] .tag.gray { background: rgba(255,255,255,.16); color: #dbe4f0; border-color: rgba(255,255,255,.28); }
+  .fn-type:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+
+  /* segmented control */
+  .fn-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background: #eef2f8;
+    border-radius: 12px;
+  }
+  .fn-seg button {
+    min-width: 0;
+    padding: 9px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #4c5a72;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .fn-seg button small { display: block; font-size: 9.5px; font-weight: 500; color: #8591a5; margin-top: 2px; }
+  .fn-seg button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #12294d;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .fn-seg button[aria-pressed="true"] small { color: #5b7396; }
+  .fn-seg button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+  .fn-hint { margin: 7px 2px 0; font-size: 10.5px; line-height: 1.55; color: #8291a6; }
+  .fn-hint b { color: #52678a; font-weight: 700; }
+
+  /* result */
+  .fn-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0d1f3a 0%, #1a3a63 100%);
+    color: #ffffff;
+  }
+  .fn-result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 9px; }
+  .fn-result-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #c8d8ee; letter-spacing: -0.2px; }
+  .fn-status {
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe3a1;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .fn-status.ok { background: #1f6b4f; border-color: #2f8a68; color: #eafff3; }
+  .fn-status.part { background: #1d4f86; border-color: #3372b5; color: #e8f2ff; }
+  .fn-status.out { background: #8a5a1a; border-color: #b47b2c; color: #fff3d9; }
+  .fn-verdict-line { margin: 0 0 10px; font-size: 12.5px; line-height: 1.65; color: #d9e6f7; font-weight: 500; }
+  .fn-verdict-line b { color: #ffffff; font-weight: 800; }
+  .fn-verdict-line em { font-style: normal; color: #ffd66b; font-weight: 800; }
+  .fn-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fn-sum div {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .fn-sum span { display: block; font-size: 10px; line-height: 1.35; color: #a9c0db; margin-bottom: 4px; }
+  .fn-sum strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .fn-sum em { display: block; font-style: normal; margin-top: 3px; font-size: 10px; font-weight: 600; line-height: 1.4; color: #a9c0db; }
+  .fn-sum .hi strong { color: #ffd66b; }
+  .fn-sum .hi span { color: #e6d097; }
+  .fn-sum .hi em { color: #e6d097; }
+  .fn-break { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: #b9cee2; }
+  .fn-break b { color: #ffffff; font-weight: 600; }
+
+  /* callout (dynamic assumptions) */
+  .fn-callout {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .fn-callout b { color: #7c2f12; }
+  .fn-callout .callout-row + .callout-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #eac4ab; }
+
+  /* warning badges */
+  .fn-badges-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 15px 0 7px; }
+  .fn-badges-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .fn-badges-title span { font-size: 10px; color: #8596ab; }
+  .fn-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .fn-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 11px;
+    border-radius: 11px;
+    border: 1px solid #efd9a8;
+    background: #fffaef;
+    line-height: 1.5;
+  }
+  .fn-badge i {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #8a5a1a;
+    color: #fff7e3;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 800;
+  }
+  .fn-badge .bt { display: block; font-size: 11px; font-weight: 800; color: #7a4d0d; letter-spacing: -0.1px; }
+  .fn-badge .bd { display: block; margin-top: 2px; font-size: 10.5px; color: #8a6a2a; }
+
+  /* comparison table */
+  .fn-table-wrap { margin-top: 15px; }
+  .fn-table-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .fn-table-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .fn-table-title span { font-size: 10px; color: #8596ab; }
+  table.fn-tb { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.fn-tb th, table.fn-tb td { padding: 8px 7px; border-bottom: 1px solid #e8edf4; text-align: left; vertical-align: middle; }
+  table.fn-tb th { font-size: 10.5px; font-weight: 600; color: #7f8ea4; background: #f6f9fc; line-height: 1.35; }
+  table.fn-tb th:nth-child(2), table.fn-tb td:nth-child(2),
+  table.fn-tb th:nth-child(3), table.fn-tb td:nth-child(3),
+  table.fn-tb th:nth-child(4), table.fn-tb td:nth-child(4) { text-align: center; }
+  table.fn-tb td { color: #26405f; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.fn-tb td:first-child { font-weight: 600; white-space: nowrap; color: #3c5374; }
+  table.fn-tb tr.now td { background: #eef5fd; color: #123f73; font-weight: 700; }
+  table.fn-tb tr.now td:first-child { box-shadow: inset 3px 0 0 #2c5f9e; }
+  table.fn-tb td.pick { background: #16386a !important; color: #ffffff !important; box-shadow: inset 0 0 0 1px #16386a; }
+  table.fn-tb td.pick::after { content: " ●"; font-size: 8px; vertical-align: 1px; color: #ffd66b; }
+  table.fn-tb td.off { color: #a4b1c4; font-weight: 500; }
+  .fn-tb-note { margin: 6px 2px 0; font-size: 10px; line-height: 1.55; color: #8291a6; }
+
+  /* 3-step route */
+  .fn-route { display: grid; gap: 8px; margin-top: 8px; }
+  .fn-rstep {
+    position: relative;
+    border: 1px solid #d7e1ee;
+    border-radius: 13px;
+    padding: 12px 13px 12px 48px;
+    background: #ffffff;
+  }
+  .fn-rstep .num {
+    position: absolute; left: 13px; top: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #eef3fa; color: #16386a; border: 1px solid #cbd9ea;
+    font-size: 11px; font-weight: 800;
+  }
+  .fn-rstep h4 {
+    margin: 0 0 5px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px;
+    font-size: 12.5px; font-weight: 800; color: #173a63; letter-spacing: -0.2px;
+  }
+  .fn-rstep .curmark {
+    display: none;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1f6b4f; color: #eafff3;
+    font-size: 9.5px; font-weight: 700; line-height: 1.5;
+  }
+  .fn-rstep.step-cur { border-color: #7ea9d6; background: #f7fbff; box-shadow: 0 3px 10px rgba(22, 48, 90, 0.07); }
+  .fn-rstep.step-cur .num { background: #16386a; color: #ffffff; border-color: #16386a; }
+  .fn-rstep.step-cur .curmark { display: inline-block; }
+  .fn-rstep ul { margin: 0; padding-left: 15px; font-size: 11.5px; line-height: 1.62; color: #3d5372; }
+  .fn-rstep li + li { margin-top: 3px; }
+  .fn-rstep li b { color: #173a63; font-weight: 700; }
+  .fn-rstep .fn-link { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; color: #1a5aa0; text-decoration: none; }
+  .fn-rstep .fn-link:hover { text-decoration: underline; }
+  .fn-phone {
+    display: inline-block;
+    margin: 4px 0 3px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: #0d1f3a;
+    color: #ffd66b !important;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 2026-2027 change box */
+  .fn-change { display: grid; gap: 6px; margin-top: 7px; }
+  .fn-change .crow { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; line-height: 1.58; color: #2a4a70; }
+  .fn-change .yr {
+    flex: 0 0 78px;
+    padding: 2px 5px;
+    border-radius: 6px;
+    background: #dcebfa;
+    color: #173a63;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .fn-change .yr.plan { background: #fdeee6; color: #8f3c1c; }
+
+  /* notices */
+  .fn-warn {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .fn-warn b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #7c2f12; }
+  .fn-info {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #cfe0f3;
+    background: #f1f7fd;
+    color: #2a4a70;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .fn-info b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #173a63; }
+  .fn-info p { margin: 5px 0 0; }
+  .fn-info a { color: #1a5aa0; text-decoration: none; font-weight: 700; }
+  .fn-info a:hover { text-decoration: underline; }
+
+  /* actions */
+  .fn-actions { display: grid; grid-template-columns: 1fr 1.15fr 1.1fr; gap: 7px; margin-top: 14px; }
+  .fn-actions button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f3c64;
+    background: #ffffff;
+    border: 1px solid #cddaea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .fn-actions button:hover { background: #f1f6fc; border-color: #8fb0d4; }
+  .fn-actions button:active { transform: translateY(1px); }
+  .fn-actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .fn-actions button.primary { background: #16386a; border-color: #16386a; color: #ffffff; }
+  .fn-actions button.primary:hover { background: #1d4a85; border-color: #1d4a85; }
+  .fn-actions button.embed { border-style: dashed; border-color: #9fb6d2; color: #1f3c64; }
+
+  .fn-embed { margin-top: 9px; }
+  .fn-embed p { margin: 0 0 6px; font-size: 10.5px; line-height: 1.5; color: #7b8ba1; }
+  .fn-embed textarea {
+    width: 100%;
+    height: 96px;
+    padding: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #2e4a6b;
+    background: #f6f9fc;
+    border: 1px solid #d5e1ee;
+    border-radius: 9px;
+    resize: vertical;
+  }
+  .fn-toast {
+    margin-top: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #e4f0fb;
+    color: #1b4a80;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .fn-toast.err { background: #fdece4; color: #9c4222; }
+
+  .fn-note {
+    margin: 13px 2px 0;
+    padding-top: 11px;
+    border-top: 1px dashed #dbe4ee;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #7f8ea4;
+  }
+  .fn-note b { color: #52678a; }
+  .fn-note a { color: #1a5aa0; text-decoration: none; font-weight: 600; }
+  .fn-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .fn-wrap { border-radius: 16px; }
+    .og-bar { padding: 8px 15px; font-size: 10px; }
+    .fn-hero { padding: 18px 16px 16px; }
+    .fn-hero h1 { font-size: 18.5px; }
+    .fn-hero p.desc { font-size: 12px; }
+    .fn-body { padding: 15px 14px 17px; }
+    .fn-types { grid-template-columns: 1fr; gap: 6px; }
+    .fn-type { padding: 10px 11px; }
+    .fn-seg button { font-size: 11.5px; padding: 8px 4px; }
+    .fn-seg button small { font-size: 9px; }
+    .fn-badges { grid-template-columns: 1fr; }
+    .fn-sum { grid-template-columns: 1fr; gap: 6px; }
+    .fn-sum div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 8px 11px; }
+    .fn-sum span { margin: 0; }
+    .fn-sum strong { font-size: 15px; }
+    .fn-sum em { flex: 1 1 100%; margin-top: 0; text-align: right; }
+    .fn-actions { grid-template-columns: 1fr 1fr; }
+    .fn-actions button[data-act="embed"] { grid-column: 1 / -1; }
+    table.fn-tb { display: block; }
+    table.fn-tb thead { display: none; }
+    table.fn-tb tbody, table.fn-tb tr, table.fn-tb td { display: block; }
+    table.fn-tb tr { position: relative; padding: 8px 9px; border-bottom: 1px solid #e8edf4; }
+    table.fn-tb tr.now { border-radius: 9px; border-bottom-color: transparent; margin-bottom: 4px; }
+    table.fn-tb tr.now td:first-child { box-shadow: none; }
+    table.fn-tb td { padding: 1px 0; border: 0; text-align: left !important; font-size: 11.5px; white-space: normal !important; background: transparent !important; box-shadow: none !important; }
+    table.fn-tb td:first-child { font-weight: 700; font-size: 12px; }
+    table.fn-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #93a3b8; font-weight: 500; }
+    table.fn-tb td.pick { background: #e8f1fb !important; color: #123f73 !important; border-radius: 6px; padding: 2px 6px; margin: 2px 0; }
+    table.fn-tb td.pick::after { display: none; }
+    .fn-rstep { padding: 11px 12px 11px 45px; }
+  }
+</style>
+</head>
+<body>
+<div class="fn-wrap">
+  <div class="og-bar">
+    <span class="og-tag">공식 근거</span>
+    <span class="og-law">「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조·제3조·별표 (기준일 2026-12-24)</span>
+    <a href="https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsId=012079" target="_blank" rel="noopener">국가법령정보센터 ↗</a>
+  </div>
+
+  <header class="fn-hero">
+    <span class="kicker">홈리빙랩 계산기 · 층간소음 범위·기준 판정</span>
+    <h1>윗집 소리, 법정<br><em>층간소음</em>일까?</h1>
+    <p class="desc">발걸음·뛰는 소리, TV·악기 소리, 화장실 물소리는 법적 분류부터 달라요. 소음 유형, 주간·야간, 건물 승인 시기, 건물 유형을 고르면 「공동주택 층간소음의 범위와 기준에 관한 규칙」 기준으로 법정 층간소음 해당 여부와 적용 dB 기준, 3단계 대응 경로를 바로 보여드려요.</p>
+    <div class="fn-hero-tags">
+      <span>직접충격 39·34 dB</span>
+      <span>공기전달 45·40 dB</span>
+      <span>급·배수 소음 제외</span>
+      <span>2005.6.30 이전 +2 dB</span>
+      <span>2026 비공동주택 확대</span>
+    </div>
+  </header>
+
+  <div class="fn-body">
+    <div class="fn-step"><i>1</i>소음 유형 <span>어떤 소리인지 먼저 고르면 법정 범위부터 확인해요</span></div>
+    <div class="fn-types" role="group" aria-label="소음 유형">
+      <button type="button" class="fn-type" data-type="impact" aria-pressed="true">
+        <span class="tt">직접충격소음 <span class="tag in">법정 범위 포함</span></span>
+        <small>발걸음 · 뛰는 소리 · 의자 끄는 소리</small>
+      </button>
+      <button type="button" class="fn-type" data-type="air" aria-pressed="false">
+        <span class="tt">공기전달소음 <span class="tag in">법정 범위 포함</span></span>
+        <small>TV · 음성 · 악기 소리</small>
+      </button>
+      <button type="button" class="fn-type" data-type="plumbing" aria-pressed="false">
+        <span class="tt">급·배수 소음 <span class="tag out">범위 제외</span></span>
+        <small>화장실 물소리 · 세탁기 배수 등</small>
+      </button>
+      <button type="button" class="fn-type" data-type="external" aria-pressed="false">
+        <span class="tt">외부·설비 소음 <span class="tag gray">규칙 범위 밖</span></span>
+        <small>승강기 · 주차장 · 공용설비 등</small>
+      </button>
+    </div>
+
+    <div data-block="time">
+      <div class="fn-step"><i>2</i>시간대 <span>측정 시각에 따라 주간·야간 기준이 달라져요</span><span class="fn-stepnote" data-role="timeNote" hidden>이 소음 유형에는 적용되지 않아요</span></div>
+      <div class="fn-seg" role="group" aria-label="시간대">
+        <button type="button" data-time="day" aria-pressed="true">주간 <small>06:00 ~ 22:00</small></button>
+        <button type="button" data-time="night" aria-pressed="false">야간 <small>22:00 ~ 06:00</small></button>
+      </div>
+    </div>
+
+    <div data-block="era">
+      <div class="fn-step"><i>3</i>건물 승인 시기 <span>직접충격소음에만 2 dB 완화가 적용돼요</span><span class="fn-stepnote" data-role="eraNote" hidden>이 소음 유형에는 적용되지 않아요</span></div>
+      <div class="fn-seg" role="group" aria-label="건물 승인 시기">
+        <button type="button" data-era="before" aria-pressed="false">2005-06-30 이전 사업승인 <small>+2 dB 완화 대상 · 직접충격소음</small></button>
+        <button type="button" data-era="after" aria-pressed="true">그 이후 사업승인 <small>일반 기준</small></button>
+      </div>
+      <p class="fn-hint">규칙 별표 비고 제2호는 「건축법」 제11조에 따라 <b>건축허가</b>를 받은 공동주택과 2005년 6월 30일 이전에 「주택법」 제15조에 따라 <b>사업승인</b>을 받은 공동주택의 직접충격소음 기준에 2 dB(A)를 더해요. 준공연도만 보고 단정하지 말고 사업승인·건축허가 유형을 확인하세요.</p>
+    </div>
+
+    <div data-block="building">
+      <div class="fn-step"><i>4</i>건물 유형 <span>2026년 이웃사이서비스 확대 범위가 달라져요</span></div>
+      <div class="fn-seg" role="group" aria-label="건물 유형">
+        <button type="button" data-building="apartment" aria-pressed="true">아파트 등 공동주택 <small>법정 층간소음 규칙 적용</small></button>
+        <button type="button" data-building="nonapartment" aria-pressed="false">원룸·오피스텔·다세대 <small>비공동주택 · 2026년 전국 확대</small></button>
+      </div>
+      <p class="fn-hint">2026년에는 이웃사이서비스가 원룸·오피스텔 등 비공동주택으로 전국 확대됐어요. 다만 <b>현장진단 대상은 다가구주택과 주거용 오피스텔 입주자</b>라서, 모든 원룸·오피스텔이 자동으로 같은 대상이 되는 건 아니에요.</p>
+    </div>
+
+    <div class="fn-result" data-role="resultCard">
+      <div class="fn-result-head">
+        <h2>판정 결과 · 기준일 2026-12-24</h2>
+        <span class="fn-status ok" data-role="statusChip">법정 층간소음 해당</span>
+      </div>
+      <p class="fn-verdict-line" data-role="verdictLine"></p>
+      <div class="fn-sum">
+        <div class="hi"><span data-role="c1Label">주간 · 1분 등가소음도</span><strong data-role="c1Value">39 dB</strong><em data-role="c1Sub"></em></div>
+        <div><span data-role="c2Label">최고소음도 기준</span><strong data-role="c2Value">57 dB</strong><em data-role="c2Sub"></em></div>
+        <div><span data-role="c3Label">2 dB 완화</span><strong data-role="c3Value">미적용</strong><em data-role="c3Sub"></em></div>
+      </div>
+      <p class="fn-break" data-role="breakdown"></p>
+    </div>
+
+    <div class="fn-callout" data-role="callout" hidden></div>
+
+    <div class="fn-badges-title"><b>꼭 확인하세요</b><span>규칙 제2조·제3조·별표 · 2026-12-24 기준</span></div>
+    <div class="fn-badges">
+      <div class="fn-badge"><i>1</i><div><span class="bt">급·배수 소음은 법정 범위에서 제외</span><span class="bd">욕실·화장실·다용도실의 급수·배수 소음은 규칙 제2조 단서로 제외돼요. 다만 화장실에서 난 뛰거나 걷는 소리, 물건 떨어뜨리는 소리는 직접충격으로 따로 판단해요.</span></div></div>
+      <div class="fn-badge"><i>2</i><div><span class="bt">최고소음도 1시간 3회 규정</span><span class="bd">직접충격소음의 최고소음도 기준을 1시간에 3회 이상 넘으면 초과로 봐요. 이 규정은 최고소음도에만 해당하고 등가소음도에 똑같이 적용되지 않아요.</span></div></div>
+      <div class="fn-badge"><i>3</i><div><span class="bt">+2 dB 완화는 직접충격소음에만</span><span class="bd">공기전달소음 기준까지 2 dB 올라가는 건 아니에요. 준공연도만 보고 단정하지 말고 사업승인·건축허가 유형을 확인하세요.</span></div></div>
+      <div class="fn-badge"><i>4</i><div><span class="bt">비공동주택 서비스 확대</span><span class="bd">2026년 이웃사이서비스가 원룸·오피스텔 등 비공동주택으로 전국 확대됐어요. 현장진단 대상은 다가구주택과 주거용 오피스텔 입주자예요.</span></div></div>
+    </div>
+
+    <div class="fn-table-wrap">
+      <p class="fn-table-title"><b>소음 유형별 법정 기준 (공동주택)</b><span>규칙 제3조·별표 · 단위 dB(A)</span></p>
+      <table class="fn-tb">
+        <thead>
+          <tr><th>측정 항목</th><th>주간<br>06~22시</th><th>야간<br>22~06시</th><th>2 dB 완화<br>(직접충격만)</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="impact-eq">
+            <td data-l="측정 항목">직접충격 · 1분 등가소음도</td>
+            <td data-l="주간 06~22시" data-c="day">39 dB</td>
+            <td data-l="야간 22~06시" data-c="night">34 dB</td>
+            <td data-l="2 dB 완화" data-c="relax">주간 41 · 야간 36 dB</td>
+          </tr>
+          <tr data-row="impact-peak">
+            <td data-l="측정 항목">직접충격 · 최고소음도</td>
+            <td data-l="주간 06~22시" data-c="day">57 dB</td>
+            <td data-l="야간 22~06시" data-c="night">52 dB</td>
+            <td data-l="2 dB 완화" data-c="relax">주간 59 · 야간 54 dB</td>
+          </tr>
+          <tr data-row="air">
+            <td data-l="측정 항목">공기전달 · 5분 등가소음도</td>
+            <td data-l="주간 06~22시" data-c="day">45 dB</td>
+            <td data-l="야간 22~06시" data-c="night">40 dB</td>
+            <td data-l="2 dB 완화" data-c="relax">적용 안 함</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fn-tb-note">직접충격소음은 1분, 공기전달소음은 5분 등가소음도로 평가해요. 최고소음도 기준은 직접충격소음에만 있어요.</p>
+    </div>
+
+    <div class="fn-step" style="margin-top:16px"><i>✓</i>층간소음 대응 3단계 <span>시작 단계는 선택에 따라 아래에 표시돼요</span></div>
+    <div class="fn-route">
+      <div class="fn-rstep" data-step="1">
+        <span class="num">1</span>
+        <h4>관리사무소에 사실 확인 요청 <span class="curmark">추천 출발점</span></h4>
+        <ul>
+          <li>소음이 난 <b>날짜와 시간, 지속 시간, 소리 유형</b>을 기록하세요.</li>
+          <li>관리사무소에 중재와 사실 확인을 요청하고 <b>접수 일자와 답변 내용</b>도 남겨 두세요.</li>
+          <li>상대 세대를 직접 찾아가 항의하기보다 <b>관리주체를 통해 전달</b>하는 편이 갈등을 줄여요.</li>
+          <li>단지 관리규약의 생활수칙이나 층간소음 대응 절차도 확인하세요.</li>
+        </ul>
+      </div>
+      <div class="fn-rstep" data-step="2">
+        <span class="num">2</span>
+        <h4>층간소음관리위원회 또는 이웃사이센터 <span class="curmark">추천 출발점</span></h4>
+        <ul>
+          <li>단지에 <b>층간소음관리위원회</b>가 있다면 중재를 요청할 수 있어요. 운영 여부와 접수 방법은 관리사무소에 물어보세요.</li>
+          <li>전문 상담과 현장진단이 필요하면 <b>층간소음 이웃사이센터</b>를 이용하세요. <span class="fn-phone">1661-2642</span><br>전화상담 평일 09:00~18:00 · 점심시간 12:00~13:00</li>
+          <li>기본 업무는 <b>전화상담 → 방문상담 → 소음측정</b> 순서예요. 공동주택은 관리주체가 먼저 상담하는 절차가 있고, 갈등이 계속되면 현장진단과 측정을 검토해요.</li>
+          <li>소음측정은 방문상담 이후에도 갈등이 이어질 때 <b>수음세대가 신청</b>해요.</li>
+        </ul>
+        <a class="fn-link" href="https://floor.noiseinfo.or.kr/floornoise/home/main.do" target="_blank" rel="noopener">층간소음 이웃사이센터 안내 ↗</a>
+      </div>
+      <div class="fn-rstep" data-step="3">
+        <span class="num">3</span>
+        <h4>분쟁조정위원회 신청 검토</h4>
+        <ul>
+          <li><b>중앙 공동주택관리 분쟁조정위원회:</b> 공동주택관리 관련 분쟁의 조정을 신청할 수 있어요. 공식 신청서식 안내상 <b>신청수수료는 사건당 1만 원</b>이에요.</li>
+          <li><b>교섭경위서:</b> 당사자 간 일정별 교섭 내용과 이를 뒷받침하는 자료를 정리해야 하고, 층간소음 분쟁은 추가로 <b>층간소음 체크리스트</b>도 필요해요.</li>
+          <li><b>환경분쟁조정위원회:</b> 소음으로 인한 환경 피해 분쟁은 사안에 따라 환경분쟁조정 절차를 검토할 수 있어요.</li>
+        </ul>
+        <a class="fn-link" href="https://namc.molit.go.kr/dpconcil/template.do" target="_blank" rel="noopener">중앙 공동주택관리 분쟁조정위원회 신청서식 안내 ↗</a>
+      </div>
+    </div>
+    <p class="fn-hint">모든 소음 민원이 자동으로 조정 대상이 되는 건 아니니 신청 전에 관할과 요건을 확인하세요. 소음 기록과 접수 내역, 상담 결과 같은 객관적인 자료를 남기세요.</p>
+
+    <div class="fn-info">
+      <b class="t">2026~2027년 층간소음 제도 변화 (제5차 소음·진동관리 종합계획)</b>
+      <div class="fn-change">
+        <div class="crow"><span class="yr">2026년</span><span>이웃사이서비스를 원룸·오피스텔 등 <b>비공동주택으로 전국 확대</b> — 서비스 확대</span></div>
+        <div class="crow"><span class="yr plan">2027년까지</span><span>층간소음관리위원회 의무 설치 대상을 기존 <b>700세대에서 500세대 이상</b>으로 확대 — 제도 확대 계획</span></div>
+        <div class="crow"><span class="yr">건설 단계</span><span>바닥 차음성능 검사 표본 <b>2% → 5% 이상</b> 확대, 검사 기준 미달 시 <b>보완시공 의무화</b> — 품질관리</span></div>
+      </div>
+      <p>관리위원회 설치 대상 확대와 바닥 차음성능 검사 강화는 종합계획에 담긴 정책이에요. 계획 발표가 모든 단지에 즉시 적용되는 법령 개정을 뜻하지 않으니 실제 의무 대상과 시행 시점은 관련 법령으로 확인하세요. 바닥 차음성능 검사는 건설 단계의 품질관리라서 이미 지어진 집의 분쟁조정과는 따로 봐요.</p>
+      <p>공식 자료: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148957321" target="_blank" rel="noopener">대한민국 정책브리핑 — 제5차 소음·진동관리 종합계획(2026~2030)</a></p>
+    </div>
+
+    <div class="fn-warn">
+      <b class="t">보복 소음과 반복 연락은 피하세요</b>
+      천장을 반복해서 두드리거나 스피커를 크게 틀어 보복하면 갈등만 커지고 별도의 법적 분쟁으로 번질 수 있어요. 경범죄처벌법의 인근소란은 법이 정한 행위가 문제 되며, 반복적인 쪽지나 연락도 스토킹처벌법상 요건을 갖췄는지 구체적으로 판단해요. 소음 문제는 관리사무소와 공식 상담기관을 통해 풀고 기록을 남기세요.
+    </div>
+
+    <div class="fn-actions">
+      <button type="button" class="primary" data-act="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        결과 복사
+      </button>
+      <button type="button" data-act="record">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8"></path><path d="M9 4V3h6v1"></path><rect x="5" y="4" width="14" height="16" rx="2"></rect><path d="M9 11h6M9 15h4"></path></svg>
+        기록 템플릿
+      </button>
+      <button type="button" class="embed" data-act="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+    </div>
+    <div class="fn-embed" hidden>
+      <p>이 코드를 붙여 넣으면 계산기가 그 자리에 나타나요. 홈리빙랩 원문으로 연결되는 출처 링크가 함께 들어갑니다.</p>
+      <textarea readonly data-role="embedCode" aria-label="퍼가기 코드"></textarea>
+    </div>
+    <div class="fn-toast" role="status" aria-live="polite" data-role="toast" hidden></div>
+
+    <p class="fn-note">
+      <b>판정 기준</b> · 「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조(범위), 제3조·별표(측정 기준·비고 제2호). 직접충격소음 1분 등가소음도 주간 39 dB·야간 34 dB, 최고소음도 주간 57 dB·야간 52 dB(1시간에 3회 이상 시 초과). 공기전달소음 5분 등가소음도 주간 45 dB·야간 40 dB. 2005년 6월 30일 이전 「주택법」 제15조 사업승인 또는 「건축법」 제11조 건축허가 공동주택의 직접충격소음은 2 dB(A) 완화(주간 41·야간 36 dB, 최고 주간 59·야간 54 dB). 욕실·화장실·다용도실 등 급수·배수 소음은 제외.
+      <br><b>공식 출처</b> · <a href="https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsId=012079" target="_blank" rel="noopener">국가법령정보센터 — 공동주택 층간소음의 범위와 기준에 관한 규칙</a> · <a href="https://floor.noiseinfo.or.kr/floornoise/home/main.do" target="_blank" rel="noopener">층간소음 이웃사이센터</a> · <a href="https://namc.molit.go.kr/dpconcil/template.do" target="_blank" rel="noopener">중앙 공동주택관리 분쟁조정위원회</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148957321" target="_blank" rel="noopener">대한민국 정책브리핑</a>
+      <br>참고용 판정이에요. 수치를 넘었다고 자동으로 처벌되는 건 아니며, 정해진 방법에 따른 측정과 구체적인 사실관계 확인이 필요해요. 실제 신청 전 공식 출처의 최신 내용을 확인하세요.
+      · <a href="https://homelivinglab26.tistory.com/" id="fnBlogLink" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-24
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/floor-noise-check-2026/';
+  /* 발행 후 확정 글 URL로만 바꾸면 백링크·퍼가기 코드가 함께 갱신돼요 */
+  var BLOG_URL = 'https://homelivinglab26.tistory.com/';
+
+  var TYPES = {
+    impact: {
+      name: '직접충격소음', scope: 'in', metric: '1분 등가소음도',
+      eq: { day: 39, night: 34 }, peak: { day: 57, night: 52 }, relax: true
+    },
+    air: {
+      name: '공기전달소음', scope: 'in', metric: '5분 등가소음도',
+      eq: { day: 45, night: 40 }, peak: null, relax: false
+    },
+    plumbing: {
+      name: '급·배수 소음', scope: 'excluded',
+      examples: '욕실·화장실·다용도실의 물 공급·배수 소리'
+    },
+    external: {
+      name: '외부·설비 소음', scope: 'outside',
+      examples: '승강기·주차장 등 공용설비·외부 소리'
+    }
+  };
+  var TIME_LABEL = { day: '주간 06~22시', night: '야간 22~06시' };
+  var ERA_LABEL = { before: '2005-06-30 이전 사업승인', after: '그 이후 사업승인' };
+  var BUILDING_LABEL = { apartment: '아파트 등 공동주택', nonapartment: '원룸·오피스텔·다세대' };
+
+  var state = { type: 'impact', time: 'day', era: 'after', building: 'apartment' };
+
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  var blogLink = $('#fnBlogLink');
+  if (blogLink) blogLink.href = BLOG_URL;
+
+  var typeBtns = $all('[data-type]');
+  var timeBtns = $all('[data-time]');
+  var eraBtns = $all('[data-era]');
+  var buildingBtns = $all('[data-building]');
+  var timeBlock = $('[data-block="time"]');
+  var eraBlock = $('[data-block="era"]');
+  var rows = {
+    eq: $('.fn-tb tr[data-row="impact-eq"]'),
+    peak: $('.fn-tb tr[data-row="impact-peak"]'),
+    air: $('.fn-tb tr[data-row="air"]')
+  };
+
+  function buildingSuffix() {
+    return state.building === 'apartment' ? '공동주택' : '비공동주택';
+  }
+
+  function render() {
+    /* pressed states */
+    typeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === state.type));
+    });
+    timeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-time') === state.time));
+    });
+    eraBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-era') === state.era));
+    });
+    buildingBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-building') === state.building));
+    });
+
+    var t = TYPES[state.type];
+    var inScope = t.scope === 'in';
+    var relaxed = inScope && t.relax && state.era === 'before';
+
+    timeBlock.classList.toggle('fn-mute', !inScope);
+    eraBlock.classList.toggle('fn-mute', !inScope);
+    $('[data-role="timeNote"]').hidden = inScope;
+    $('[data-role="eraNote"]').hidden = inScope;
+
+    var chip = $('[data-role="statusChip"]');
+    var verdictLine = $('[data-role="verdictLine"]');
+    var c1Label = $('[data-role="c1Label"]'), c1Value = $('[data-role="c1Value"]'), c1Sub = $('[data-role="c1Sub"]');
+    var c2Label = $('[data-role="c2Label"]'), c2Value = $('[data-role="c2Value"]'), c2Sub = $('[data-role="c2Sub"]');
+    var c3Label = $('[data-role="c3Label"]'), c3Value = $('[data-role="c3Value"]'), c3Sub = $('[data-role="c3Sub"]');
+    var breakdown = $('[data-role="breakdown"]');
+    var notes = [];
+    var lines = [];
+
+    /* table highlight reset */
+    ['eq', 'peak', 'air'].forEach(function (k) {
+      rows[k].classList.remove('now');
+      $all('.fn-tb tr[data-row="' + (k === 'eq' ? 'impact-eq' : k === 'peak' ? 'impact-peak' : 'air') + '"] td').forEach(function (td) {
+        td.classList.remove('pick');
+        if (td.getAttribute('data-c') === 'relax' && td.textContent.indexOf('적용 안 함') > -1) td.classList.add('off');
+      });
+    });
+
+    if (inScope) {
+      var eqV = t.eq[state.time] + (relaxed ? 2 : 0);
+      var peakV = t.peak ? t.peak[state.time] + (relaxed ? 2 : 0) : null;
+      var otherTime = state.time === 'day' ? 'night' : 'day';
+      var otherEq = t.eq[otherTime] + (relaxed ? 2 : 0);
+
+      chip.textContent = '법정 층간소음 해당';
+      chip.className = 'fn-status ok';
+
+      verdictLine.innerHTML = '<b>' + t.name + '</b>은 법정 층간소음에 포함돼요. ' + TIME_LABEL[state.time] + ' 기준은 <b>' + t.metric + '</b> <em>' + eqV + ' dB</em>' +
+        (relaxed ? ' (일반 ' + t.eq[state.time] + ' dB + 2 dB 완화)' : '') + '이에요.' +
+        (peakV !== null ? ' 최고소음도 기준은 <b>' + peakV + ' dB</b>예요.' : '');
+
+      c1Label.textContent = TIME_LABEL[state.time].replace(' 06~22시', '').replace(' 22~06시', '') + ' · ' + t.metric;
+      c1Value.textContent = eqV + ' dB';
+      c1Sub.textContent = t.name + (relaxed ? ' · +2 dB 완화' : ' · 일반 기준');
+
+      if (peakV !== null) {
+        c2Label.textContent = '최고소음도 기준';
+        c2Value.textContent = peakV + ' dB';
+        c2Sub.textContent = '1시간에 3회 이상 넘으면 초과' + (relaxed ? ' · +2 dB 완화' : '');
+      } else {
+        c2Label.textContent = '최고소음도 기준';
+        c2Value.textContent = '해당 없음';
+        c2Sub.textContent = '5분 등가소음도로만 평가';
+      }
+
+      c3Label.textContent = '2 dB 완화';
+      if (relaxed) {
+        c3Value.textContent = '적용';
+        c3Sub.textContent = '2005. 6. 30. 이전 사업승인 · 직접충격';
+      } else {
+        c3Value.textContent = '미적용';
+        c3Sub.textContent = state.type === 'air' ? '완화는 직접충격소음에만' : '2005. 6. 30. 이후 사업승인 기준';
+      }
+
+      var eqLight = '직접충격소음 · ' + t.metric + ' ' + eqV + ' dB (' + TIME_LABEL[state.time] + (relaxed ? ', 일반 ' + t.eq[state.time] + ' dB + 2 dB 완화' : '') + ')';
+      lines.push('적용 기준 = ' + eqLight);
+      if (peakV !== null) {
+        lines.push('최고소음도 = ' + peakV + ' dB' + (relaxed ? ' (일반 ' + t.peak[state.time] + ' dB + 2 dB 완화)' : '') + ' · 1시간에 3회 이상 넘으면 초과');
+      } else {
+        lines.push('최고소음도 기준 = 없음 · 공기전달소음은 5분 등가소음도로 평가');
+      }
+      lines.push('2 dB 완화 = ' + (relaxed ? '적용 (규칙 별표 비고 제2호)' : (t.relax ? '미적용 (2005. 6. 30. 이후 사업승인 또는 건축허가 유형 확인 필요)' : '공기전달소음에는 미적용')));
+      lines.push('다른 시간대 = ' + TIME_LABEL[otherTime] + ' ' + otherEq + ' dB' + (t.peak ? ' · 최고 ' + (t.peak[otherTime] + (relaxed ? 2 : 0)) + ' dB' : ''));
+      breakdown.innerHTML = lines.join('<br>');
+
+      /* table highlight */
+      if (state.type === 'impact') {
+        rows.eq.classList.add('now');
+        rows.peak.classList.add('now');
+        var col = relaxed ? 'relax' : state.time;
+        $all('.fn-tb tr[data-row="impact-eq"] td[data-c="' + col + '"]').forEach(function (td) { td.classList.add('pick'); });
+        $all('.fn-tb tr[data-row="impact-peak"] td[data-c="' + col + '"]').forEach(function (td) { td.classList.add('pick'); });
+      } else {
+        rows.air.classList.add('now');
+        $all('.fn-tb tr[data-row="air"] td[data-c="' + state.time + '"]').forEach(function (td) { td.classList.add('pick'); });
+      }
+
+      /* dynamic notes */
+      if (relaxed) {
+        notes.push('<b>2 dB 완화가 적용됐어요</b> 2005년 6월 30일 이전 「주택법」 제15조 사업승인(또는 「건축법」 제11조 건축허가) 공동주택의 직접충격소음 기준은 주간 등가 41 dB·최고 59 dB, 야간 등가 36 dB·최고 54 dB예요. 완화는 직접충격소음에만 해당해요.');
+      }
+      if (state.type === 'air' && state.era === 'before') {
+        notes.push('<b>공기전달소음에는 2 dB 완화가 적용되지 않아요</b> 2 dB 완화는 직접충격소음에만 해당해요. 공기전달소음은 주간 45 dB·야간 40 dB(5분 등가소음도) 기준 그대로예요.');
+      }
+      if (state.type === 'impact' && state.era === 'after') {
+        notes.push('<b>준공연도만 보고 단정하지 마세요</b> 「건축법」 제11조에 따라 건축허가를 받은 공동주택도 2 dB 완화 대상이에요. 사업승인·건축허가 유형을 확인하세요.');
+      }
+      notes.push('<b>수치를 넘었다고 자동 처벌은 아니에요</b> 수치를 넘었다고 자동으로 처벌되지는 않아요. 정해진 방법에 따른 측정과 구체적인 사실관계 확인이 필요해요.');
+    } else if (t.scope === 'excluded') {
+      chip.textContent = '법정 층간소음 제외';
+      chip.className = 'fn-status out';
+      verdictLine.innerHTML = '<b>급·배수 소음</b>은 욕실·화장실·다용도실 등에서 물이 공급·배수될 때 나는 소리로, 「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조 단서에 따라 <em>법정 층간소음 범위에서 제외</em>돼요.';
+
+      c1Label.textContent = '법정 층간소음'; c1Value.textContent = '범위 제외'; c1Sub.textContent = '규칙 제2조 단서 · 급수·배수 소음';
+      c2Label.textContent = '화장실의 직접충격'; c2Value.textContent = '따로 판단'; c2Sub.textContent = '뛰거나 걷는 소리 · 물건 떨어뜨림';
+      c3Label.textContent = '설비 이상 의심 시'; c3Value.textContent = '점검 요청'; c3Sub.textContent = '배관 진동 · 누수 · 설비 이상';
+      breakdown.innerHTML = '제외 근거 = 규칙 제2조 단서 (욕실·화장실·다용도실 등 급수·배수로 생기는 소음)<br>' +
+        '직접충격 해당 시 = 직접충격소음 1분 등가 주간 39 dB·야간 34 dB, 최고 주간 57 dB·야간 52 dB<br>' +
+        '설비 문제 = 법정 범위에서 빠져도 설비 결함·시설 관리 문제가 없는 건 아니에요';
+
+      notes.push('<b>화장실에서 났다고 모두 제외되는 건 아니에요</b> 사람이 뛰거나 걷는 소리, 물건을 떨어뜨리는 소리처럼 직접충격으로 생긴 소음은 발생 원인에 따라 따로 판단해요. 이 경우 위 1단계에서 소음 유형을 ‘직접충격소음’으로 골라 기준을 확인하세요.');
+      notes.push('<b>설비 결함이 의심되면 관리사무소에 점검을 요청하세요</b> 법정 범위에서 빠진다고 배관 진동이나 누수, 설비 이상까지 없는 건 아니에요.');
+      notes.push('<b>시간대·완화 기준은 적용되지 않아요</b> 2단계·3단계 기준은 법정 층간소음(직접충격·공기전달)에만 적용돼요.');
+    } else {
+      chip.textContent = '규칙 적용 대상 아님';
+      chip.className = 'fn-status out';
+      verdictLine.innerHTML = '<b>승강기·주차장 등 공용설비·외부 소음</b>은 규칙 제2조가 정한 <em>직접충격소음·공기전달소음</em> 범위에 해당하지 않아요. 층간소음 규칙의 dB 기준은 적용되지 않아요.';
+
+      c1Label.textContent = '법정 층간소음'; c1Value.textContent = '범위 밖'; c1Sub.textContent = '규칙 제2조 · 직접충격·공기전달 2종만';
+      c2Label.textContent = '적용 기준'; c2Value.textContent = '규칙 기준 아님'; c2Sub.textContent = '공용설비·외부 소음은 별도 절차';
+      c3Label.textContent = '대응'; c3Value.textContent = '설비 점검 요청'; c3Sub.textContent = '소음 피해는 사안에 따라 환경분쟁조정 검토';
+      breakdown.innerHTML = '규칙 범위 = 직접충격소음(뛰거나 걷는 소리 등) · 공기전달소음(TV·음향기기 등)<br>' +
+        '공용설비 점검 = 승강기·주차장·설비 소음은 관리주체(관리사무소)에 점검을 요청하세요<br>' +
+        '분쟁조정 = 소음으로 인한 환경 피해가 있다면 사안에 따라 환경분쟁조정 절차를 검토할 수 있어요';
+
+      notes.push('<b>공용설비·외부 소음은 관리주체에 점검 요청</b> 층간소음 규칙의 직접충격·공기전달소음 범위에 해당하지 않으니, 관리주체(관리사무소)에 설비 점검을 요청하세요.');
+      notes.push('<b>소음 피해 분쟁은 환경분쟁조정 검토</b> 소음으로 인한 환경 피해 분쟁은 사안에 따라 환경분쟁조정 절차를 검토할 수 있어요. 모든 소음 민원이 자동으로 조정 대상이 되는 건 아니니 신청 전에 관할과 요건을 확인하세요.');
+    }
+
+    if (state.building === 'nonapartment') {
+      if (inScope) {
+        notes.push('<b>표시한 dB 기준은 공동주택 기준이에요</b> 「공동주택 층간소음의 범위와 기준에 관한 규칙」은 공동주택에 적용되는 기준이에요. 비공동주택은 건물 유형과 신청 요건을 센터 상담에서 확인하세요.');
+      }
+      notes.push('<b>비공동주택(원룸·오피스텔·다세대) · 2026년 전국 확대</b> 2026년에는 이웃사이서비스가 원룸·오피스텔 등 비공동주택으로 전국 확대됐어요. 다만 현장진단 대상은 다가구주택과 주거용 오피스텔 입주자라서, 모든 원룸·오피스텔이 자동으로 같은 대상이 되는 건 아니에요. 신청 전에 건물 유형과 요건을 센터에 확인하세요.');
+    }
+
+    var call = $('[data-role="callout"]');
+    if (notes.length) {
+      call.innerHTML = notes.map(function (txt) { return '<div class="callout-row">' + txt + '</div>'; }).join('');
+      call.hidden = false;
+    } else {
+      call.hidden = true;
+      call.innerHTML = '';
+    }
+
+    /* route starting-point marker */
+    var startStep = state.building === 'nonapartment' ? 2 : 1;
+    $all('.fn-rstep').forEach(function (el) {
+      el.classList.toggle('step-cur', parseInt(el.getAttribute('data-step'), 10) === startStep);
+    });
+
+    window.__fnResult = {
+      type: state.type, time: state.time, era: state.era, building: state.building,
+      scope: t.scope, relaxed: relaxed,
+      eq: inScope ? t.eq[state.time] + (relaxed ? 2 : 0) : null,
+      peak: inScope && t.peak ? t.peak[state.time] + (relaxed ? 2 : 0) : null,
+      metric: inScope ? t.metric : null
+    };
+
+    setTimeout(notifyHeight, 0);
+  }
+
+  function notifyHeight() {
+    if (typeof window.__fnSendHeight === 'function') {
+      try { window.__fnSendHeight(); } catch (e) {}
+    }
+  }
+
+  /* ---------- controls ---------- */
+  typeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { state.type = b.getAttribute('data-type'); render(); });
+  });
+  timeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { state.time = b.getAttribute('data-time'); render(); });
+  });
+  eraBtns.forEach(function (b) {
+    b.addEventListener('click', function () { state.era = b.getAttribute('data-era'); render(); });
+  });
+  buildingBtns.forEach(function (b) {
+    b.addEventListener('click', function () { state.building = b.getAttribute('data-building'); render(); });
+  });
+
+  /* ---------- clipboard ---------- */
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try {
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) {
+        document.body.removeChild(ta);
+        reject(e);
+      }
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  var toastTimer = null;
+  function toast(msg, err) {
+    var el = $('[data-role="toast"]');
+    el.textContent = msg;
+    el.className = 'fn-toast' + (err ? ' err' : '');
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; notifyHeight(); }, 2600);
+    notifyHeight();
+  }
+
+  /* ---------- text outputs ---------- */
+  function summaryText() {
+    var t = TYPES[state.type];
+    var r = window.__fnResult || {};
+    var lines = ['[층간소음 기준 판정 결과]'];
+    lines.push('· 소음 유형: ' + t.name);
+    lines.push('· 시간대: ' + TIME_LABEL[state.time]);
+    lines.push('· 건물 승인 시기: ' + ERA_LABEL[state.era]);
+    lines.push('· 건물 유형: ' + BUILDING_LABEL[state.building]);
+    if (r.scope === 'in') {
+      lines.push('· 판정: 법정 층간소음 해당');
+      lines.push('· 적용 기준: ' + t.name + ' · ' + t.metric + ' ' + r.eq + ' dB (' + TIME_LABEL[state.time] + (r.relaxed ? ', 일반 ' + t.eq[state.time] + ' dB + 2 dB 완화' : '') + ')');
+      lines.push('· 최고소음도 기준: ' + (r.peak !== null ? r.peak + ' dB (1시간에 3회 이상 넘으면 초과)' : '해당 없음 (5분 등가소음도로 평가)'));
+      lines.push('· 2 dB 완화: ' + (r.relaxed ? '적용 (2005-06-30 이전 사업승인·건축허가, 직접충격소음)' : (state.type === 'air' ? '미적용 (완화는 직접충격소음에만)' : '미적용')));
+    } else if (r.scope === 'excluded') {
+      lines.push('· 판정: 법정 층간소음 제외 (규칙 제2조 단서 · 욕실·화장실·다용도실 급수·배수 소음)');
+      lines.push('· 참고: 화장실에서 난 뛰거나 걷는 소리·물건 떨어뜨리는 소리는 직접충격으로 따로 판단');
+      lines.push('· 참고: 배관 진동·누수·설비 이상이 의심되면 관리사무소에 점검 요청');
+    } else {
+      lines.push('· 판정: 층간소음 규칙 적용 대상 아님 (직접충격·공기전달소음 범위 밖)');
+      lines.push('· 참고: 승강기·주차장 등 공용설비는 관리주체에 점검 요청, 소음 피해는 사안에 따라 환경분쟁조정 검토');
+    }
+    lines.push('· 대응 경로: 1단계 관리사무소 → 2단계 층간소음관리위원회·이웃사이센터(1661-2642) → 3단계 분쟁조정위원회');
+    lines.push('· 확인: 최고소음도 1시간 3회 규정은 최고소음도에만 적용 · +2 dB 완화는 직접충격소음에만 · 비공동주택 현장진단은 다가구주택·주거용 오피스텔');
+    lines.push('기준: 「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조·제3조·별표 (기준일 2026-12-24)');
+    lines.push('※ 참고용 판정입니다. 실제 측정·처분·조정은 공식 기관의 확인이 필요합니다.');
+    lines.push('출처: 홈리빙랩 층간소음 기준 판정 계산기 ' + EMBED_URL);
+    return lines.join('\n');
+  }
+
+  function recordText() {
+    var t = TYPES[state.type];
+    var lines = ['[층간소음 기록 메모]', ''];
+    lines.push('- 발생 날짜·시간: ');
+    lines.push('- 지속 시간(분): ');
+    lines.push('- 소리 유형: ' + t.name + ' (' + (t.scope === 'in' ? t.metric + ' 기준 해당' : t.scope === 'excluded' ? '급·배수 소음 — 제외 대상' : '공용설비·외부 소음 — 규칙 범위 밖') + ')');
+    lines.push('- 들린 상황·정도: ');
+    lines.push('- 같은 소리 반복 여부·횟수: ');
+    lines.push('- 관리사무소 접수 일자·담당: ');
+    lines.push('- 관리사무소 답변 내용: ');
+    lines.push('- 층간소음관리위원회·이웃사이센터 상담·접수: ');
+    lines.push('');
+    lines.push('※ 날짜와 시간, 지속 시간, 소리 유형을 매번 같은 형식으로 기록하세요.');
+    lines.push('※ 상대 세대를 직접 찾아가 항의하거나 보복 소음을 내지 말고, 관리사무소와 공식 상담기관을 통해 전달하세요.');
+    return lines.join('\n');
+  }
+
+  function embedCode() {
+    return '<iframe src="' + EMBED_URL + '" style="width:100%;border:0 !important;overflow:hidden;min-height:2700px" scrolling="no" loading="lazy" title="층간소음 기준 판정 계산기"></iframe>\n' +
+      '<p style="font-size:11px;color:#7f8ea4;text-align:right;margin:6px 2px 0">계산기 출처: <a href="' + BLOG_URL + '" target="_blank" rel="noopener">홈리빙랩 층간소음 기준 판정 계산기</a></p>';
+  }
+
+  /* ---------- actions ---------- */
+  $all('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var act = b.getAttribute('data-act');
+      if (act === 'copy') {
+        copyText(summaryText()).then(function () {
+          toast('판정 결과를 복사했어요. 카톡·메모에 붙여 넣으세요.');
+        }).catch(function () {
+          toast('복사가 막혔어요. 브라우저가 클립보드를 막은 경우 직접 선택해 복사해 주세요.', true);
+        });
+      } else if (act === 'record') {
+        copyText(recordText()).then(function () {
+          toast('소음 기록 템플릿을 복사했어요. 메모에 붙여 넣고 날짜·시간부터 채워 보세요.');
+        }).catch(function () {
+          toast('복사가 막혔어요. 잠시 뒤 다시 시도해 주세요.', true);
+        });
+      } else if (act === 'embed') {
+        var box = document.querySelector('.fn-embed');
+        var code = box.querySelector('[data-role="embedCode"]');
+        code.value = embedCode();
+        box.hidden = !box.hidden;
+        notifyHeight();
+        if (!box.hidden) {
+          try { code.focus(); code.select(); } catch (e) {}
+          copyText(embedCode()).then(function () { toast('퍼가기 코드를 복사했어요.'); }).catch(function () {});
+        }
+      }
+    });
+  });
+
+  render();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__fnSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>

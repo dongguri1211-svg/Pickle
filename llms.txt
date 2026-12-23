@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 12종(한국어 6종·영어 6종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 6 Korean and 6 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds and weighted blanket weights.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 13종(한국어 7종·영어 6종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 7 Korean and 6 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds and weighted blanket weights.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -9,7 +9,7 @@
 
 수치·세부 기준은 각 위젯·해설 글과 공식 출처 원문을 기준으로 확인하세요. `changes.json`은 본문 수치를 복제하지 않은 경량 유효성 인덱스이며, 항목별 `status`(confirmed / projected / ongoing / pending / sunset), `effective_date`, `last_verified`, `next_review_date`, `primary_source_url`을 담고 있습니다.
 
-## 한국어 위젯 (홈리빙랩 · 6종)
+## 한국어 위젯 (홈리빙랩 · 7종)
 
 ### 탄소중립포인트 에너지 감축률·예상 인센티브 계산기
 - 계산기: https://dongguri1211-svg.github.io/Pickle/carbon-point-calc/
@@ -58,6 +58,14 @@
 - 상태: confirmed · effective 2026-07-01 · 다음 검토 2027-01-01 · 기준일 2026-12-22
 - 상세 해설 글: [서울에서 경기로 이사하면 7,000원? 2027년에도 확인할 우편물 주거이전 서비스 비용과 16개 권역](https://homelivinglab26.tistory.com/49)
 - 공식 출처: http://service.epost.go.kr/front.RetrieveAddressMoveInfo.postal
+
+### 층간소음 기준 판정 계산기 · 주간 39·야간 34dB · 급배수 소리 제외
+- 계산기: https://dongguri1211-svg.github.io/Pickle/floor-noise-check-2026/
+- 기능: 소음 유형(직접충격·공기전달·급배수·외부설비), 시간대(주간 06~22시·야간 22~06시), 건물 승인 시기(2005-06-30 이전 +2dB 완화), 건물 유형(공동주택·비공동주택)을 고르면 법정 층간소음 해당 여부와 적용 dB 기준(직접충격 1분 등가 주간 39·야간 34dB, 최고 주간 57·야간 52dB, 공기전달 5분 등가 주간 45·야간 40dB), 3단계 신고·분쟁조정 루트를 보여 줍니다.
+- 공식 근거: 「공동주택 층간소음의 범위와 기준에 관한 규칙」 제2조·제3조·별표(비고 제2호 2dB 완화) · 제5차 소음·진동관리 종합계획(2026~2030) · 층간소음 이웃사이센터·중앙 공동주택관리 분쟁조정위원회 안내
+- 상태: ongoing · 다음 검토 2027-01-01 · 기준일 2026-12-24
+- 상세 해설 글: _46호 발행 후 확정 URL로 역연결 예정(현재는 홈리빙랩 루트 임시 연결)_ https://homelivinglab26.tistory.com/
+- 공식 출처: https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&lsId=012079
 
 ## English widgets (Rest & Posture Lab · 6 tools)
 
