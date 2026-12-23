@@ -646,7 +646,7 @@
         <h4>층간소음관리위원회 또는 이웃사이센터 <span class="curmark">추천 출발점</span></h4>
         <ul>
           <li>단지에 <b>층간소음관리위원회</b>가 있다면 중재를 요청할 수 있어요. 운영 여부와 접수 방법은 관리사무소에 물어보세요.</li>
-          <li>전문 상담과 현장진단이 필요하면 <b>층간소음 이웃사이센터</b>를 이용하세요. <span class="fn-phone">1661-2642</span><br>전화상담 평일 09:00~18:00 · 점심시간 12:00~13:00</li>
+          <li>전문 상담과 현장진단이 필요하면 <b>층간소음 이웃사이센터</b>를 이용하세요.<br><span class="fn-phone">1661-2642</span> 전화상담 평일 09:00~18:00 · 점심시간 12:00~13:00</li>
           <li>기본 업무는 <b>전화상담 → 방문상담 → 소음측정</b> 순서예요. 공동주택은 관리주체가 먼저 상담하는 절차가 있고, 갈등이 계속되면 현장진단과 측정을 검토해요.</li>
           <li>소음측정은 방문상담 이후에도 갈등이 이어질 때 <b>수음세대가 신청</b>해요.</li>
         </ul>
@@ -840,7 +840,7 @@
         c3Sub.textContent = state.type === 'air' ? '완화는 직접충격소음에만' : '2005. 6. 30. 이후 사업승인 기준';
       }
 
-      var eqLight = '직접충격소음 · ' + t.metric + ' ' + eqV + ' dB (' + TIME_LABEL[state.time] + (relaxed ? ', 일반 ' + t.eq[state.time] + ' dB + 2 dB 완화' : '') + ')';
+      var eqLight = t.name + ' · ' + t.metric + ' ' + eqV + ' dB (' + TIME_LABEL[state.time] + (relaxed ? ', 일반 ' + t.eq[state.time] + ' dB + 2 dB 완화' : '') + ')';
       lines.push('적용 기준 = ' + eqLight);
       if (peakV !== null) {
         lines.push('최고소음도 = ' + peakV + ' dB' + (relaxed ? ' (일반 ' + t.peak[state.time] + ' dB + 2 dB 완화)' : '') + ' · 1시간에 3회 이상 넘으면 초과');
@@ -886,7 +886,7 @@
         '직접충격 해당 시 = 직접충격소음 1분 등가 주간 39 dB·야간 34 dB, 최고 주간 57 dB·야간 52 dB<br>' +
         '설비 문제 = 법정 범위에서 빠져도 설비 결함·시설 관리 문제가 없는 건 아니에요';
 
-      notes.push('<b>화장실에서 났다고 모두 제외되는 건 아니에요</b> 사람이 뛰거나 걷는 소리, 물건을 떨어뜨리는 소리처럼 직접충격으로 생긴 소음은 발생 원인에 따라 따로 판단해요. 이 경우 위 1단계에서 소음 유형을 ‘직접충격소음’으로 골라 기준을 확인하세요.');
+      notes.push('<b>화장실에서 났다고 모두 제외되는 건 아니에요</b> 사람이 뛰거나 걷는 소리, 물건을 떨어뜨리는 소리처럼 직접충격으로 생긴 소음은 발생 원인에 따라 따로 판단해요. 이 경우 위 ‘소음 유형’에서 ‘직접충격소음’을 골라 기준을 확인하세요.');
       notes.push('<b>설비 결함이 의심되면 관리사무소에 점검을 요청하세요</b> 법정 범위에서 빠진다고 배관 진동이나 누수, 설비 이상까지 없는 건 아니에요.');
       notes.push('<b>시간대·완화 기준은 적용되지 않아요</b> 2단계·3단계 기준은 법정 층간소음(직접충격·공기전달)에만 적용돼요.');
     } else {
@@ -1044,7 +1044,7 @@
   }
 
   function embedCode() {
-    return '<iframe src="' + EMBED_URL + '" style="width:100%;border:0 !important;overflow:hidden;min-height:2700px" scrolling="no" loading="lazy" title="층간소음 기준 판정 계산기"></iframe>\n' +
+    return '<iframe src="' + EMBED_URL + '" style="width:100%;border:0 !important;overflow:hidden;min-height:3000px" scrolling="no" loading="lazy" title="층간소음 기준 판정 계산기"></iframe>\n' +
       '<p style="font-size:11px;color:#7f8ea4;text-align:right;margin:6px 2px 0">계산기 출처: <a href="' + BLOG_URL + '" target="_blank" rel="noopener">홈리빙랩 층간소음 기준 판정 계산기</a></p>';
   }
 
