@@ -1095,7 +1095,7 @@
     q('vNum').textContent = R.mm;
     q('vCap').textContent = 'starting thickness';
     q('gmark').style.left = (12.5 + idx * 25) + '%';
-    q('vFoot').innerHTML = 'Start with a <b>' + R.in + '</b> (' + R.mm + ') mat — ' + W.cons.toLowerCase() + ', with a beveled edge. Closed-cell polyurethane is one possible construction, but the material name alone doesn\'t guarantee quality: check firmness, recovery, surface grip and the manufacturer\'s construction details.';
+    q('vFoot').innerHTML = 'Starting thickness <b>' + R.in + '</b> (' + R.mm + ') — ' + W.cons.toLowerCase() + ', with a ' + edgeBig.toLowerCase() + '. Closed-cell polyurethane is one possible construction, but the material name alone doesn\'t guarantee quality: check firmness, recovery, surface grip and the manufacturer\'s construction details.';
 
     /* ---------- table rows ---------- */
     var edgeRow = idx >= 2 ? 'Beveled edge · flat underside' : 'Low profile · no curled edges';
