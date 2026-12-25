@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>hll47 mobile height test</title></head>
+<body>
+<iframe id="f" src="high-efficiency-appliance-2027/" style="width:360px;height:1200px;border:1px solid #ccc"></iframe>
+<iframe id="g" src="high-efficiency-appliance-2027/" style="width:390px;height:1200px;border:1px solid #ccc"></iframe>
+<pre id="out"></pre>
+<script>
+window.addEventListener('message', function(e){
+  if(e.data && e.data.type==='calc-widget-resize'){ document.getElementById('out').textContent += e.data.height+' '; }
+});
+setTimeout(function(){
+  var o=document.getElementById('out');
+  try {
+    o.textContent += '\nA360='+document.getElementById('f').contentDocument.documentElement.scrollHeight+' B390='+document.getElementById('g').contentDocument.documentElement.scrollHeight;
+  } catch(err) { o.textContent += ' err:'+err; }
+},3500);
+</script>
+</body></html>
