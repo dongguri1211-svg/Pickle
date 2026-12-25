@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T18:45:00+09:00",
+  "updated_at": "2026-12-25T21:40:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -261,6 +261,24 @@
       ],
       "primary_source_url": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/deep-vein-thrombosis-and-pulmonary-embolism.html",
       "last_verified": "2026-12-24",
+      "next_review_date": null
+    },
+    {
+      "id": "anti-fatigue-mat-thickness-2026",
+      "title": "Anti-Fatigue Mat Thickness & Density Matcher",
+      "channel": "Rest & Posture Lab",
+      "category": "Ergonomics · Standing Desk",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/anti-fatigue-mat-thickness-2026/",
+      "article_url": "https://restposturelab.blogspot.com/2026/12/anti-fatigue-mat-thickness-by-floor-standing-time.html",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "Cham & Redfern (2001), Human Factors 43(3), 381–391 — flooring properties affected discomfort/fatigue in 4-hour standing; no universal thickness recommendation · OSHA assembly workstation guidance (no universal mat thickness requirement; no 'OSHA-approved' consumer mats) · Cornell University Ergonomics Web — Sitting and Standing at Work · Cornell EHS — Extended Standing (16.15 Ergonomics) · CCOHS — Anti-fatigue Mats (thicker/softer not automatically better; trip hazards)",
+      "key_changes": [
+        "Floor type (padded carpet / hardwood, laminate, tile / concrete or basement slab), daily standing time (under 2 / 2–4 / 4–8 / 8+ h), body weight bracket (under 150 / 150–220 / over 220 lb) and footwear (supportive shoes / flat shoes / barefoot) → starting thickness range 3/8\"–1/2\", 1/2\"–3/4\", about 3/4\" or 3/4\"–1\" with construction priority (density, rebound, support) and stability/trip-edge cautions (beveled edge, chair wheels, carpet wobble, 8+ h posture change)",
+        "Shopping heuristic only — not an official ergonomic standard or requirements from Cham & Redfern 2001; copy result, CSV export, embed code with backlink to the guide"
+      ],
+      "primary_source_url": "https://pubmed.ncbi.nlm.nih.gov/11866194/",
+      "last_verified": "2026-12-25",
       "next_review_date": null
     }
   ]

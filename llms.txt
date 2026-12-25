@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 13종(한국어 7종·영어 6종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 7 Korean and 6 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds and weighted blanket weights.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 15종(한국어 7종·영어 8종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 7 Korean and 8 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds, weighted blanket weights and anti-fatigue mat thickness.
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -67,7 +67,7 @@
 - 상세 해설 글: [39dB 넘으면 층간소음일까? 화장실 물소리 제외 기준과 2027년 제도 변화](https://homelivinglab26.tistory.com/50)
 - 공식 출처: https://law.go.kr/LSW/lsInfoP.do?ancYnChk=0&lsId=012079
 
-## English widgets (Rest & Posture Lab · 7 tools)
+## English widgets (Rest & Posture Lab · 8 tools)
 
 ### Monitor Height & Viewing Distance Calculator
 - Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
@@ -124,6 +124,14 @@
 - Status: ongoing · last verified 2026-12-24
 - Full guide: [15–20 vs 20–30 mmHg: Compression Socks for Flights and Desk Work](https://restposturelab.blogspot.com/2026/12/compression-socks-flight-desk-sitting-mmHg-sizing.html)
 - Primary source: https://www.cdc.gov/yellow-book/hcp/travel-air-sea/deep-vein-thrombosis-and-pulmonary-embolism.html
+
+### Anti-Fatigue Mat Thickness & Density Matcher
+- Calculator: https://dongguri1211-svg.github.io/Pickle/anti-fatigue-mat-thickness-2026/
+- What it does: pick floor type (padded carpet / hardwood, laminate, tile / concrete or basement slab), daily standing time (under 2 / 2–4 / 4–8 / 8+ h), body weight bracket (under 150 / 150–220 / over 220 lb) and footwear (supportive shoes / flat shoes / barefoot) to get a starting anti-fatigue mat thickness range (3/8"–1/2", 1/2"–3/4", about 3/4" or 3/4"–1"), the construction priorities that matter more than thickness (density, rebound, support), and the stability and trip-edge checks to make first (beveled edge, chair wheels, carpet wobble, 8+ h posture change) — shopping guidance only.
+- Official basis: Cham & Redfern (2001), Human Factors 43(3), 381–391 (no universal thickness recommendation) · OSHA assembly workstation guidance (no universal mat thickness requirement) · Cornell University Ergonomics Web — Sitting and Standing at Work · Cornell EHS — Extended Standing (16.15 Ergonomics) · CCOHS — Anti-fatigue Mats
+- Status: ongoing · last verified 2026-12-25
+- Full guide: [1/2" vs. 3/4" vs. 1" Anti-Fatigue Mats: The Right Thickness for Your Floor](https://restposturelab.blogspot.com/2026/12/anti-fatigue-mat-thickness-by-floor-standing-time.html)
+- Primary source: https://pubmed.ncbi.nlm.nih.gov/11866194/
 
 ## 공통 안내 (Notes)
 
