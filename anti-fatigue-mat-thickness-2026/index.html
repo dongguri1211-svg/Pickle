@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Fatigue Mat Thickness &amp; Density Matcher</title>
+<meta name="description" content="Pick your floor type, daily standing time, body weight and footwear to get a starting anti-fatigue mat thickness range (3/8&quot;–1&quot;), density and rebound priorities, and stability checks — a shopping heuristic, not an official standard.">
+<link rel="canonical" href="https://dongguri1211-svg.github.io/Pickle/anti-fatigue-mat-thickness-2026/">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1b2c37;
+    -webkit-text-size-adjust: 100%;
+  }
+  [hidden] { display: none !important; }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dbe4ea;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 42, 60, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(143, 192, 212, 0.16);
+    border: 1px solid rgba(143, 192, 212, 0.48);
+    color: #9fd0e2;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; overflow-wrap: anywhere; }
+  .og-bar a { flex: 0 0 auto; color: #9fd0e2; text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #0b2033 0%, #14344e 62%, #1d4a68 100%);
+    color: #ffffff;
+    padding: 22px 22px 18px;
+  }
+  .hero .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8fc0d4;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .hero .subtitle {
+    margin: 0 0 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e3f0f7;
+    line-height: 1.4;
+  }
+  .hero p.desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9dcea;
+    max-width: 680px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .badges span {
+    font-size: 10.5px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #d8e9f2;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+    overflow-wrap: anywhere;
+  }
+  .badges .warn-badge {
+    background: rgba(204, 108, 52, 0.34);
+    border-color: rgba(255, 186, 138, 0.62);
+    color: #ffe1cc;
+    font-weight: 700;
+  }
+
+  /* ---------- body ---------- */
+  .inner { padding: 16px 18px 20px; }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 15px;
+    border: 1px solid #e2eaef;
+    background: #f8fbfc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .field { min-width: 0; }
+  .field.span2 { grid-column: 1 / -1; }
+  .field .lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .lblrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .lblrow .lbl { margin-bottom: 0; }
+  .hrow { display: flex; align-items: center; gap: 5px; }
+  .hrow input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #10344a;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .hrow input::-webkit-outer-spin-button,
+  .hrow input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hrow .unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #7a8d99; white-space: nowrap; }
+  .hrow input:focus { border-color: #3d7f9b; box-shadow: 0 0 0 3px rgba(61,127,155,0.14); }
+  input[type="range"] {
+    width: 100%;
+    display: block;
+    margin: 9px 0 2px;
+    accent-color: #2f6f8b;
+    cursor: pointer;
+  }
+  .rscale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #8a9ba5;
+    padding: 0 2px;
+  }
+  .nrow { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .nrow .hrow { flex: 0 0 112px; }
+  .nrow input[type="range"] { flex: 1 1 auto; margin: 0; }
+  .field .hint { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: #7f919c; }
+  .field .hint b { color: #4d6b7c; }
+  .field .hint.warnhint { color: #a9662f; }
+  .field .hint.warnhint b { color: #8d3118; }
+
+  .topt-list { display: flex; flex-direction: column; gap: 6px; }
+  .topt-list.cols2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .topt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .topt:hover { border-color: #7fa9bd; }
+  .topt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .topt-body { flex: 1 1 auto; min-width: 0; }
+  .topt-body b { display: block; font-size: 12px; line-height: 1.3; color: #1c4358; font-weight: 700; }
+  .topt-body small { display: block; font-size: 10.5px; line-height: 1.4; color: #7f919c; margin-top: 2px; }
+  .topt-dot { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid #b9cad4; background: #ffffff; }
+  .topt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .topt.on .topt-dot { border-color: #14344e; background: #14344e; box-shadow: inset 0 0 0 3px #ffffff; }
+  .topt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  /* ---------- checklists ---------- */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .chkopt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #d7e2e8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .chkopt:hover { border-color: #7fa9bd; }
+  .chkopt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .chkbox {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    border: 2px solid #b9cad4;
+    border-radius: 5px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chkopt input:checked + .chkbox { background: #14344e; border-color: #14344e; }
+  .chkopt input:checked + .chkbox::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    border-left: 2.2px solid #ffffff;
+    border-bottom: 2.2px solid #ffffff;
+    transform: rotate(-45deg) translate(0.5px, -1px);
+  }
+  .chktext { font-size: 11.5px; line-height: 1.3; font-weight: 600; color: #1c4358; overflow-wrap: anywhere; }
+  .chkopt.on { border-color: #14344e; background: #f2f7fa; box-shadow: inset 0 0 0 1px #14344e; }
+  .chkopt.warn.on { border-color: #c0563a; background: #fbece6; box-shadow: inset 0 0 0 1px #c0563a; }
+  .chkopt.warn.on .chkbox { background: #c0563a; border-color: #c0563a; }
+  .chkopt.warn.on .chktext { color: #8d3118; }
+  .chkopt:focus-within { outline: 2px solid rgba(61,127,155,0.45); outline-offset: 1px; }
+
+  /* ---------- alerts ---------- */
+  .alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .field > .alert:first-child { margin-top: 0; }
+  .alert svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; }
+  .alert > div { min-width: 0; }
+  .alert b.a-title { display: block; font-size: 13px; line-height: 1.35; letter-spacing: 0.01em; }
+  .alert p { margin: 3px 0 0; }
+  .alert ul { margin: 4px 0 0; padding-left: 17px; }
+  .alert li { margin: 1px 0; }
+  .alert + .alert { margin-top: 7px; }
+  .alert.danger {
+    background: #fbece6;
+    border-color: #e8b7a6;
+    border-left: 4px solid #c0563a;
+    color: #7a2e17;
+  }
+  .alert.danger b.a-title { color: #9c3417; }
+  .alert.danger svg { color: #c0563a; }
+  .alert.amber {
+    background: #fdf5ee;
+    border-color: #efd8c4;
+    border-left: 4px solid #b9854f;
+    color: #6f4c30;
+  }
+  .alert.amber b.a-title { color: #7a4a2d; }
+  .alert.amber svg { color: #c25f2f; }
+
+  .segs { display: flex; gap: 5px; }
+  .segs button {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #26536e;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 6px 4px;
+    cursor: pointer;
+    white-space: normal;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .segs button:hover { border-color: #7fa9bd; }
+  .segs button.on { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .segs button small { display: block; font-size: 9px; font-weight: 600; opacity: 0.72; line-height: 1.2; margin-top: 1px; }
+  .segs.seg-group button { padding: 7px 5px; font-size: 11.5px; }
+
+  /* ---------- section titles ---------- */
+  .section-title {
+    margin: 16px 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    background: #14344e;
+    color: #ffffff;
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+
+  /* ---------- summary cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .card {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 12px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+    min-width: 0;
+  }
+  .card.good { border-top-color: #2f7d5b; }
+  .card.amber { border-top-color: #b9854f; }
+  .card.bad { border-top-color: #c0563a; }
+  .card.featured { background: #fffdf9; }
+  .card h3 {
+    margin: 0 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    line-height: 1.45;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+    color: #0f3d57;
+    overflow-wrap: anywhere;
+  }
+  .big .u { font-size: 12.5px; font-weight: 600; color: #6d818d; letter-spacing: 0; }
+  .card.good .big { color: #1f5f45; }
+  .card.bad .big { color: #9c4324; }
+  .card .pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .card.good .pill { background: #e6f4ec; color: #1f5f45; }
+  .card.amber .pill { background: #fdf1e6; color: #8a5a2d; }
+  .card.bad .pill { background: #fbece6; color: #9c4324; }
+  .sub { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: #5a6f7c; overflow-wrap: anywhere; }
+  .sub b { color: #22495f; }
+  .sub .f { font-weight: 700; color: #3f6a80; }
+  .cards-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.55; color: #7f919c; }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    border: 1px solid #e2eaef;
+    border-top: 3px solid #2f6f8b;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 14px 15px 13px;
+    box-shadow: 0 2px 7px rgba(16,42,60,0.05);
+  }
+  .verdict.good { border-top-color: #2f7d5b; }
+  .verdict.amber { border-top-color: #b9854f; }
+  .verdict.bad { border-top-color: #c0563a; }
+  .verdict-top { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: flex-start; }
+  .verdict-main { flex: 1 1 250px; min-width: 0; }
+  .verdict-main .k { margin: 0 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #7b8d98; }
+  .vbadge {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.1px;
+    color: #12455f;
+    background: #eef4f7;
+    border-radius: 10px;
+    padding: 5px 11px;
+    overflow-wrap: anywhere;
+  }
+  .verdict.good .vbadge { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vbadge { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vbadge { background: #fbece6; color: #9c4324; }
+  .vpill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef4f7;
+    color: #26536e;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: 3px;
+    max-width: 100%;
+  }
+  .verdict.good .vpill { background: #e6f4ec; color: #1f5f45; }
+  .verdict.amber .vpill { background: #fdf1e6; color: #8a5a2d; }
+  .verdict.bad .vpill { background: #fbece6; color: #9c4324; }
+  .vlevel { flex: 0 0 auto; text-align: right; }
+  .vlevel .big { font-size: 26px; }
+  .vcap { font-size: 10px; color: #8496a0; font-weight: 600; margin-top: 2px; }
+  .gauge { position: relative; margin-top: 12px; padding-top: 2px; }
+  .gauge-track { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #e4edf1; gap: 2px; }
+  .gauge-track .gz { display: block; height: 100%; }
+  .gz.z1 { background: #cfe0e7; }
+  .gz.z2 { background: #74b894; }
+  .gz.z3 { background: #e0bd84; }
+  .gz.z4 { background: #d9a08d; }
+  .gz.rec { box-shadow: inset 0 0 0 2px rgba(8, 21, 42, 0.55); }
+  .gmark {
+    position: absolute;
+    top: -1.5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #14344e;
+    box-shadow: 0 1px 4px rgba(16,42,60,0.32);
+    transform: translateX(-50%);
+    transition: left .2s ease;
+  }
+  .gscale { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 1px; font-size: 10px; color: #8a9ba5; line-height: 1; }
+  .gauge-legend { display: flex; flex-wrap: wrap; gap: 3px 11px; margin-top: 5px; font-size: 10.5px; color: #7f919c; line-height: 1.4; }
+  .gauge-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .gauge-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+  .lg.m { background: #74b894; }
+  .lg.f { background: #e0bd84; }
+  .verdict-foot { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #43565e; }
+
+  /* ---------- table ---------- */
+  .tbl-title {
+    margin: 16px 2px 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.spec th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7b8d98;
+    background: #f4f8fa;
+    border-top: 1px solid #e2eaef;
+    border-bottom: 1px solid #e2eaef;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.spec td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf2f5;
+    line-height: 1.45;
+    vertical-align: top;
+    color: #46595f;
+    overflow-wrap: anywhere;
+  }
+  table.spec td.val { font-weight: 700; color: #12455f; white-space: nowrap; }
+  table.spec td.ref { color: #8496a0; font-size: 11.5px; }
+  table.spec tr:last-child td { border-bottom: 0; }
+
+  /* ---------- checks ---------- */
+  .checks { margin-top: 12px; }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #43565e;
+    padding: 8px 0;
+    border-top: 1px dashed #e3ebef;
+  }
+  .check:first-child { border-top: 0; }
+  .check .tag {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #eaf3f6;
+    color: #2f6f8b;
+    margin-top: 2px;
+  }
+  .check.warn .tag { background: #fdf1e6; color: #a9662f; }
+  .check.warn { color: #7b5a3d; }
+  .check.note .tag { background: #eef4f7; color: #526f7e; }
+  .check.note { color: #526f7e; }
+  .check b { color: #1c4358; }
+  .check.warn b { color: #6a3a1e; }
+  .check > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- cautions ---------- */
+  .caution-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .caution-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #f4f8fa;
+    border: 1px solid #dbe7ed;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3f5764;
+  }
+  .caution-item svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 1px; color: #b9854f; }
+  .caution-item.warn { background: #fdf5ee; border-color: #efd8c4; color: #6f4c30; }
+  .caution-item.warn svg { color: #c25f2f; }
+  .caution-item b { display: block; color: #12455f; }
+  .caution-item.warn b { color: #7a4a2d; }
+  .caution-item span { display: block; font-size: 11.5px; color: #647882; margin-top: 2px; }
+  .caution-item.warn span { color: #7b5a3d; }
+  .caution-item > div { min-width: 0; overflow-wrap: anywhere; }
+
+  .disclaimer {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: #f4f8fa;
+    border-left: 3px solid #2f6f8b;
+    border-radius: 0 9px 9px 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #526f7e;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- sources ---------- */
+  .sources {
+    margin-top: 14px;
+    border: 1px solid #e2eaef;
+    border-radius: 14px;
+    background: #fbfdfe;
+    padding: 11px 13px 9px;
+  }
+  .sources .src-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d818d;
+    margin-bottom: 5px;
+  }
+  .sources ul { list-style: none; margin: 0; padding: 0; }
+  .sources li { font-size: 12px; line-height: 1.5; padding: 5px 0; border-top: 1px dashed #e3ebef; overflow-wrap: anywhere; }
+  .sources li:first-child { border-top: 0; padding-top: 2px; }
+  .sources a { color: #1f5d7c; font-weight: 600; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  /* ---------- actions ---------- */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .actions button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c4358;
+    background: #ffffff;
+    border: 1px solid #d5e1e7;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .actions button:hover { background: #f3f8fa; border-color: #9dbecb; }
+  .actions button.primary { background: #14344e; border-color: #14344e; color: #ffffff; }
+  .actions button.primary:hover { background: #1d4a68; }
+  .actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .toast {
+    font-size: 11.5px;
+    color: #2f6f8b;
+    font-weight: 600;
+    align-self: center;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .toast.on { opacity: 1; }
+
+  .embedbox {
+    margin-top: 10px;
+    border: 1px solid #e2eaef;
+    border-radius: 12px;
+    background: #fbfdfe;
+    padding: 10px;
+  }
+  .embedbox p { margin: 0 0 7px; font-size: 11.5px; line-height: 1.5; color: #6d818d; }
+  .embedbox textarea {
+    width: 100%;
+    height: 84px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #22495f;
+    background: #ffffff;
+    border: 1px solid #d7e2e8;
+    border-radius: 8px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  .note {
+    margin: 14px 2px 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #86959c;
+  }
+  .note b { color: #64757f; }
+
+  @media (max-width: 700px) {
+    .og-bar { padding: 8px 14px; font-size: 10px; }
+    .wrap { border-radius: 16px; border-left: 0; border-right: 0; }
+    .hero { padding: 18px 16px 15px; }
+    .hero h1 { font-size: 20px; }
+    .hero .subtitle { font-size: 12.5px; }
+    .hero p.desc { font-size: 12.5px; }
+    .inner { padding: 13px 13px 17px; }
+    .panel { grid-template-columns: 1fr; gap: 11px; padding: 11px; }
+    .field.span2 { grid-column: auto; }
+    .topt-list.cols2 { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; gap: 8px; }
+    .big { font-size: 21px; }
+    .vlevel .big { font-size: 24px; }
+    .vbadge { font-size: 15px; }
+    table.spec { font-size: 12px; }
+    table.spec td, table.spec th { padding: 7px 6px; }
+    table.spec td.ref { font-size: 10.5px; }
+    table.spec td.val { white-space: normal; }
+    .actions button { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  }
+
+  .big.txt { font-size: 17px; letter-spacing: -0.2px; line-height: 1.25; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Anti-Fatigue Mat Thickness & Density Matcher",
+  "url": "https://dongguri1211-svg.github.io/Pickle/anti-fatigue-mat-thickness-2026/",
+  "description": "Pick floor type, daily standing time, body weight bracket and footwear to get a starting anti-fatigue mat thickness range, construction priorities (density, rebound, support) and stability checks.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isPartOf": { "@type": "WebSite", "name": "Rest & Posture Lab", "url": "https://restposturelab.blogspot.com/" },
+  "publisher": { "@type": "Organization", "name": "Rest & Posture Lab", "url": "https://restposturelab.blogspot.com/" }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="og-bar">
+    <span class="og-tag">Evidence</span>
+    <span class="og-law">Cham &amp; Redfern 2001 · OSHA · Cornell · CCOHS — no universal mat-thickness standard</span>
+    <a href="https://www.ccohs.ca/oshanswers/ergonomics/mats.html" target="_blank" rel="noopener">CCOHS ↗</a>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">Rest &amp; Posture Lab · Anti-fatigue mat matcher</p>
+    <h1>Anti-Fatigue Mat Thickness &amp; Density Matcher</h1>
+    <p class="subtitle">A starting thickness range by floor, standing time, body weight and footwear — plus what to check before you buy</p>
+    <p class="desc">Pick your floor, how long you stand each day, your weight bracket and what you wear at the desk. The matcher returns a shopping starting thickness, the construction priorities that matter more than thickness (density, rebound, support), and the stability and trip-edge checks to make first. These ranges are practical shopping guidance, not official ergonomic standards.</p>
+    <div class="badges">
+      <span>Cham &amp; Redfern 2001 · OSHA · Cornell · CCOHS</span>
+      <span>3/8"–1" starting ranges</span>
+      <span>Density &amp; rebound before thickness</span>
+      <span>Shopping heuristic — not a standard</span>
+    </div>
+  </header>
+
+  <div class="inner">
+    <div class="panel">
+      <div class="field span2">
+        <span class="lbl" id="floor-lbl">1 · Floor type</span>
+        <div class="topt-list" role="radiogroup" aria-labelledby="floor-lbl" data-role="floorList">
+          <label class="topt" data-floor="carpet">
+            <input type="radio" name="floor" value="carpet">
+            <span class="topt-dot" aria-hidden="true"></span>
+            <span class="topt-body"><b>Padded carpet</b><small>Carpet pile or underlay already adds give — low profile and stable support.</small></span>
+          </label>
+          <label class="topt" data-floor="hard">
+            <input type="radio" name="floor" value="hard" checked>
+            <span class="topt-dot" aria-hidden="true"></span>
+            <span class="topt-body"><b>Hardwood, laminate, or tile</b><small>Firm surface — medium-firm cushioning around 3/4" is a reasonable start.</small></span>
+          </label>
+          <label class="topt" data-floor="concrete">
+            <input type="radio" name="floor" value="concrete">
+            <span class="topt-dot" aria-hidden="true"></span>
+            <span class="topt-body"><b>Concrete or basement slab</b><small>Less forgiving — a supportive core rather than unusually soft foam.</small></span>
+          </label>
+        </div>
+        <p class="hint" data-role="floorHint"></p>
+      </div>
+
+      <div class="field span2">
+        <span class="lbl" id="time-lbl">2 · Daily standing time</span>
+        <div class="segs seg-group" data-role="timeSeg" role="group" aria-labelledby="time-lbl">
+          <button type="button" data-time="lt2" aria-pressed="false">Under 2 hours</button>
+          <button type="button" data-time="t24" class="on" aria-pressed="true">2–4 hours</button>
+          <button type="button" data-time="t48" aria-pressed="false">4–8 hours</button>
+          <button type="button" data-time="t8p" aria-pressed="false">8+ hours</button>
+        </div>
+        <p class="hint" data-role="timeHint"></p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="weight-lbl">3 · Body weight</span>
+        <div class="segs seg-group" data-role="weightSeg" role="group" aria-labelledby="weight-lbl">
+          <button type="button" data-weight="w1" aria-pressed="false">Under 150 lb</button>
+          <button type="button" data-weight="w2" class="on" aria-pressed="true">150–220 lb</button>
+          <button type="button" data-weight="w3" aria-pressed="false">Over 220 lb</button>
+        </div>
+        <p class="hint" data-role="weightHint"></p>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="shoes-lbl">4 · Footwear at the desk</span>
+        <div class="segs seg-group" data-role="shoesSeg" role="group" aria-labelledby="shoes-lbl">
+          <button type="button" data-shoes="support" class="on" aria-pressed="true">Supportive shoes</button>
+          <button type="button" data-shoes="flat" aria-pressed="false">Flat shoes</button>
+          <button type="button" data-shoes="bare" aria-pressed="false">Barefoot</button>
+        </div>
+        <p class="hint" data-role="shoesHint"></p>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="num">1</span> Your starting numbers at a glance</div>
+    <div class="cards">
+      <div class="card" data-role="card1">
+        <h3>Starting thickness</h3>
+        <div class="big" data-role="c1Big">–</div>
+        <span class="pill" data-role="c1Pill">–</span>
+        <div class="sub" data-role="c1Sub"></div>
+      </div>
+      <div class="card" data-role="card2">
+        <h3>Construction priority</h3>
+        <div class="big txt" data-role="c2Big">–</div>
+        <span class="pill" data-role="c2Pill">–</span>
+        <div class="sub" data-role="c2Sub"></div>
+      </div>
+      <div class="card featured" data-role="card3">
+        <h3>Stability &amp; edge</h3>
+        <div class="big txt" data-role="c3Big">–</div>
+        <span class="pill" data-role="c3Pill">–</span>
+        <div class="sub" data-role="c3Sub"></div>
+      </div>
+    </div>
+    <p class="cards-note">The starting range below combines your floor type with how long you stand each day. Thickness is only part of the decision: firmness, rebound, floor type and stability matter just as much, and a thicker mat is not automatically more comfortable.</p>
+
+    <div class="section-title"><span class="num">2</span> Recommended starting thickness</div>
+    <div class="verdict" data-role="verdict">
+      <div class="verdict-top">
+        <div class="verdict-main">
+          <p class="k">Starting thickness · shopping heuristic</p>
+          <div><span class="vbadge" data-role="vBadge">–</span><span class="vpill" data-role="vPill">–</span></div>
+          <div class="sub" data-role="vSub"></div>
+        </div>
+        <div class="vlevel">
+          <div class="big" data-role="vNum">–</div>
+          <div class="vcap" data-role="vCap">starting thickness</div>
+        </div>
+      </div>
+
+      <div class="gauge" data-role="gauge" aria-hidden="true">
+        <div class="gauge-track">
+          <span class="gz z1" style="width:25%"></span>
+          <span class="gz z2" style="width:25%"></span>
+          <span class="gz z3" style="width:25%"></span>
+          <span class="gz z4" style="width:25%"></span>
+        </div>
+        <span class="gmark" data-role="gmark" style="left:62.5%"></span>
+      </div>
+      <div class="gscale" aria-hidden="true"><span>3/8"</span><span>1/2"</span><span>3/4"</span><span>1"</span></div>
+      <div class="gauge-legend" aria-hidden="true">
+        <span>3/8"–1/2" · 10–13 mm</span>
+        <span>1/2"–3/4" · 13–19 mm</span>
+        <span>About 3/4" · 19 mm</span>
+        <span>3/4"–1" · 19–25 mm</span>
+      </div>
+      <div class="verdict-foot" data-role="vFoot"></div>
+    </div>
+
+    <div class="tbl-title">Your numbers, line by line</div>
+    <table class="spec">
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Your result</th><th scope="col">Reference</th></tr>
+      </thead>
+      <tbody data-role="rows"></tbody>
+    </table>
+
+    <div class="tbl-title">Why this recommendation</div>
+    <div class="checks" data-role="checks"></div>
+
+    <div class="tbl-title">Buying &amp; stability checklist</div>
+    <div class="checks">
+      <div class="check"><span class="tag">STEP</span><span><b>Look past the advertised thickness.</b> Check whether the manufacturer gives density, firmness, compression, recovery and intended use. Without those details, thickness alone can't tell you much about durability or support.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Do a simple center-compression test.</b> Measure the mat at its center unloaded, stand in the same spot for about ten seconds, measure again, and compare how much it compressed and how quickly it recovers. Measure the center, not the beveled edge. Treat it as an observation, not a certification test.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Check the edge and underside.</b> The mat should stay put, lie flat, and avoid curled or abrupt edges. Beveled edges and a secure, flat underside help cut down on trips and snags.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Test it at your sit-stand desk.</b> Think about whether you can step on and off comfortably and whether your chair wheels can cross the edge without catching.</span></div>
+      <div class="check"><span class="tag">STEP</span><span><b>Test it in what you normally wear.</b> Supportive shoes, flat shoes and bare feet each change how the mat feels. Notice whether the surface feels too soft or uneven, and whether the top surface grips without making movement awkward.</span></div>
+    </div>
+
+    <div class="caution-box">
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.7L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Beveled edge and flat underside — watch for trip edges.</b>
+          <span>A mat over 1 inch leaves a more noticeable edge than a low-profile model. Beveled edges and a secure, flat underside help cut down on trips and snags. Skip curled or abrupt edges, and make sure the mat stays put and lies flat.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Chair wheels and step-on / step-off.</b>
+          <span>At a sit-stand workstation, check whether your chair wheels can cross the edge without catching, and whether you can step on and off comfortably through the day.</span>
+        </div>
+      </div>
+      <div class="caution-item warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"></path><path d="M12 10v4"></path><circle cx="12" cy="16.6" r="0.9" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Carpet: a thicker mat can feel wobbly.</b>
+          <span>On carpet, a thick mat sits on a surface that's already cushioned. Anything over 1 inch can feel unstable, especially when the pile or padding compresses unevenly — a lower-profile mat is usually easier to stand on.</span>
+        </div>
+      </div>
+      <div class="caution-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        <div>
+          <b>8+ hours: change posture, don't rely on the mat.</b>
+          <span>Alternate between sitting and standing, walk briefly, shift your stance, and use a chair or sit-stand stool when it helps. A mat is only one part of a standing-work setup and doesn't replace sitting, walking, or changing posture.</span>
+        </div>
+      </div>
+      <div class="caution-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5"></path><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <div>
+          <b>Extra-soft foam can bottom out.</b>
+          <span>A low-density 1.5-inch foam mat may squash down a lot under a standing user, while a firmer 3/4-inch polyurethane mat holds its shape. A thinner mat can feel more supportive when its construction suits the load better. Don't reach for an unusually soft product just because the floor is hard.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" data-role="disclaimer">Shopping guidance only — not an official ergonomic standard or medical advice. Floor-specific thickness ranges, standing-time examples and body-weight brackets are practical starting points, not regulatory requirements or clinically validated thresholds, and they are not requirements from the Cham and Redfern 2001 study. No universally accepted consumer standard sets a maximum compression for anti-fatigue mats. Product performance varies by construction, floor covering, footwear and individual preference — recheck manufacturer specifications and workplace requirements before purchase.</div>
+
+    <div class="sources">
+      <div class="src-title">Sources &amp; reference standards</div>
+      <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/11866194/" target="_blank" rel="noopener">Cham, R., &amp; Redfern, M. S. (2001). Effect of Flooring on Standing Comfort and Fatigue. Human Factors, 43(3), 381–391 — PubMed record (PMID 11866194) ↗</a></li>
+        <li><a href="https://doi.org/10.1518/001872001775898205" target="_blank" rel="noopener">DOI 10.1518/001872001775898205 — Sage Journals article page ↗</a></li>
+        <li><a href="https://www.osha.gov/etools/electrical-contractors/prefabrication/assembly" target="_blank" rel="noopener">OSHA — Assembly workstation guidance (standing work and anti-fatigue mats) ↗</a></li>
+        <li><a href="https://ergo.human.cornell.edu/CUESitStand.html" target="_blank" rel="noopener">Cornell University Ergonomics Web — Sitting and Standing at Work ↗</a></li>
+        <li><a href="https://sp.ehs.cornell.edu/book/export/html/1471" target="_blank" rel="noopener">Cornell University Environment, Health and Safety — Extended Standing (16.15 Ergonomics) ↗</a></li>
+        <li><a href="https://www.ccohs.ca/oshanswers/ergonomics/mats.html" target="_blank" rel="noopener">Canadian Centre for Occupational Health and Safety — Anti-fatigue Mats ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" data-role="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        Copy Result
+      </button>
+      <button type="button" data-role="csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 9h16M9 4v16"></path></svg>
+        Export CSV
+      </button>
+      <button type="button" data-role="reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 4v4.5h4.5"></path></svg>
+        Reset
+      </button>
+      <button type="button" data-role="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+      <span class="toast" data-role="toast"></span>
+    </div>
+
+    <div class="embedbox" data-role="embedbox" hidden>
+      <p>Paste this where the tool should appear. It keeps the correct height as you change the options, and the credit line points back to the original guide.</p>
+      <textarea data-role="embedcode" readonly aria-label="Embed code"></textarea>
+    </div>
+
+    <p class="note"><b>How these numbers are worked out</b> · <b>Floor:</b> padded carpet starts at 3/8"–1/2" (10–13 mm), hardwood/laminate/tile around 3/4" (19 mm), and concrete or a basement slab at 3/4"–1" (19–25 mm) with a firm, resilient construction. <b>Standing time:</b> under 2 hours starts at 1/2"–3/4" (13–19 mm) on hard floors, 2–4 hours around 3/4", and 4–8 or 8+ hours leans to the upper end of the floor range with durable, resilient construction — as the article notes, no scientific rule assigns one thickness to each number of standing hours. <b>Body weight:</b> under 150 lb test a medium-firm 3/4" mat; 150–220 lb test a firmer, supportive core; over 220 lb look for high-density construction and check firmness, not thickness alone. No broadly accepted standard ties a thickness or density to fixed weight brackets. <b>Footwear:</b> test the mat in what you normally wear; supportive shoes add cushioning, flat shoes add little, and barefoot users should notice whether the surface feels too soft or uneven. <b>Research:</b> Cham and Redfern (2001) tested seven flooring conditions over four-hour standing sessions and found flooring properties affected discomfort and fatigue in the third and fourth hours — it did not establish a universal thickness, a body-weight chart, or a 1/8-inch compression limit. OSHA publishes no universal mat thickness requirement and does not certify consumer mats as "OSHA-approved"; Cornell suggests considering anti-fatigue matting along with proper footwear, short recovery breaks and chances to change position; CCOHS notes thicker, softer mats are not automatically better and that poorly installed mats can create trip hazards. <b>Shopping guidance only — not a standard, not medical advice.</b></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = function (r) { return document.querySelector('[data-role="' + r + '"]'); };
+  var BLOG_URL = 'https://restposturelab.blogspot.com/';
+  var WIDGET_URL = 'https://dongguri1211-svg.github.io/Pickle/anti-fatigue-mat-thickness-2026/';
+  var SOURCE_URL = 'https://pubmed.ncbi.nlm.nih.gov/11866194/';
+  var DISCLAIMER = 'Shopping guidance only — not an official ergonomic standard or medical advice. Floor ranges, standing-time examples and weight brackets are practical starting points, not regulatory requirements or clinically validated thresholds, and not requirements from the Cham and Redfern 2001 study. Product performance varies by construction, floor covering, footwear and preference. Recheck manufacturer specifications and workplace requirements before purchase.';
+
+  var RANGES = [
+    { in: '3/8"–1/2"',  mm: '10–13 mm' },
+    { in: '1/2"–3/4"',  mm: '13–19 mm' },
+    { in: 'About 3/4"', mm: '19 mm' },
+    { in: '3/4"–1"',    mm: '19–25 mm' }
+  ];
+  var FLOORS = {
+    carpet:   { name: 'Padded carpet',               short: 'Padded carpet',   base: '3/8"–1/2" (10–13 mm)' },
+    hard:     { name: 'Hardwood, laminate, or tile', short: 'Hardwood / tile', base: 'About 3/4" (19 mm)' },
+    concrete: { name: 'Concrete or basement slab',   short: 'Concrete',        base: '3/4"–1" (19–25 mm)' }
+  };
+  var TIMES = {
+    lt2: { name: 'Under 2 hours', short: 'Under 2 h', prio: 'Comfort and easy movement' },
+    t24: { name: '2–4 hours',     short: '2–4 h',     prio: 'Balanced cushioning and stability' },
+    t48: { name: '4–8 hours',     short: '4–8 h',     prio: 'Supportive, resilient construction' },
+    t8p: { name: '8+ hours',      short: '8+ h',      prio: 'Durable construction and posture changes first' }
+  };
+  var WEIGHTS = {
+    w1: { name: 'Under 150 lb', test: 'Medium-firm 3/4" mat',      watch: 'Excessively soft foam',                          cons: 'Medium-firm core' },
+    w2: { name: '150–220 lb',   test: 'Firmer, supportive core',   watch: 'Deep compression underfoot',                     cons: 'Firmer, supportive core' },
+    w3: { name: 'Over 220 lb',  test: 'High-density construction', watch: 'Choosing thickness without checking firmness',   cons: 'High-density construction' }
+  };
+  var SHOES = {
+    support: { name: 'Supportive shoes', short: 'Supportive shoes', ref: 'Test in your usual shoes' },
+    flat:    { name: 'Flat shoes',       short: 'Flat shoes',       ref: 'Little added cushioning' },
+    bare:    { name: 'Barefoot',         short: 'Barefoot',         ref: 'Feel for too-soft or uneven surface' }
+  };
+  var BASE = {
+    carpet:   { lt2: 0, t24: 0, t48: 0, t8p: 1 },
+    hard:     { lt2: 1, t24: 2, t48: 2, t8p: 3 },
+    concrete: { lt2: 2, t24: 3, t48: 3, t8p: 3 }
+  };
+
+  var state = { floor: 'hard', time: 't24', weight: 'w2', shoes: 'support' };
+
+  function strip(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, ''); }
+  function findBtn(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'BUTTON') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function notifyHeight() {
+    clearTimeout(notifyHeight._t);
+    notifyHeight._t = setTimeout(function () {
+      if (window.__matSendHeight) window.__matSendHeight();
+    }, 20);
+  }
+  function markSeg(seg, attr, val) {
+    var bs = seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute(attr) === val;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function markFloor(val) {
+    var labs = document.querySelectorAll('label[data-floor]');
+    for (var i = 0; i < labs.length; i++) {
+      var on = labs[i].getAttribute('data-floor') === val;
+      labs[i].classList.toggle('on', on);
+      var inp = labs[i].querySelector('input');
+      if (inp) inp.checked = on;
+    }
+  }
+
+  function calc() {
+    var F = FLOORS[state.floor], T = TIMES[state.time], W = WEIGHTS[state.weight], S = SHOES[state.shoes];
+    var idx = BASE[state.floor][state.time];
+    var R = RANGES[idx];
+
+    /* ---------- input hints ---------- */
+    q('floorHint').innerHTML = state.floor === 'carpet'
+      ? '<b>Padded carpet:</b> the surface already has some give. Carpet pile, underlay and mat construction can all shift the result.'
+      : (state.floor === 'hard'
+          ? '<b>Hardwood, laminate, or tile:</b> generally firmer than carpet, so medium-firm cushioning is a reasonable place to begin.'
+          : '<b>Concrete or basement slab:</b> less forgiving than carpet or wood — look for a supportive core that balances cushioning and stability.');
+    q('timeHint').innerHTML = state.time === 't8p'
+      ? '<b>8+ hours:</b> put durable construction, stable support, and chances to change positions first.'
+      : '<b>Standing time:</b> longer stretches make cushioning more important, but no scientific rule assigns one thickness to each number of standing hours.';
+    q('weightHint').innerHTML = '<b>Test first:</b> ' + W.test + ' · <b>Watch for:</b> ' + W.watch + '.';
+    q('shoesHint').innerHTML = state.shoes === 'support'
+      ? '<b>Supportive shoes</b> with decent cushioning feel different from flat shoes or bare feet — test the mat in what you normally wear at your desk.'
+      : (state.shoes === 'flat'
+          ? '<b>Flat shoes</b> add little cushioning — firmness and rebound matter more.'
+          : '<b>Barefoot:</b> notice whether the surface feels too soft or uneven, and whether it stays put.');
+
+    /* ---------- card 1 ---------- */
+    q('c1Big').textContent = R.in;
+    q('c1Pill').textContent = R.mm;
+    q('c1Sub').innerHTML = F.short + ' · ' + T.name + '. Floor + standing time start.';
+
+    /* ---------- card 2 ---------- */
+    q('c2Big').textContent = W.cons;
+    q('c2Pill').textContent = 'Density · rebound · support';
+    q('c2Sub').innerHTML = T.prio + '. Ask for density, firmness, compression and recovery.';
+
+    /* ---------- card 3 ---------- */
+    var edgeBig = idx >= 2 ? 'Beveled edge' : 'Low-profile edge';
+    var stabPill, stabSub;
+    if (state.time === 't8p') {
+      stabPill = 'Alternate postures';
+    } else if (state.floor === 'carpet') {
+      stabPill = 'Carpet wobble check';
+    } else if (idx === 3) {
+      stabPill = 'Chair-wheel check';
+    } else if (state.shoes === 'bare') {
+      stabPill = 'Test softness';
+    } else {
+      stabPill = 'Step on/off check';
+    }
+    if (idx === 3) {
+      stabSub = 'A mat over ~3/4" leaves a more noticeable edge — check the bevel, a flat underside, and that chair wheels cross it without catching.';
+    } else if (idx === 2) {
+      stabSub = 'Check the bevel and a flat underside, and that chair wheels can cross the edge without catching.';
+    } else {
+      stabSub = 'Low profile leaves a smaller step — still check for curled or abrupt edges and a secure, flat underside.';
+    }
+    if (state.time === 't8p') stabSub += ' Stand 8+ h? Alternate sitting and standing and walk briefly.';
+    q('c3Big').textContent = edgeBig;
+    q('c3Pill').textContent = stabPill;
+    q('c3Sub').innerHTML = stabSub;
+
+    /* ---------- verdict ---------- */
+    var floorSentence = state.floor === 'carpet'
+      ? 'On carpet, a lower-profile mat is usually easier to stand on and leaves a smaller step at the edge. Anything over 1 inch can feel wobbly, especially when the pile or padding compresses unevenly.'
+      : (state.floor === 'hard'
+          ? 'On hardwood, laminate, or tile, a medium-firm mat around 3/4 inch is a reasonable place to begin.'
+          : 'Concrete and basement slabs are less forgiving. A 3/4- to 1-inch mat with a supportive core can balance cushioning and stability — avoid unusually soft products.');
+    var consSentence = 'Construction priority: ' + W.cons.toLowerCase() + ' — ' + T.prio.toLowerCase() + '.';
+    q('vBadge').textContent = R.in + ' (' + R.mm + ')';
+    q('vPill').textContent = 'Starting range · shopping heuristic';
+    q('vSub').textContent = floorSentence + ' ' + consSentence;
+    q('vNum').textContent = R.mm;
+    q('vCap').textContent = 'starting thickness';
+    q('gmark').style.left = (12.5 + idx * 25) + '%';
+    q('vFoot').innerHTML = 'Start with a <b>' + R.in + '</b> (' + R.mm + ') mat — ' + W.cons.toLowerCase() + ', with a beveled edge. Closed-cell polyurethane is one possible construction, but the material name alone doesn\'t guarantee quality: check firmness, recovery, surface grip and the manufacturer\'s construction details.';
+
+    /* ---------- table rows ---------- */
+    var edgeRow = idx >= 2 ? 'Beveled edge · flat underside' : 'Low profile · no curled edges';
+    var edgeRef = idx >= 2 ? 'Chair wheels cross without catching?' : 'Smaller step at the edge';
+    var rows = [
+      ['Floor type', F.name, 'Base: ' + F.base],
+      ['Daily standing time', T.name, 'Priority: ' + T.prio],
+      ['Body weight', W.name, 'Test first: ' + W.test],
+      ['Footwear', S.name, S.ref],
+      ['Starting thickness', R.in + ' (' + R.mm + ')', 'Shopping range — not a standard'],
+      ['Construction priority', W.cons, 'Density · firmness · rebound · recovery'],
+      ['Compression check', 'Measure center before and after 10 s', 'Observation — not pass/fail'],
+      ['Edge & wheels', edgeRow, edgeRef]
+    ];
+    var tb = q('rows');
+    tb.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) {
+      var tr = document.createElement('tr');
+      var td0 = document.createElement('td'); td0.textContent = rows[i][0];
+      var td1 = document.createElement('td'); td1.className = 'val'; td1.textContent = rows[i][1];
+      var td2 = document.createElement('td'); td2.className = 'ref'; td2.textContent = rows[i][2];
+      tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2);
+      tb.appendChild(tr);
+    }
+
+    /* ---------- checks ---------- */
+    var checks = [];
+    if (state.floor === 'carpet') {
+      checks.push({ tag: 'FLOOR', cls: '', html: '<b>Padded carpet already has give.</b> A thick mat sits on top of a cushioned surface and can feel wobbly — anything over 1 inch, especially when pile or padding compresses unevenly. A lower-profile mat (3/8"–1/2") is usually easier to stand on and leaves a smaller step at the edge.' });
+    } else if (state.floor === 'hard') {
+      checks.push({ tag: 'FLOOR', cls: '', html: '<b>Hardwood, laminate, and tile are firm.</b> A medium-firm mat around 3/4 inch is a reasonable place to begin. Closed-cell polyurethane is one possible construction, but check firmness, recovery, surface grip and the manufacturer\'s construction details.' });
+    } else {
+      checks.push({ tag: 'FLOOR', cls: '', html: '<b>Concrete and basement slabs are less forgiving.</b> A 3/4- to 1-inch mat with a supportive core can balance cushioning and stability. Don\'t reach for an unusually soft product just because the floor is hard.' });
+    }
+    if (state.time === 'lt2') {
+      checks.push({ tag: 'TIME', cls: '', html: '<b>Under 2 hours:</b> comfort and easy movement come first — 1/2"–3/4" (13–19 mm) is the article\'s starting range for short standing.' });
+    } else if (state.time === 't24') {
+      checks.push({ tag: 'TIME', cls: '', html: '<b>2–4 hours:</b> about 3/4" (19 mm) balances cushioning and stability.' });
+    } else if (state.time === 't48') {
+      checks.push({ tag: 'TIME', cls: '', html: '<b>4–8 hours:</b> 3/4"–1" (19–25 mm) with a supportive, resilient construction suits longer stretches. No scientific rule assigns one thickness to each number of hours — this is a shopping start.' });
+    } else {
+      checks.push({ tag: 'TIME', cls: '', html: '<b>8+ hours:</b> put durable construction, stable support and chances to change positions first. A thick but unstable surface can\'t make up for a better work routine.' });
+    }
+    if (state.weight === 'w1') {
+      checks.push({ tag: 'WEIGHT', cls: '', html: '<b>Under 150 lb:</b> test a medium-firm 3/4" mat first and watch for excessively soft foam.' });
+    } else if (state.weight === 'w2') {
+      checks.push({ tag: 'WEIGHT', cls: '', html: '<b>150–220 lb:</b> test a firmer, supportive core first and watch for deep compression underfoot.' });
+    } else {
+      checks.push({ tag: 'WEIGHT', cls: 'warn', html: '<b>Over 220 lb:</b> choose high-density construction and check firmness — don\'t pick thickness without checking firmness.' });
+    }
+    if (state.shoes === 'support') {
+      checks.push({ tag: 'SHOES', cls: '', html: '<b>Supportive shoes add cushioning.</b> Test the mat in what you normally wear at your desk and notice whether the surface feels too soft or uneven.' });
+    } else if (state.shoes === 'flat') {
+      checks.push({ tag: 'SHOES', cls: '', html: '<b>Flat shoes add little cushioning.</b> Test the mat in them — firmness and rebound matter more when your shoes don\'t cushion.' });
+    } else {
+      checks.push({ tag: 'SHOES', cls: 'warn', html: '<b>Barefoot:</b> notice whether the surface feels too soft or uneven, and whether the mat stays put and grips without making movement awkward.' });
+    }
+    checks.push({ tag: 'NOTE', cls: 'note', html: '<b>What the research says:</b> Cham and Redfern (2001) tested seven flooring conditions over four-hour standing sessions. Flooring type significantly affected discomfort and fatigue ratings in the third and fourth hours, and mat properties such as elasticity, energy absorption and stiffness appeared to matter. It did not set a universal thickness recommendation, a weight chart, or a 1/8-inch compression limit.' });
+    var ch = q('checks');
+    ch.innerHTML = '';
+    for (var c = 0; c < checks.length; c++) {
+      var d = document.createElement('div');
+      d.className = 'check' + (checks[c].cls ? ' ' + checks[c].cls : '');
+      var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = checks[c].tag;
+      var tx = document.createElement('span'); tx.innerHTML = checks[c].html;
+      d.appendChild(tg); d.appendChild(tx);
+      ch.appendChild(d);
+    }
+
+    /* ---------- copy text ---------- */
+    var lines = [];
+    lines.push('Anti-Fatigue Mat Thickness & Density Matcher — Rest & Posture Lab');
+    lines.push(F.name + ' · ' + T.name + ' standing · ' + W.name + ' · ' + S.name);
+    lines.push('');
+    lines.push('RESULT: Starting thickness ' + R.in + ' (' + R.mm + ') — ' + W.cons + '.');
+    lines.push('');
+    lines.push('THREE NUMBERS');
+    lines.push('· Starting thickness: ' + R.in + ' (' + R.mm + ') — ' + F.short + ' · ' + T.name);
+    lines.push('· Construction priority: ' + W.cons + ' — ' + T.prio);
+    lines.push('· Stability & edge: ' + edgeBig + ' — ' + stabPill);
+    lines.push('');
+    lines.push('YOUR NUMBERS');
+    for (var r = 0; r < rows.length; r++) lines.push('· ' + rows[r][0] + ': ' + rows[r][1] + ' — ' + rows[r][2]);
+    lines.push('');
+    lines.push('BUYING & STABILITY CHECKLIST');
+    lines.push('· Look past the advertised thickness: check density, firmness, compression, recovery and intended use.');
+    lines.push('· Center-compression test: measure the center unloaded, stand 10 seconds, measure again, compare recovery.');
+    lines.push('· Check the edge and underside: stays put, lies flat, beveled edge, no curled or abrupt edges.');
+    lines.push('· Sit-stand desk: can you step on and off comfortably and can chair wheels cross the edge without catching?');
+    lines.push('· Test it in what you normally wear: supportive shoes, flat shoes or bare feet each change how it feels.');
+    lines.push('');
+    lines.push(DISCLAIMER);
+    lines.push('Basis: Cham & Redfern (2001), Human Factors 43(3), 381–391 (' + SOURCE_URL + ').');
+    lines.push(WIDGET_URL);
+    state.copy = lines.join('\n');
+
+    /* ---------- CSV ---------- */
+    var crow = [['Item', 'Value', 'Reference']];
+    for (var rr = 0; rr < rows.length; rr++) crow.push([rows[rr][0], rows[rr][1], rows[rr][2]]);
+    crow.push(['Result', R.in + ' (' + R.mm + ')', W.cons]);
+    crow.push(['Disclaimer', DISCLAIMER, '']);
+    crow.push(['Basis', 'Cham & Redfern (2001), Human Factors 43(3), 381–391', SOURCE_URL]);
+    crow.push(['Source', WIDGET_URL, '']);
+    state.csv = '\uFEFF' + crow.map(function (x) { return x.map(csvCell).join(','); }).join('\r\n');
+
+    /* ---------- embed code ---------- */
+    q('embedcode').value = '<iframe src="' + WIDGET_URL + '" title="Anti-Fatigue Mat Thickness &amp; Density Matcher — Rest &amp; Posture Lab" ' +
+      'style="width:100%;border:0 !important;display:block" height="2200" loading="lazy"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">Tool by <a href="' + BLOG_URL + '">Rest &amp; Posture Lab</a></p>';
+
+    notifyHeight();
+  }
+
+  function flash(msg) {
+    var t = q('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { t.classList.remove('on'); notifyHeight(); }, 2200);
+    notifyHeight();
+  }
+  function copyText(text, okMsg) {
+    var done = function () { flash(okMsg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { flash('Select the text to copy'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- inputs ---------- */
+  var floorBoxes = document.querySelectorAll('input[name="floor"]');
+  for (var fb = 0; fb < floorBoxes.length; fb++) {
+    floorBoxes[fb].addEventListener('change', function () {
+      if (!this.checked) return;
+      var v = this.value;
+      if (!FLOORS[v]) return;
+      state.floor = v;
+      markFloor(v);
+      calc();
+    });
+  }
+  q('timeSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-time');
+    if (!TIMES[v]) return;
+    state.time = v;
+    markSeg(q('timeSeg'), 'data-time', v);
+    calc();
+  });
+  q('weightSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-weight');
+    if (!WEIGHTS[v]) return;
+    state.weight = v;
+    markSeg(q('weightSeg'), 'data-weight', v);
+    calc();
+  });
+  q('shoesSeg').addEventListener('click', function (e) {
+    var b = findBtn(e.target);
+    if (!b) return;
+    var v = b.getAttribute('data-shoes');
+    if (!SHOES[v]) return;
+    state.shoes = v;
+    markSeg(q('shoesSeg'), 'data-shoes', v);
+    calc();
+  });
+
+  /* ---------- actions ---------- */
+  q('copy').addEventListener('click', function () { copyText(state.copy, 'Copied'); });
+  q('csv').addEventListener('click', function () {
+    try {
+      var blob = new Blob([state.csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'anti-fatigue-mat-thickness-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      flash('CSV downloaded');
+    } catch (e) {
+      copyText(state.csv, 'CSV copied');
+    }
+  });
+  q('reset').addEventListener('click', function () {
+    state.floor = 'hard'; state.time = 't24'; state.weight = 'w2'; state.shoes = 'support';
+    markFloor('hard');
+    markSeg(q('timeSeg'), 'data-time', 't24');
+    markSeg(q('weightSeg'), 'data-weight', 'w2');
+    markSeg(q('shoesSeg'), 'data-shoes', 'support');
+    calc();
+    flash('Reset to defaults');
+  });
+  q('embed').addEventListener('click', function () {
+    var box = q('embedbox');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      try { q('embedcode').focus(); q('embedcode').select(); } catch (e) {}
+    }
+    notifyHeight();
+  });
+  q('embedcode').addEventListener('focus', function () { this.select(); });
+
+  /* ---------- init ---------- */
+  markFloor(state.floor);
+  markSeg(q('timeSeg'), 'data-time', state.time);
+  markSeg(q('weightSeg'), 'data-weight', state.weight);
+  markSeg(q('shoesSeg'), 'data-shoes', state.shoes);
+  calc();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  window.__matSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
