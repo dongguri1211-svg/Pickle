@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 vs 2027 고효율 가전 지원금 비교 계산기 · 2027 한전 공고 전 가정 시뮬레이션</title>
+<meta name="description" content="결제금액(부가세 포함)과 가구 유형, 기존 누적 수령액을 넣으면 부가세 제외 가격을 역산해 2026년 한전 고효율 가전 지원금(15%·30%, 가구 누적 한도 30만 원)과 2027년 상향안 가정(50%, 한도 70만 원)을 비교합니다. 2027년 수치는 한전 공식 공고 전 가정 시뮬레이션이며 확정 지급액이 아닙니다.">
+<link rel="canonical" href="https://dongguri1211-svg.github.io/Pickle/high-efficiency-appliance-2027/">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #eef2f8;
+    color: #16233a;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+
+  .he-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d9e1ec;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(13, 33, 64, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 9px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.16);
+    border: 1px solid rgba(255, 214, 107, 0.45);
+    color: #ffd66b;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; }
+  .og-bar a {
+    flex: 0 0 auto;
+    color: #ffd66b;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .he-hero {
+    position: relative;
+    padding: 22px 24px 20px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(94, 148, 255, 0.28) 0%, rgba(94, 148, 255, 0) 58%),
+      linear-gradient(160deg, #0c1c36 0%, #142b4d 52%, #1c3c66 100%);
+    color: #ffffff;
+  }
+  .he-hero .kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    color: #c7d8f6;
+  }
+  .he-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.18);
+    border: 1px solid rgba(255, 214, 107, 0.6);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    color: #ffd66b;
+    vertical-align: middle;
+  }
+  .he-hero h1 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .he-hero h1 em { font-style: normal; color: #ffd66b; }
+  .he-hero p.desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b7c8e2;
+  }
+  .he-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .he-hero-tags span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #dbe7f8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* ---------- body ---------- */
+  .he-body { padding: 18px 20px 20px; }
+
+  .he-step {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 16px 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #33465f;
+    letter-spacing: -0.1px;
+  }
+  .he-step:first-of-type { margin-top: 4px; }
+  .he-step i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #16305a; color: #ffffff;
+    font-size: 10.5px; font-style: normal; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .he-step span { font-weight: 500; color: #7f8ea4; }
+
+  /* quick presets */
+  .he-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .he-presets button, .he-chips button {
+    min-width: 0;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #33465f;
+    background: #f3f7fc;
+    border: 1px solid #d1ddeb;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .he-presets button:hover, .he-chips button:hover { background: #e8f1fb; border-color: #8fb0d4; }
+  .he-presets button[aria-pressed="true"], .he-chips button[aria-pressed="true"] {
+    background: #16386a;
+    border-color: #16386a;
+    color: #ffffff;
+  }
+  .he-presets button:focus-visible, .he-chips button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+  .he-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+
+  /* numeric field */
+  .he-field { display: block; }
+  .he-field > span { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 600; color: #7f8ea4; }
+  .he-unit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1.5px solid #c9d7e8;
+    border-radius: 11px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .he-unit:focus-within { border-color: #2c5f9e; box-shadow: 0 0 0 3px rgba(44, 95, 158, 0.14); }
+  .he-unit input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 11px 0;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #16233a;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .he-unit .u { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #7f8ea4; }
+
+  /* household type cards */
+  .he-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .he-type {
+    display: block; width: 100%; min-width: 0; text-align: left;
+    padding: 11px 12px;
+    font-family: inherit;
+    background: #ffffff;
+    border: 1px solid #d7e1ee;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .he-type:hover { background: #f3f7fc; border-color: #9fbad9; }
+  .he-type .tt {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; color: #1c3557;
+  }
+  .he-type .tag {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px; font-weight: 700; line-height: 1.5;
+    white-space: nowrap;
+    background: #e3f2ea; color: #1f6b4f; border: 1px solid #bfe0cf;
+  }
+  .he-type .tag.warn { background: #fdeee6; color: #9c4a1f; border: 1px solid #f2cdb9; }
+  .he-type small { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: #75859c; }
+  .he-type[aria-pressed="true"] {
+    background: #16386a;
+    border-color: #16386a;
+    box-shadow: 0 2px 8px rgba(22, 48, 90, 0.16);
+  }
+  .he-type[aria-pressed="true"] .tt { color: #ffffff; }
+  .he-type[aria-pressed="true"] small { color: #c5d5ea; }
+  .he-type[aria-pressed="true"] .tag { background: rgba(255,255,255,.16); color: #c6f2dd; border-color: rgba(255,255,255,.28); }
+  .he-type[aria-pressed="true"] .tag.warn { color: #ffd9c4; }
+  .he-type:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+
+  .he-hint { margin: 7px 2px 0; font-size: 10.5px; line-height: 1.55; color: #8291a6; }
+  .he-hint b { color: #52678a; font-weight: 700; }
+
+  /* result */
+  .he-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0d1f3a 0%, #1a3a63 100%);
+    color: #ffffff;
+  }
+  .he-result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 9px; }
+  .he-result-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #c8d8ee; letter-spacing: -0.2px; }
+  .he-status {
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: #8a5a1a;
+    border: 1px solid #b47b2c;
+    color: #fff3d9;
+  }
+  .he-verdict-line { margin: 0 0 10px; font-size: 12.5px; line-height: 1.65; color: #d9e6f7; font-weight: 500; }
+  .he-verdict-line b { color: #ffffff; font-weight: 800; }
+  .he-verdict-line em { font-style: normal; color: #ffd66b; font-weight: 800; }
+  .he-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .he-sum div {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .he-sum span { display: block; font-size: 10px; line-height: 1.35; color: #a9c0db; margin-bottom: 4px; }
+  .he-sum strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .he-sum em { display: block; font-style: normal; margin-top: 3px; font-size: 10px; font-weight: 600; line-height: 1.4; color: #a9c0db; }
+  .he-sum .hi strong { color: #ffd66b; }
+  .he-sum .hi span { color: #e6d097; }
+  .he-sum .hi em { color: #e6d097; }
+  .he-break { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: #b9cee2; }
+  .he-break b { color: #ffffff; font-weight: 600; }
+
+  /* callout */
+  .he-callout {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .he-callout b { color: #7c2f12; }
+  .he-callout .callout-row + .callout-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #eac4ab; }
+
+  /* warning badges */
+  .he-badges-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 15px 0 7px; }
+  .he-badges-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .he-badges-title span { font-size: 10px; color: #8596ab; }
+  .he-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .he-badge-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 11px;
+    border-radius: 11px;
+    border: 1px solid #efd9a8;
+    background: #fffaef;
+    line-height: 1.5;
+  }
+  .he-badge-item i {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #8a5a1a;
+    color: #fff7e3;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 800;
+  }
+  .he-badge-item .bt { display: block; font-size: 11px; font-weight: 800; color: #7a4d0d; letter-spacing: -0.1px; }
+  .he-badge-item .bd { display: block; margin-top: 2px; font-size: 10.5px; color: #8a6a2a; }
+
+  /* info box */
+  .he-info {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #cfe0f3;
+    background: #f1f7fd;
+    color: #2a4a70;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .he-info b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #173a63; }
+  .he-info p { margin: 5px 0 0; }
+  .he-info a { color: #1a5aa0; text-decoration: none; font-weight: 700; }
+  .he-info a:hover { text-decoration: underline; }
+  .he-info ul { margin: 6px 0 0; padding-left: 16px; }
+  .he-info li + li { margin-top: 2px; }
+  .he-info li b { color: #173a63; }
+
+  /* tables */
+  .he-table-wrap { margin-top: 15px; }
+  .he-table-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .he-table-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .he-table-title span { font-size: 10px; color: #8596ab; }
+  table.he-tb { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.he-tb th, table.he-tb td { padding: 8px 7px; border-bottom: 1px solid #e8edf4; text-align: left; vertical-align: middle; }
+  table.he-tb th { font-size: 10.5px; font-weight: 600; color: #7f8ea4; background: #f6f9fc; line-height: 1.35; }
+  table.he-tb th:nth-child(2), table.he-tb td:nth-child(2),
+  table.he-tb th:nth-child(3), table.he-tb td:nth-child(3),
+  table.he-tb th:nth-child(4), table.he-tb td:nth-child(4) { text-align: center; }
+  table.he-tb td { color: #26405f; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.he-tb td:first-child { font-weight: 600; white-space: nowrap; color: #3c5374; }
+  table.he-tb tr.now td { background: #eef5fd; color: #123f73; font-weight: 700; }
+  table.he-tb tr.now td:first-child { box-shadow: inset 3px 0 0 #2c5f9e; }
+  .he-tb-note { margin: 6px 2px 0; font-size: 10px; line-height: 1.55; color: #8291a6; }
+
+  /* actions */
+  .he-actions { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7px; margin-top: 14px; }
+  .he-actions button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f3c64;
+    background: #ffffff;
+    border: 1px solid #cddaea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .he-actions button:hover { background: #f1f6fc; border-color: #8fb0d4; }
+  .he-actions button:active { transform: translateY(1px); }
+  .he-actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .he-actions button.primary { background: #16386a; border-color: #16386a; color: #ffffff; }
+  .he-actions button.primary:hover { background: #1d4a85; border-color: #1d4a85; }
+  .he-actions button.embed { border-style: dashed; border-color: #9fb6d2; color: #1f3c64; }
+
+  .he-embed { margin-top: 9px; }
+  .he-embed p { margin: 0 0 6px; font-size: 10.5px; line-height: 1.5; color: #7b8ba1; }
+  .he-embed textarea {
+    width: 100%;
+    height: 96px;
+    padding: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #2e4a6b;
+    background: #f6f9fc;
+    border: 1px solid #d5e1ee;
+    border-radius: 9px;
+    resize: vertical;
+  }
+  .he-toast {
+    margin-top: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #e4f0fb;
+    color: #1b4a80;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .he-toast.err { background: #fdece4; color: #9c4222; }
+
+  .he-note {
+    margin: 13px 2px 0;
+    padding-top: 11px;
+    border-top: 1px dashed #dbe4ee;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #7f8ea4;
+  }
+  .he-note b { color: #52678a; }
+  .he-note a { color: #1a5aa0; text-decoration: none; font-weight: 600; }
+  .he-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .he-wrap { border-radius: 16px; }
+    .og-bar { padding: 8px 15px; font-size: 10px; }
+    .he-hero { padding: 18px 16px 16px; }
+    .he-hero h1 { font-size: 18.5px; }
+    .he-hero p.desc { font-size: 12px; }
+    .he-body { padding: 15px 14px 17px; }
+    .he-types { grid-template-columns: 1fr; gap: 6px; }
+    .he-type { padding: 10px 11px; }
+    .he-badges { grid-template-columns: 1fr; }
+    .he-sum { grid-template-columns: 1fr; gap: 6px; }
+    .he-sum div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 8px 11px; }
+    .he-sum span { margin: 0; }
+    .he-sum strong { font-size: 15px; }
+    .he-sum em { flex: 1 1 100%; margin-top: 0; text-align: right; }
+    table.he-tb { display: block; }
+    table.he-tb thead { display: none; }
+    table.he-tb tbody, table.he-tb tr, table.he-tb td { display: block; }
+    table.he-tb tr { position: relative; padding: 8px 9px; border-bottom: 1px solid #e8edf4; }
+    table.he-tb tr.now { border-radius: 9px; border-bottom-color: transparent; margin-bottom: 4px; }
+    table.he-tb tr.now td:first-child { box-shadow: none; }
+    table.he-tb td { padding: 1px 0; border: 0; text-align: left !important; font-size: 11.5px; white-space: normal !important; background: transparent !important; box-shadow: none !important; }
+    table.he-tb td:first-child { font-weight: 700; font-size: 12px; }
+    table.he-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #93a3b8; font-weight: 500; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 vs 2027 고효율 가전 지원금 비교 계산기",
+  "url": "https://dongguri1211-svg.github.io/Pickle/high-efficiency-appliance-2027/",
+  "description": "결제금액(부가세 포함)과 가구 유형, 기존 누적 수령액을 넣으면 부가세 제외 가격을 역산해 2026년 한전 고효율 가전 지원금(15%·30%, 가구 누적 한도 30만 원)과 2027년 상향안 가정(50%, 한도 70만 원)을 비교합니다. 2027년 수치는 한전 공식 공고 전 가정 시뮬레이션입니다.",
+  "inLanguage": "ko",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "홈리빙랩", "url": "https://homelivinglab26.tistory.com/" },
+  "publisher": { "@type": "Organization", "name": "홈리빙랩", "url": "https://homelivinglab26.tistory.com/" }
+}
+</script>
+</head>
+<body>
+<div class="he-wrap">
+  <div class="og-bar">
+    <span class="og-tag">공식 근거</span>
+    <span class="og-law">기후에너지환경부 2026-02-08 보도자료 · 한국에너지공단 2025-12-30 보도자료 · 기준일 2026-12-25</span>
+    <a href="https://www.mcee.go.kr/home/web/board/read.do?boardId=1840960&amp;boardMasterId=939&amp;menuId=10598" target="_blank" rel="noopener">기후에너지환경부 ↗</a>
+  </div>
+
+  <header class="he-hero">
+    <span class="kicker">홈리빙랩 계산기 · 고효율 가전 환급 비교</span>
+    <span class="he-badge">2027 한전 공식 공고 전 (가정 시뮬레이션)</span>
+    <h1>2026 vs 2027<br><em>고효율 가전 지원금</em> 비교 계산기</h1>
+    <p class="desc">결제금액(부가세 포함)과 가구 유형, 기존 누적 수령액을 고르면 부가세 제외 가격을 역산해 2026년 현행 기준(지원율 15%·30%, 가구 누적 한도 30만 원)과 2027년 상향안 가정(지원율 50%, 한도 70만 원)의 예상 지원금을 나란히 비교해 드려요. 2027년 수치는 한전 공식 공고 전 가정일 뿐 확정 지급액이 아니에요.</p>
+    <div class="he-hero-tags">
+      <span>2026 현행 30% · 15%</span>
+      <span>2026 한도 가구 누적 30만 원</span>
+      <span>2027 가정 50% · 70만 원</span>
+      <span>부가세 제외 가격 기준</span>
+      <span>기준일 2026-12-25</span>
+    </div>
+  </header>
+
+  <div class="he-body">
+    <div class="he-step"><i>1</i>결제금액 (부가세 포함) <span>카드로 결제한 금액 전체를 넣으면 부가세를 뺀 구매가격을 자동으로 역산해요</span></div>
+    <div class="he-presets" role="group" aria-label="결제금액 빠른 선택">
+      <button type="button" data-amount="1100000" aria-pressed="false">110만 원</button>
+      <button type="button" data-amount="1650000" aria-pressed="true">165만 원</button>
+      <button type="button" data-amount="2200000" aria-pressed="false">220만 원</button>
+    </div>
+    <label class="he-field">
+      <span>부가세 포함 결제금액</span>
+      <div class="he-unit">
+        <input type="text" inputmode="numeric" autocomplete="off" value="1,650,000" placeholder="예: 1,650,000" data-f="amount" aria-label="부가세 포함 결제금액(원)">
+        <span class="u">원</span>
+      </div>
+    </label>
+
+    <div class="he-step"><i>2</i>가구 유형 <span>2026년 지원율이 갈리는 기준이에요</span></div>
+    <div class="he-types" role="group" aria-label="가구 유형">
+      <button type="button" class="he-type" data-type="vuln" aria-pressed="true">
+        <span class="tt">취약계층 등 <span class="tag">2026년 30%</span></span>
+        <small>기초생활수급자 · 차상위계층 · 장애인 · 유공자 · 사회복지시설 · 생명유지장치 사용 가구 등</small>
+      </button>
+      <button type="button" class="he-type" data-type="multi" aria-pressed="false">
+        <span class="tt">다자녀·대가족·출산가구 <span class="tag warn">2026년 15%</span></span>
+        <small>3자녀 이상 · 출산(3년 미만) 가구 · 5인 이상 대가족</small>
+      </button>
+    </div>
+    <p class="he-hint">15% 유형은 2026년 10월 정부 기금 예산 소진으로 <b>신규 접수가 종료</b>된 것으로 안내됐어요. 2026년 15% 결과는 제도 구조를 이해하기 위한 참고값이에요. 30% 유형은 한전 자체 예산으로 지원이 이어지는 것으로 알려졌지만 예산 잔액과 실제 접수 가능 여부는 <b>1551-1212</b>에서 확인하세요.</p>
+
+    <div class="he-step"><i>3</i>기존 누적 수령액 <span>한도는 매년 새로 생기지 않고 과거 지원금을 합산하는 가구 누적 한도예요</span></div>
+    <div class="he-chips" role="group" aria-label="기존 누적 수령액 빠른 선택">
+      <button type="button" data-prior="0" aria-pressed="true">0원</button>
+      <button type="button" data-prior="150000" aria-pressed="false">15만 원</button>
+      <button type="button" data-prior="300000" aria-pressed="false">30만 원</button>
+    </div>
+    <label class="he-field">
+      <span>지금까지 받은 고효율 가전 지원금 누계</span>
+      <div class="he-unit">
+        <input type="text" inputmode="numeric" autocomplete="off" value="0" placeholder="예: 0" data-f="prior" aria-label="기존 누적 수령액(원)">
+        <span class="u">원</span>
+      </div>
+    </label>
+
+    <div class="he-result" data-role="resultCard">
+      <div class="he-result-head">
+        <h2>예상 지원금 비교 · 기준일 2026-12-25</h2>
+        <span class="he-status">2027년 = 공고 전 가정</span>
+      </div>
+      <p class="he-verdict-line" data-role="verdictLine"></p>
+      <div class="he-sum">
+        <div class="hi"><span data-role="c1Label">2026년 현행 (30%)</span><strong data-role="c1Value">300,000원</strong><em data-role="c1Sub"></em></div>
+        <div><span data-role="c2Label">2027년 상향안 가정 (50%)</span><strong data-role="c2Value">700,000원</strong><em data-role="c2Sub"></em></div>
+        <div><span data-role="c3Label">차이액 (2027 가정 − 2026)</span><strong data-role="c3Value">+400,000원</strong><em data-role="c3Sub"></em></div>
+      </div>
+      <p class="he-break" data-role="breakdown"></p>
+    </div>
+
+    <div class="he-callout" data-role="callout" hidden></div>
+
+    <div class="he-badges-title"><b>꼭 확인하세요</b><span>기준일 2026-12-25 · 한전 공식 공고 전</span></div>
+    <div class="he-badges">
+      <div class="he-badge-item"><i>1</i><div><span class="bt">2027년 50%·70만 원은 가정이에요</span><span class="bd">2027년 취약계층 고효율 가전 지원 예산이 100억 원에서 155억 원으로 늘어나는 계획이 공개됐을 뿐, 지원율 50%와 한도 70만 원은 한전 공식 사업 공고로 확인되기 전에는 확정 지급액이 아니에요.</span></div></div>
+      <div class="he-badge-item"><i>2</i><div><span class="bt">구매 인정일과 소급 적용 여부</span><span class="bd">2027년 예산이 늘어난다고 지금 산 제품까지 소급 지원된다고 판단하면 안 돼요. 공고가 정한 구매 인정 시작일과 신청 기간을 확인하세요.</span></div></div>
+      <div class="he-badge-item"><i>3</i><div><span class="bt">기존 누적 수령액 차감 방식</span><span class="bd">한도는 과거 지원금까지 합산하는 가구 누적 한도예요. 2027년 한도가 늘어날 때 이미 받은 금액을 어떻게 차감할지는 2027년 한전 공고에서 최종 확인하세요.</span></div></div>
+      <div class="he-badge-item"><i>4</i><div><span class="bt">부가세 제외 가격 기준</span><span class="bd">지원금은 카드 결제액 전체가 아니라 부가가치세를 뺀 구매가격에 지원율을 곱해 계산해요. 이 계산기는 결제액을 1.1로 나눠 원 단위로 반올림해요.</span></div></div>
+    </div>
+
+    <div class="he-table-wrap">
+      <p class="he-table-title"><b>결제금액별 예상 지원금 (기존 수령액 0원 가정)</b><span>2027년은 50%·70만 원 가정</span></p>
+      <table class="he-tb">
+        <thead>
+          <tr><th>결제액</th><th>부가세 제외 가격</th><th>2026년 30%</th><th>2027년 50% 가정</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="1100000"><td data-l="결제액">110만 원</td><td data-l="부가세 제외">100만 원</td><td data-l="2026년 30%">30만 원</td><td data-l="2027년 50% 가정">50만 원</td></tr>
+          <tr data-row="1650000"><td data-l="결제액">165만 원</td><td data-l="부가세 제외">150만 원</td><td data-l="2026년 30%">45만 원 → 한도 30만 원</td><td data-l="2027년 50% 가정">75만 원 → 한도 70만 원</td></tr>
+          <tr data-row="2200000"><td data-l="결제액">220만 원</td><td data-l="부가세 제외">200만 원</td><td data-l="2026년 30%">60만 원 → 한도 30만 원</td><td data-l="2027년 50% 가정">100만 원 → 한도 70만 원</td></tr>
+        </tbody>
+      </table>
+      <p class="he-tb-note">2026년은 취약계층 등 30% 유형, 가구 누적 한도 30만 원을 전혀 쓰지 않았다는 가정이에요. 2027년은 지원율 50%, 한도 70만 원이 실제 공고에 반영된다는 가정일 뿐 확정된 지급 기준이 아니에요.</p>
+    </div>
+
+    <div class="he-table-wrap">
+      <p class="he-table-title"><b>과거 수령액별 한도 잔액</b><span>누적 차감 가정</span></p>
+      <table class="he-tb">
+        <thead>
+          <tr><th>과거 수령액</th><th>2026년 한도 잔액</th><th>2027년 70만 원 적용 가정 잔액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-l="과거 수령액">0원</td><td data-l="2026년 한도 잔액">30만 원</td><td data-l="2027년 가정 잔액">70만 원</td></tr>
+          <tr><td data-l="과거 수령액">15만 원</td><td data-l="2026년 한도 잔액">15만 원</td><td data-l="2027년 가정 잔액">55만 원</td></tr>
+          <tr><td data-l="과거 수령액">30만 원</td><td data-l="2026년 한도 잔액">0원</td><td data-l="2027년 가정 잔액">40만 원</td></tr>
+        </tbody>
+      </table>
+      <p class="he-tb-note">2027년 잔액은 과거 수령액을 그대로 차감한다고 가정한 예시예요. 기존 수령액을 새 한도에서 어떻게 처리할지는 2027년 한전 공고에서 최종 확인하세요.</p>
+    </div>
+
+    <div class="he-info">
+      <b class="t">2027년 공고문에서 확인할 네 가지</b>
+      <ul>
+        <li><b>2027년 실제 지원율과 가구당 한도</b></li>
+        <li><b>지원 대상과 전기요금 복지할인 적용 요건</b></li>
+        <li><b>구매 인정 시작일과 신청 기간</b></li>
+        <li><b>기존에 받은 지원금의 누적 한도 차감 방식</b></li>
+      </ul>
+      <p>2027년 취약계층 고효율 가전 지원 예산은 2026년 100억 원에서 155억 원으로 늘어나는 계획이 공개됐어요(전년 대비 55억 원·55% 증가). 예산 확대가 개인별 환급 조건까지 정한 것은 아니에요. 공식 자료: <a href="https://www.chosun.com/special/press-release/2026/12/22/AELKEY3H35HP5N52GZSMPLZTT4/" target="_blank" rel="noopener">2027년 예산 확대 관련 보도(2026-12-22)</a></p>
+    </div>
+
+    <div class="he-actions">
+      <button type="button" class="primary" data-act="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        결과 복사
+      </button>
+      <button type="button" class="embed" data-act="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+    </div>
+    <div class="he-embed" hidden>
+      <p>이 코드를 붙여 넣으면 계산기가 그 자리에 나타나요. 홈리빙랩 원문으로 연결되는 출처 링크가 함께 들어갑니다.</p>
+      <textarea readonly data-role="embedCode" aria-label="퍼가기 코드"></textarea>
+    </div>
+    <div class="he-toast" role="status" aria-live="polite" data-role="toast" hidden></div>
+
+    <p class="he-note">
+      <b>계산 기준</b> · 2026년 한전 고효율 가전제품 구매비용 지원사업: 전기요금 복지할인 가구 대상, 지원율 30%(취약계층 등) 또는 15%(다자녀·대가족·출산가구), 가구당 누적 지원 한도 30만 원, 부가세 제외 구매가격 기준. 2027년: 지원율 50%·가구당 한도 70만 원을 가정한 시뮬레이션(확정 아님).
+      <br><b>공식 출처</b> · <a href="https://www.mcee.go.kr/home/web/board/read.do?boardId=1840960&amp;boardMasterId=939&amp;menuId=10598" target="_blank" rel="noopener">기후에너지환경부 — 소상공인·취약계층에 고효율 기기·가전 지원(2026-02-08)</a> · <a href="https://www.mcee.go.kr/home/web/board/read.do?boardId=1836180&amp;boardMasterId=939&amp;menuId=10598" target="_blank" rel="noopener">기후에너지환경부 — 으뜸효율 가전제품 환급사업 종료(2026-01-20)</a> · <a href="https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&amp;boardNo=10024947" target="_blank" rel="noopener">한국에너지공단 — 으뜸효율 가전 환급 신청 마감 안내(2025-12-30)</a> · <a href="https://en-ter.co.kr/support/main/main.do" target="_blank" rel="noopener">한전 취약계층 고효율가전 구매지원 사업 누리집</a> · <a href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005444&amp;wlfareInfoReldBztpCd=01" target="_blank" rel="noopener">복지로 — 취약계층 고효율가전 구매지원</a>
+      <br>참고용 시뮬레이션이에요. 2027년 지원율·한도·구매 인정일·기존 누적 차감 방식은 한전의 공식 사업 공고에 따라 달라질 수 있으니 실제 구매·신청 전 공식 출처의 최신 내용을 확인하세요.
+      · <a href="https://homelivinglab26.tistory.com/" id="heBlogLink" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-25
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/high-efficiency-appliance-2027/';
+  /* 발행 후 확정 글 URL로 바꾸면 백링크·퍼가기 코드가 함께 갱신돼요 */
+  var BLOG_URL = 'https://homelivinglab26.tistory.com/';
+
+  var LIMIT26 = 300000;
+  var LIMIT27 = 700000;
+  var RATE27 = 0.5;
+  var RATE26 = { vuln: 0.3, multi: 0.15 };
+  var TYPE_NAME = { vuln: '취약계층 등(2026년 30%)', multi: '다자녀·대가족·출산가구(2026년 15%)' };
+  var TYPE_SHORT = { vuln: '30%', multi: '15%' };
+  var MAX_AMOUNT = 100000000;
+  var MAX_PRIOR = 10000000;
+
+  var state = { amount: 1650000, type: 'vuln', prior: 0 };
+
+  function q(sel) { return document.querySelector(sel); }
+  function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function notifyHeight() {
+    if (typeof window.__heSendHeight === 'function') {
+      try { window.__heSendHeight(); } catch (e) {}
+    }
+  }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtWon(n) { return won(n) + '원'; }
+  function man(n) {
+    if (n === 0) return '0원';
+    var m = n / 10000;
+    var s = (Math.round(m * 100) / 100).toString().replace(/\.0+$/, '');
+    return s + '만 원';
+  }
+  function digits(str) { return String(str == null ? '' : str).replace(/[^0-9]/g, ''); }
+  function clampInt(v, max) {
+    var n = parseInt(v, 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n > max) n = max;
+    return n;
+  }
+
+  function calc() {
+    var amount = state.amount;
+    var prior = state.prior;
+    var rate26 = RATE26[state.type];
+    var base = Math.round(amount / 1.1);
+    var raw26 = Math.round(base * rate26);
+    var remain26 = Math.max(0, LIMIT26 - prior);
+    var grant26 = Math.min(raw26, remain26);
+    var raw27 = Math.round(base * RATE27);
+    var remain27 = Math.max(0, LIMIT27 - prior);
+    var grant27 = Math.min(raw27, remain27);
+    var diff = grant27 - grant26;
+    return {
+      amount: amount, prior: prior, base: base, rate26: rate26, raw26: raw26, remain26: remain26, grant26: grant26,
+      raw27: raw27, remain27: remain27, grant27: grant27, diff: diff
+    };
+  }
+
+  function signedWon(n) {
+    if (n > 0) return '+' + won(n) + '원';
+    if (n < 0) return '-' + won(Math.abs(n)) + '원';
+    return '0원';
+  }
+
+  function render() {
+    var r = calc();
+    var amountField = q('[data-f="amount"]');
+    var priorField = q('[data-f="prior"]');
+    if (document.activeElement !== amountField) amountField.value = won(r.amount);
+    if (document.activeElement !== priorField) priorField.value = won(r.prior);
+
+    qa('.he-presets button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-amount'), 10) === r.amount));
+    });
+    qa('.he-chips button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-prior'), 10) === r.prior));
+    });
+    qa('.he-type').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === state.type));
+    });
+
+    q('[data-role="c1Label"]').textContent = '2026년 현행 (' + TYPE_SHORT[state.type] + ')';
+    q('[data-role="c1Value"]').textContent = fmtWon(r.grant26);
+    var c1sub = '지원율 적용 ' + fmtWon(r.raw26);
+    c1sub += (r.raw26 > r.remain26 ? ' → 한도 잔액 ' + fmtWon(r.remain26) : '');
+    q('[data-role="c1Sub"]').textContent = c1sub;
+
+    q('[data-role="c2Label"]').textContent = '2027년 상향안 가정 (50%)';
+    q('[data-role="c2Value"]').textContent = fmtWon(r.grant27);
+    var c2sub = '지원율 적용 ' + fmtWon(r.raw27);
+    c2sub += (r.raw27 > r.remain27 ? ' → 한도 가정 ' + fmtWon(r.remain27) : '');
+    q('[data-role="c2Sub"]').textContent = c2sub;
+
+    q('[data-role="c3Label"]').textContent = '차이액 (2027 가정 − 2026)';
+    q('[data-role="c3Value"]').textContent = signedWon(r.diff);
+    q('[data-role="c3Sub"]').textContent = '2027년은 공고 전 가정값';
+
+    var v = '결제액 <b>' + man(r.amount) + '</b>(부가세 포함) 기준, 2026년 현행 <em>' + fmtWon(r.grant26) + '</em> vs 2027년 상향안 가정 <em>' + fmtWon(r.grant27) + '</em>';
+    if (r.diff !== 0) v += ' — 차이 <em>' + signedWon(r.diff) + '</em>';
+    v += '.';
+    q('[data-role="verdictLine"]').innerHTML = v;
+
+    var br = '부가세 제외 가격 <b>' + fmtWon(r.base) + '</b> = 결제액 ' + fmtWon(r.amount) + ' ÷ 1.1(원 단위 반올림)';
+    br += ' · 2026년 ' + TYPE_SHORT[state.type] + ' 적용 <b>' + fmtWon(r.raw26) + '</b>, 한도 잔액 ' + fmtWon(r.remain26) + '(누적 ' + fmtWon(r.prior) + ' 차감)';
+    br += ' · 2027년 50% 가정 적용 <b>' + fmtWon(r.raw27) + '</b>, 한도 잔액 ' + fmtWon(r.remain27) + '(누적 ' + fmtWon(r.prior) + ' 차감 가정)';
+    q('[data-role="breakdown"]').innerHTML = br;
+
+    /* dynamic callouts */
+    var rows = [];
+    if (state.amount <= 0) {
+      rows.push('<b>결제금액을 입력해 주세요.</b> 부가세를 포함한 실제 결제금액을 넣으면 계산할 수 있어요.');
+    }
+    if (state.type === 'multi') {
+      rows.push('<b>2026년 15% 유형은 신규 접수 종료 안내가 있었어요.</b> 2026년 10월 정부 기금 예산 소진으로 신규 접수가 끝난 것으로 안내됐어요. 위 2026년 값은 제도 구조를 이해하기 위한 참고값이에요.');
+    } else if (state.amount > 0) {
+      rows.push('<b>2026년 30% 유형의 실제 지급 가능 여부는 따로 확인하세요.</b> 한전 자체 예산으로 지원이 이어지는 것으로 알려졌지만 예산 잔액·접수 가능 여부는 고효율 가전 지원 문의처 1551-1212에서 확인할 수 있어요.');
+    }
+    if (state.prior >= LIMIT26) {
+      rows.push('<b>2026년 한도 잔액이 0원이에요.</b> 가구 누적 한도 30만 원을 이미 다 쓴 경우라 2026년 기준으로는 추가 지원금이 없어요. 2027년 40만 원 잔액은 과거 수령액을 그대로 차감한다고 가정한 값이에요.');
+    }
+    if (state.prior >= LIMIT27) {
+      rows.push('<b>기존 누적 수령액이 2027년 가정 한도(70만 원)를 넘어요.</b> 이 경우 2027년 가정 잔액은 0원으로 계산돼요.');
+    }
+    if (state.amount > 0 && r.raw27 > r.remain27 && state.prior < LIMIT27) {
+      rows.push('<b>2027년은 한도에 걸려요.</b> 50% 가정으로 ' + fmtWon(r.raw27) + '이 나오지만 한도 잔액 ' + fmtWon(r.remain27) + '까지만 받을 수 있다고 가정했어요.');
+    }
+    var callout = q('[data-role="callout"]');
+    if (rows.length) {
+      callout.innerHTML = rows.map(function (s) { return '<div class="callout-row">' + s + '</div>'; }).join('');
+      callout.hidden = false;
+    } else {
+      callout.innerHTML = '';
+      callout.hidden = true;
+    }
+
+    /* highlight matching row in the example table */
+    qa('table.he-tb tbody tr[data-row]').forEach(function (tr) {
+      tr.classList.toggle('now', parseInt(tr.getAttribute('data-row'), 10) === state.amount && state.prior === 0 && state.type === 'vuln');
+    });
+
+    buildEmbed();
+    notifyHeight();
+  }
+
+  function buildEmbed() {
+    var code = '<iframe src="' + EMBED_URL + '" width="100%" height="1100" frameborder="0" scrolling="no" style="width:100%;border:0;overflow:hidden" loading="lazy" title="2026 vs 2027 고효율 가전 지원금 비교 계산기"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">계산기 출처: <a href="' + BLOG_URL + '" target="_blank" rel="noopener">홈리빙랩</a></p>';
+    if (q('[data-role="embedCode"]')) q('[data-role="embedCode"]').value = code;
+  }
+
+  function summaryText() {
+    var r = calc();
+    var lines = [];
+    lines.push('[2026 vs 2027 고효율 가전 지원금 비교 · 가정 시뮬레이션]');
+    lines.push('- 결제금액(부가세 포함): ' + fmtWon(r.amount));
+    lines.push('- 부가세 제외 가격: ' + fmtWon(r.base) + ' (결제액 ÷ 1.1)');
+    lines.push('- 가구 유형: ' + TYPE_NAME[state.type]);
+    lines.push('- 기존 누적 수령액: ' + fmtWon(r.prior));
+    lines.push('- 2026년 현행 예상 지원금: ' + fmtWon(r.grant26) + ' (지원율 적용 ' + fmtWon(r.raw26) + ', 한도 잔액 ' + fmtWon(r.remain26) + ')');
+    lines.push('- 2027년 상향안 가정(50%·한도 70만 원): ' + fmtWon(r.grant27) + ' (지원율 적용 ' + fmtWon(r.raw27) + ', 한도 가정 잔액 ' + fmtWon(r.remain27) + ')');
+    lines.push('- 차이액(2027 가정 − 2026): ' + signedWon(r.diff));
+    lines.push('※ 2027년 지원율 50%·한도 70만 원은 한전 공식 공고 전 가정이며 확정 지급액이 아닙니다. 구매 인정일·소급 적용·누적 차감 방식은 공고에서 확인하세요. 기준일 2026-12-25.');
+    lines.push('출처: ' + BLOG_URL);
+    return lines.join('\n');
+  }
+
+  function toast(msg, err) {
+    var t = q('[data-role="toast"]');
+    t.textContent = msg;
+    t.className = 'he-toast' + (err ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* events: amount input */
+  var amountInput = q('[data-f="amount"]');
+  amountInput.addEventListener('input', function () {
+    var d = digits(amountInput.value);
+    state.amount = clampInt(d, MAX_AMOUNT);
+    var pos = amountInput.selectionStart === amountInput.value.length;
+    amountInput.value = d === '' ? '' : won(state.amount);
+    if (pos) { try { amountInput.setSelectionRange(amountInput.value.length, amountInput.value.length); } catch (e) {} }
+    render();
+  });
+  amountInput.addEventListener('blur', function () {
+    if (state.amount === 0) amountInput.value = '0';
+    render();
+  });
+
+  /* events: prior input */
+  var priorInput = q('[data-f="prior"]');
+  priorInput.addEventListener('input', function () {
+    var d = digits(priorInput.value);
+    state.prior = clampInt(d, MAX_PRIOR);
+    var pos = priorInput.selectionStart === priorInput.value.length;
+    priorInput.value = d === '' ? '' : won(state.prior);
+    if (pos) { try { priorInput.setSelectionRange(priorInput.value.length, priorInput.value.length); } catch (e) {} }
+    render();
+  });
+  priorInput.addEventListener('blur', function () {
+    if (state.prior === 0) priorInput.value = '0';
+    render();
+  });
+
+  qa('.he-presets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.amount = parseInt(b.getAttribute('data-amount'), 10);
+      render();
+    });
+  });
+  qa('.he-chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.prior = parseInt(b.getAttribute('data-prior'), 10);
+      render();
+    });
+  });
+  qa('.he-type').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.type = b.getAttribute('data-type');
+      render();
+    });
+  });
+
+  q('[data-act="copy"]').addEventListener('click', function () {
+    copyText(summaryText()).then(function (ok) {
+      if (ok) toast('계산 결과를 복사했어요. 2027년 수치는 공고 전 가정값이에요.');
+      else toast('복사가 안 됐어요. 화면의 숫자를 직접 선택해 복사해 주세요.', true);
+    });
+  });
+
+  q('[data-act="embed"]').addEventListener('click', function () {
+    var box = q('.he-embed');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      buildEmbed();
+      try { q('[data-role="embedCode"]').focus(); q('[data-role="embedCode"]').select(); } catch (e) {}
+    }
+  });
+  var embedCode = q('[data-role="embedCode"]');
+  embedCode.addEventListener('click', function () { try { embedCode.select(); } catch (e) {} });
+
+  render();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  function notifyHeight() { sendHeight(); }
+  window.__heSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
