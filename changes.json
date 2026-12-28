@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T09:15:00+09:00",
+  "updated_at": "2026-12-28T10:20:00+09:00",
   "site": "https://dongguri1211-svg.github.io/Pickle/",
   "maintainer": "Pickle — 홈리빙랩 · Rest & Posture Lab 위젯 (dongguri1211-svg)",
   "note": "홈리빙랩(티스토리)·Rest & Posture Lab(Blogger) 본문에 넣는 계산기 위젯의 경량 유효성 인덱스입니다. 본문 수치·세부 기준은 복제하지 않으며, 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
@@ -318,6 +318,26 @@
       ],
       "primary_source_url": "https://en-ter.co.kr/support/main/main.do",
       "last_verified": "2026-12-26",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "paper-pack-separate-disposal-2027",
+      "title": "종이팩 분리배출 의무 대상 판정 계산기 · 2027-01-01 의무관리대상 공동주택",
+      "channel": "홈리빙랩",
+      "category": "주거·생활",
+      "widget_url": "https://dongguri1211-svg.github.io/Pickle/paper-pack-separate-disposal-2027/",
+      "article_url": "https://homelivinglab26.tistory.com/52",
+      "effective_date": "2027-01-01",
+      "status": "confirmed",
+      "legal_basis": "「공동주택관리법」 제2조제1항제2호(의무관리대상 공동주택: 300세대 이상, 150세대 이상+승강기, 150세대 이상+중앙집중식 난방(지역난방 포함), 주택 150세대 이상 주상복합, 가~라목 외 입주자등 2/3 이상 서면동의) · 「재활용가능자원의 분리수거 등에 관한 지침」 개정(기후에너지환경부훈령 제63호, 2026-11-17 일부 개정, 2027-01-01 시행) · 기후에너지환경부 2026-12-27 보도자료(2027년부터 종이팩 분리배출 시행)",
+      "key_changes": [
+        "단지 세대 수·승강기 설치·중앙집중식 난방(지역난방 포함)·주상복합(동일 건축물 주택 150세대 이상)·입주자등 2/3 이상 서면동의 입력 → 공동주택관리법 제2조제1항제2호 가~마목 기준 의무관리대상 해당 여부와 사유 판정, 2027-01-01 종이팩 분리배출 의무 대상 여부 안내",
+        "배출 4단계 체크리스트(비우기 → 헹구기 → 펼치기·납작하게 → 전용 수거함·별도 수거봉투), 일반팩(우유팩)·멸균팩(두유팩) 함께 배출 안내, '일반 폐지·종량제 봉투에 넣으면 재활용 안 됨' 경고",
+        "단독·빌라·150세대 미만은 의무 아님 → 관리사무소·행정복지센터 확인 배지(150세대 미만이라도 2/3 서면 동의 시 의무관리대상 가능), 수거 요일·배출 장소는 단지별 상이",
+        "48호 발행 글(https://homelivinglab26.tistory.com/52)로 연결"
+      ],
+      "primary_source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795422",
+      "last_verified": "2026-12-28",
       "next_review_date": "2027-01-01"
     }
   ]
