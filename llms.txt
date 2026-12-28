@@ -6,6 +6,8 @@
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
 안내 파일(llms.txt): https://dongguri1211-svg.github.io/Pickle/llms.txt
+크롤링 허용 안내(robots.txt): https://dongguri1211-svg.github.io/Pickle/robots.txt
+사이트맵(sitemap.xml, 18종 위젯 포함): https://dongguri1211-svg.github.io/Pickle/sitemap.xml
 
 수치·세부 기준은 각 위젯·해설 글과 공식 출처 원문을 기준으로 확인하세요. `changes.json`은 본문 수치를 복제하지 않은 경량 유효성 인덱스이며, 항목별 `status`(confirmed / projected / ongoing / pending / sunset), `effective_date`, `last_verified`, `next_review_date`, `primary_source_url`을 담고 있습니다.
 
