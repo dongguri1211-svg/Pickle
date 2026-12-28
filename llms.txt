@@ -1,7 +1,7 @@
 # Pickle · 홈리빙랩 & Rest & Posture Lab 위젯 (Blog Widgets)
 
-> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 16종(한국어 8종·영어 8종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
-> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 8 Korean and 8 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, high-efficiency appliance rebates, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds, weighted blanket weights and anti-fatigue mat thickness.
+> 홈리빙랩(티스토리)과 Rest & Posture Lab(Blogger) 두 블로그 본문에 iframe으로 넣는 무료 계산기 위젯 17종(한국어 8종·영어 9종)입니다. 모두 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 각 위젯은 상세 해설 글과 서로 연결되어 있습니다.
+> Free, zero-signup interactive web tools embedded in Homeliving Lab (Tistory) and Rest & Posture Lab (Blogger): 8 Korean and 9 English calculators for energy rebates, education tax credits, gas cashback, TV licence fees, water-leak liability deductibles, postal mail forwarding fees, high-efficiency appliance rebates, monitor and desk ergonomics, sitting offset, sleep earplug NRR derating, mattress warranty sag thresholds, weighted blanket weights, anti-fatigue mat thickness and alcohol-sleep timing (Widmark bedtime BAC & 3 A.M. wake-up risk).
 
 주소 기준: https://dongguri1211-svg.github.io/Pickle/
 변경 기준 인덱스(JSON): https://dongguri1211-svg.github.io/Pickle/changes.json
@@ -75,7 +75,7 @@
 - 상세 해설 글: [30만 원 vs 70만 원, 2027년 고효율 가전 환급 확대와 지금 구매해도 되는 기준](https://homelivinglab26.tistory.com/51)
 - 공식 출처: https://en-ter.co.kr/support/main/main.do
 
-## English widgets (Rest & Posture Lab · 8 tools)
+## English widgets (Rest & Posture Lab · 9 tools)
 
 ### Monitor Height & Viewing Distance Calculator
 - Calculator: https://dongguri1211-svg.github.io/Pickle/monitor-distance-calc/
@@ -140,6 +140,14 @@
 - Status: ongoing · last verified 2026-12-25
 - Full guide: [1/2" vs. 3/4" vs. 1" Anti-Fatigue Mats: The Right Thickness for Your Floor](https://restposturelab.blogspot.com/2026/12/anti-fatigue-mat-thickness-by-floor-standing-time.html)
 - Primary source: https://pubmed.ncbi.nlm.nih.gov/11866194/
+
+### Alcohol & Sleep Timing Calculator: Bedtime BAC, BAC Zero & 3 A.M. Wake-Up Risk
+- Calculator: https://dongguri1211-svg.github.io/Pickle/alcohol-sleep-timing-calculator/
+- What it does: enter weight (kg/lb), sex (Widmark r 0.68 male / 0.55 female), US standard drinks (14 g each; beer 12 fl oz / wine 5 fl oz / spirits 1.5 fl oz quick +1 buttons) and first drink, last drink and bedtime times to get a Widmark estimate of bedtime BAC (g/dL and ‰), the estimated hour BAC reaches zero (0.015 g/dL per hour clearance), how many sleep hours carry alcohol and the REM suppression window, a 3 A.M. wake-up risk flag (elevated when BAC zero falls 4–7 h after bedtime; moderate at 2–4 h), a low-dose (≤2 drinks) vs high-dose (≥5 drinks) comment and a 4-week Dry January sleep check card.
+- Official basis: Gardiner et al. (2024), Sleep Medicine Reviews — 27-study meta-analysis (up to 0.50 g/kg, ~2 drinks: REM 18.0 min later, 11.3 min shorter, 2.8 pp lower share; ≥0.85 g/kg: greater REM disruption) · NIAAA — What Is a Standard Drink? (1 US standard drink = 14 g) · Widmark equation with 0.015 g/dL per hour clearance assumption — estimate only, never for driving
+- Status: ongoing · last verified 2026-12-28
+- Full guide: [4 Weeks Alcohol-Free: Dry January Sleep Reset, 2-Drink REM Loss, and 3 A.M. Wake-Ups](https://restposturelab.blogspot.com/2026/12/dry-january-sleep-reset-rem-3am-wake-ups.html)
+- Primary source: https://doi.org/10.1016/j.smrv.2024.102030
 
 ## 공통 안내 (Notes)
 
