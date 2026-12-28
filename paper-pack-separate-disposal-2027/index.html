@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종이팩 분리배출 의무 대상 판정 계산기 · 2027-01-01 의무관리대상 공동주택</title>
+<meta name="description" content="단지 세대 수와 승강기 설치, 중앙집중식 난방(지역난방 포함), 주상복합, 입주자등 2/3 서면동의 여부를 고르면 공동주택관리법 제2조 기준 의무관리대상 해당 여부와 2027년 1월 1일 종이팩 분리배출 의무 대상인지 알려 드려요. 배출 4단계와 일반팩·멸균팩 함께 배출 안내도 확인하세요.">
+<link rel="canonical" href="https://dongguri1211-svg.github.io/Pickle/paper-pack-separate-disposal-2027/">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    background: #eef2f8;
+    color: #16233a;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+
+  .pp-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d9e1ec;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(13, 33, 64, 0.10);
+  }
+
+  /* ---------- official basis bar ---------- */
+  .og-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 9px 22px;
+    background: #08152a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4d2e6;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .og-tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.16);
+    border: 1px solid rgba(255, 214, 107, 0.45);
+    color: #ffd66b;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .og-law { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #d3deee; }
+  .og-bar a {
+    flex: 0 0 auto;
+    color: #ffd66b;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .og-bar a:hover { text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .pp-hero {
+    position: relative;
+    padding: 22px 24px 20px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(94, 148, 255, 0.28) 0%, rgba(94, 148, 255, 0) 58%),
+      linear-gradient(160deg, #0c1c36 0%, #142b4d 52%, #1c3c66 100%);
+    color: #ffffff;
+  }
+  .pp-hero .kicker {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    color: #c7d8f6;
+  }
+  .pp-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 214, 107, 0.18);
+    border: 1px solid rgba(255, 214, 107, 0.6);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    color: #ffd66b;
+    vertical-align: middle;
+  }
+  .pp-hero h1 {
+    margin: 12px 0 7px;
+    font-size: 21px;
+    line-height: 1.34;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  .pp-hero h1 em { font-style: normal; color: #ffd66b; }
+  .pp-hero p.desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b7c8e2;
+  }
+  .pp-hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pp-hero-tags span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #dbe7f8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  /* ---------- body ---------- */
+  .pp-body { padding: 18px 20px 20px; }
+
+  .pp-step {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 16px 0 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #33465f;
+    letter-spacing: -0.1px;
+  }
+  .pp-step:first-of-type { margin-top: 4px; }
+  .pp-step i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #16305a; color: #ffffff;
+    font-size: 10.5px; font-style: normal; font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .pp-step span { font-weight: 500; color: #7f8ea4; }
+
+  /* quick presets */
+  .pp-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .pp-presets button, .pp-chips button {
+    min-width: 0;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #33465f;
+    background: #f3f7fc;
+    border: 1px solid #d1ddeb;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .pp-presets button:hover, .pp-chips button:hover { background: #e8f1fb; border-color: #8fb0d4; }
+  .pp-presets button[aria-pressed="true"], .pp-chips button[aria-pressed="true"] {
+    background: #16386a;
+    border-color: #16386a;
+    color: #ffffff;
+  }
+  .pp-presets button:focus-visible, .pp-chips button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+  .pp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+
+  /* numeric field */
+  .pp-field { display: block; }
+  .pp-field > span { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 600; color: #7f8ea4; }
+  .pp-unit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1.5px solid #c9d7e8;
+    border-radius: 11px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .pp-unit:focus-within { border-color: #2c5f9e; box-shadow: 0 0 0 3px rgba(44, 95, 158, 0.14); }
+  .pp-unit input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 11px 0;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #16233a;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .pp-unit .u { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #7f8ea4; }
+
+  /* condition toggle rows */
+  .pp-togs { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .pp-tog {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-width: 0;
+    padding: 9px 11px;
+    background: #ffffff;
+    border: 1px solid #d7e1ee;
+    border-radius: 12px;
+  }
+  .pp-tog .tl { min-width: 0; }
+  .pp-tog .tl b { display: block; font-size: 12px; font-weight: 800; letter-spacing: -0.2px; color: #1c3557; }
+  .pp-tog .tl small { display: block; margin-top: 2px; font-size: 10px; line-height: 1.45; color: #75859c; }
+  .pp-seg { display: inline-flex; flex: 0 0 auto; gap: 0; border: 1px solid #c9d7e8; border-radius: 9px; overflow: hidden; background: #f3f7fc; }
+  .pp-seg button {
+    min-width: 46px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #47607f;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #d7e1ee;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pp-seg button:first-child { border-left: 0; }
+  .pp-seg button:hover { background: #e4eefb; }
+  .pp-seg button[aria-pressed="true"] { background: #16386a; color: #ffffff; }
+  .pp-seg button:focus-visible { outline: 2px solid #2c5f9e; outline-offset: -2px; }
+
+  .pp-hint { margin: 7px 2px 0; font-size: 10.5px; line-height: 1.55; color: #8291a6; }
+  .pp-hint b { color: #52678a; font-weight: 700; }
+
+  /* result */
+  .pp-result {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0d1f3a 0%, #1a3a63 100%);
+    color: #ffffff;
+  }
+  .pp-result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 9px; }
+  .pp-result-head h2 { margin: 0; font-size: 12.5px; font-weight: 700; color: #c8d8ee; letter-spacing: -0.2px; }
+  .pp-status {
+    max-width: 100%;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: #1f5a4a;
+    border: 1px solid #3a8a73;
+    color: #d9f5ec;
+  }
+  .pp-status.is-no { background: #8a5a1a; border-color: #b47b2c; color: #fff3d9; }
+  .pp-verdict-line { margin: 0 0 10px; font-size: 12.5px; line-height: 1.65; color: #d9e6f7; font-weight: 500; }
+  .pp-verdict-line b { color: #ffffff; font-weight: 800; }
+  .pp-verdict-line em { font-style: normal; color: #ffd66b; font-weight: 800; }
+  .pp-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pp-sum div {
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+  .pp-sum span { display: block; font-size: 10px; line-height: 1.35; color: #a9c0db; margin-bottom: 4px; }
+  .pp-sum strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .pp-sum em { display: block; font-style: normal; margin-top: 3px; font-size: 10px; font-weight: 600; line-height: 1.4; color: #a9c0db; }
+  .pp-sum .hi strong { color: #ffd66b; }
+  .pp-sum .hi span { color: #e6d097; }
+  .pp-sum .hi em { color: #e6d097; }
+  .pp-break { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: #b9cee2; }
+  .pp-break b { color: #ffffff; font-weight: 600; }
+
+  /* callout */
+  .pp-callout {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid #f0c4ad;
+    background: #fdf1e8;
+    color: #8f3c1c;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .pp-callout b { color: #7c2f12; }
+  .pp-callout .callout-row + .callout-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #eac4ab; }
+
+  /* warning bar */
+  .pp-warn {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #e9a18b;
+    background: #fdece6;
+    color: #8c2f18;
+    font-size: 11.5px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .pp-warn b { display: block; font-size: 12px; font-weight: 800; color: #7a2410; margin-bottom: 1px; }
+
+  /* checklist */
+  .pp-check-wrap { margin-top: 15px; }
+  .pp-block-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .pp-block-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .pp-block-title span { font-size: 10px; color: #8596ab; font-weight: 600; }
+  .pp-checks { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .pp-check {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 9px 11px;
+    border: 1px solid #d7e1ee;
+    border-radius: 11px;
+    background: #f8fbff;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .pp-check:hover { background: #f0f6fd; border-color: #a9c2dd; }
+  .pp-check input {
+    position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0;
+  }
+  .pp-check .box {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    border: 1.5px solid #b9cbe0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: transparent;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .pp-check .txt { min-width: 0; font-size: 11.5px; line-height: 1.55; color: #3b5371; }
+  .pp-check .txt b { display: inline; font-weight: 800; color: #173a63; margin-right: 3px; }
+  .pp-check .txt small { display: block; font-size: 10.5px; color: #75859c; line-height: 1.5; }
+  .pp-check input:checked + .box { background: #16386a; border-color: #16386a; color: #ffffff; }
+  .pp-check input:focus-visible + .box { outline: 2px solid #2c5f9e; outline-offset: 2px; }
+  .pp-check.done { background: #eef6ff; border-color: #9dbbdc; }
+  .pp-check.done .txt b { color: #0f2f59; }
+  .pp-checknote { margin: 8px 2px 0; font-size: 10.5px; line-height: 1.6; color: #6f8198; }
+  .pp-checknote b { color: #173a63; }
+
+  /* warning badges */
+  .pp-badges-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 15px 0 7px; }
+  .pp-badges-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .pp-badges-title span { font-size: 10px; color: #8596ab; }
+  .pp-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .pp-badge-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 11px;
+    border-radius: 11px;
+    border: 1px solid #efd9a8;
+    background: #fffaef;
+    line-height: 1.5;
+  }
+  .pp-badge-item i {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #8a5a1a;
+    color: #fff7e3;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 800;
+  }
+  .pp-badge-item .bt { display: block; font-size: 11px; font-weight: 800; color: #7a4d0d; letter-spacing: -0.1px; }
+  .pp-badge-item .bd { display: block; margin-top: 2px; font-size: 10.5px; color: #8a6a2a; }
+  .pp-badge-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* info box */
+  .pp-info {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #cfe0f3;
+    background: #f1f7fd;
+    color: #2a4a70;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .pp-info b.t { display: block; font-size: 12px; margin-bottom: 2px; color: #173a63; }
+  .pp-info p { margin: 5px 0 0; }
+  .pp-info a { color: #1a5aa0; text-decoration: none; font-weight: 700; }
+  .pp-info a:hover { text-decoration: underline; }
+  .pp-info ul { margin: 6px 0 0; padding-left: 16px; }
+  .pp-info li + li { margin-top: 2px; }
+  .pp-info li b { color: #173a63; }
+
+  /* tables */
+  .pp-table-wrap { margin-top: 15px; }
+  .pp-table-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 7px; }
+  .pp-table-title b { font-size: 12px; font-weight: 700; color: #33465f; }
+  .pp-table-title span { font-size: 10px; color: #8596ab; }
+  .pp-tbwrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.pp-tb { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.pp-tb th, table.pp-tb td { padding: 8px 7px; border-bottom: 1px solid #e8edf4; text-align: left; vertical-align: middle; }
+  table.pp-tb th { font-size: 10.5px; font-weight: 600; color: #7f8ea4; background: #f6f9fc; line-height: 1.35; }
+  table.pp-tb th:nth-child(3), table.pp-tb td:nth-child(3) { text-align: center; }
+  table.pp-tb td { color: #26405f; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.pp-tb td:first-child { font-weight: 600; white-space: nowrap; color: #3c5374; }
+  table.pp-tb tr.now td { background: #eef5fd; color: #123f73; font-weight: 700; }
+  table.pp-tb tr.now td:first-child { box-shadow: inset 3px 0 0 #2c5f9e; }
+  .pp-tb-note { margin: 6px 2px 0; font-size: 10px; line-height: 1.55; color: #8291a6; }
+
+  /* actions */
+  .pp-actions { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7px; margin-top: 14px; }
+  .pp-actions button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1f3c64;
+    background: #ffffff;
+    border: 1px solid #cddaea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .pp-actions button:hover { background: #f1f6fc; border-color: #8fb0d4; }
+  .pp-actions button:active { transform: translateY(1px); }
+  .pp-actions button svg { width: 13px; height: 13px; flex: 0 0 auto; }
+  .pp-actions button.primary { background: #16386a; border-color: #16386a; color: #ffffff; }
+  .pp-actions button.primary:hover { background: #1d4a85; border-color: #1d4a85; }
+  .pp-actions button.embed { border-style: dashed; border-color: #9fb6d2; color: #1f3c64; }
+
+  .pp-embed { margin-top: 9px; }
+  .pp-embed p { margin: 0 0 6px; font-size: 10.5px; line-height: 1.5; color: #7b8ba1; }
+  .pp-embed textarea {
+    width: 100%;
+    height: 96px;
+    padding: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #2e4a6b;
+    background: #f6f9fc;
+    border: 1px solid #d5e1ee;
+    border-radius: 9px;
+    resize: vertical;
+  }
+  .pp-toast {
+    margin-top: 9px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #e4f0fb;
+    color: #1b4a80;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .pp-toast.err { background: #fdece4; color: #9c4222; }
+
+  .pp-note {
+    margin: 13px 2px 0;
+    padding-top: 11px;
+    border-top: 1px dashed #dbe4ee;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #7f8ea4;
+  }
+  .pp-note b { color: #52678a; }
+  .pp-note a { color: #1a5aa0; text-decoration: none; font-weight: 600; }
+  .pp-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .pp-wrap { border-radius: 16px; }
+    .og-bar { padding: 8px 15px; font-size: 10px; }
+    .pp-hero { padding: 18px 16px 16px; }
+    .pp-hero h1 { font-size: 18.5px; }
+    .pp-hero p.desc { font-size: 12px; }
+    .pp-body { padding: 15px 14px 17px; }
+    .pp-badges { grid-template-columns: 1fr; gap: 6px; }
+    .pp-sum { grid-template-columns: 1fr; gap: 6px; }
+    .pp-sum div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 8px 11px; }
+    .pp-sum span { margin: 0; }
+    .pp-sum strong { font-size: 15px; }
+    .pp-sum em { flex: 1 1 100%; margin-top: 0; text-align: right; }
+    table.pp-tb { display: block; }
+    table.pp-tb thead { display: none; }
+    table.pp-tb tbody, table.pp-tb tr, table.pp-tb td { display: block; }
+    table.pp-tb tr { position: relative; padding: 8px 9px; border-bottom: 1px solid #e8edf4; }
+    table.pp-tb tr.now { border-radius: 9px; border-bottom-color: transparent; margin-bottom: 4px; }
+    table.pp-tb tr.now td:first-child { box-shadow: none; }
+    table.pp-tb td { padding: 1px 0; border: 0; text-align: left !important; font-size: 11.5px; white-space: normal !important; background: transparent !important; box-shadow: none !important; }
+    table.pp-tb td:first-child { font-weight: 700; font-size: 12px; }
+    table.pp-tb td[data-l]::before { content: attr(data-l) " "; font-size: 10px; color: #93a3b8; font-weight: 500; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "종이팩 분리배출 의무 대상 판정 계산기",
+  "url": "https://dongguri1211-svg.github.io/Pickle/paper-pack-separate-disposal-2027/",
+  "description": "단지 세대 수와 승강기 설치, 중앙집중식 난방(지역난방 포함), 주상복합, 입주자등 2/3 서면동의 여부를 고르면 공동주택관리법 제2조 기준 의무관리대상 해당 여부와 2027년 1월 1일 종이팩 분리배출 의무 대상인지 알려 드립니다.",
+  "inLanguage": "ko",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "홈리빙랩", "url": "https://homelivinglab26.tistory.com/" },
+  "publisher": { "@type": "Organization", "name": "홈리빙랩", "url": "https://homelivinglab26.tistory.com/" }
+}
+</script>
+</head>
+<body>
+<div class="pp-wrap">
+  <div class="og-bar">
+    <span class="og-tag">공식 근거</span>
+    <span class="og-law">기후에너지환경부 2026-12-27 보도자료 · 재활용가능자원 분리수거 지침(훈령 제63호) · 기준일 2026-12-28</span>
+    <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795422" target="_blank" rel="noopener">기후에너지환경부 ↗</a>
+  </div>
+
+  <header class="pp-hero">
+    <span class="kicker">홈리빙랩 계산기 · 2027 종이팩 분리배출</span>
+    <span class="pp-badge">2027-01-01 시행</span>
+    <h1>우리 아파트도<br><em>종이팩 분리배출</em><br>의무 대상일까?</h1>
+    <p class="desc">단지 세대 수와 승강기·중앙집중식 난방·주상복합·입주자등 2/3 서면동의 여부를 고르면 「공동주택관리법」 제2조 기준 의무관리대상 해당 여부와 2027년 1월 1일 종이팩 분리배출 의무 대상인지 바로 알려 드려요. 일반팩(우유팩)과 멸균팩(두유팩)은 함께 배출하고, 헹군 뒤 말리지 않아도 됩니다.</p>
+    <div class="pp-hero-tags">
+      <span>2027-01-01 시행</span>
+      <span>의무관리대상 공동주택만</span>
+      <span>일반팩·멸균팩 함께</span>
+      <span>말리지 않아도 됨</span>
+      <span>과태료 단속보다 계도</span>
+      <span>기준일 2026-12-28</span>
+    </div>
+  </header>
+
+  <div class="pp-body">
+    <div class="pp-step"><i>1</i>단지 세대 수 <span>총 세대 수를 넣으면 300세대·150세대 기준을 자동으로 비교해요</span></div>
+    <div class="pp-presets" role="group" aria-label="세대 수 빠른 선택">
+      <button type="button" data-households="120" aria-pressed="false">120세대</button>
+      <button type="button" data-households="150" aria-pressed="false">150세대</button>
+      <button type="button" data-households="300" aria-pressed="true">300세대</button>
+      <button type="button" data-households="500" aria-pressed="false">500세대</button>
+    </div>
+    <label class="pp-field">
+      <span>단지 총 세대 수</span>
+      <div class="pp-unit">
+        <input type="text" inputmode="numeric" autocomplete="off" value="300" placeholder="예: 300" data-f="households" aria-label="단지 총 세대 수">
+        <span class="u">세대</span>
+      </div>
+    </label>
+
+    <div class="pp-step"><i>2</i>단지 조건 <span>공동주택관리법 제2조제1항제2호 각 목에 해당하는지 골라 주세요</span></div>
+    <div class="pp-togs">
+      <div class="pp-tog" data-key="elevator">
+        <div class="tl"><b>승강기 설치</b><small>150세대 이상이면서 승강기가 설치된 공동주택(나목)</small></div>
+        <div class="pp-seg" role="group" aria-label="승강기 설치 여부">
+          <button type="button" data-val="1" aria-pressed="false">있음</button>
+          <button type="button" data-val="0" aria-pressed="true">없음</button>
+        </div>
+      </div>
+      <div class="pp-tog" data-key="heat">
+        <div class="tl"><b>중앙집중식 난방</b><small>지역난방방식을 포함해요. 150세대 이상이면서 해당(다목)</small></div>
+        <div class="pp-seg" role="group" aria-label="중앙집중식 난방 여부">
+          <button type="button" data-val="1" aria-pressed="false">해당</button>
+          <button type="button" data-val="0" aria-pressed="true">아님</button>
+        </div>
+      </div>
+      <div class="pp-tog" data-key="mixed">
+        <div class="tl"><b>주상복합(동일 건축물 주택 150세대 이상)</b><small>주택 외 시설과 주택이 같은 건축물에 있고 주택이 150세대 이상(라목)</small></div>
+        <div class="pp-seg" role="group" aria-label="주상복합 여부">
+          <button type="button" data-val="1" aria-pressed="false">해당</button>
+          <button type="button" data-val="0" aria-pressed="true">아님</button>
+        </div>
+      </div>
+      <div class="pp-tog" data-key="consent">
+        <div class="tl"><b>입주자등 2/3 이상 서면동의</b><small>위 가~라목에 해당하지 않는 단지 중 전체 입주자등의 3분의 2 이상이 서면 동의(마목)</small></div>
+        <div class="pp-seg" role="group" aria-label="입주자등 2/3 서면동의 여부">
+          <button type="button" data-val="1" aria-pressed="false">동의함</button>
+          <button type="button" data-val="0" aria-pressed="true">아님·모름</button>
+        </div>
+      </div>
+    </div>
+    <p class="pp-hint">150세대 이상이라는 숫자만으로 의무관리대상이 되지는 않아요. 승강기·중앙집중식 난방 여부와 주상복합·서면동의 기준을 함께 확인하세요. <b>단독주택은 이 제도의 대상이 아니에요.</b></p>
+
+    <div class="pp-result" data-role="resultCard">
+      <div class="pp-result-head">
+        <h2>의무관리대상 판정 · 기준일 2026-12-28</h2>
+        <span class="pp-status" data-role="status">의무관리대상</span>
+      </div>
+      <p class="pp-verdict-line" data-role="verdictLine"></p>
+      <div class="pp-sum">
+        <div class="hi"><span data-role="c1Label">의무관리대상 (공동주택관리법 제2조)</span><strong data-role="c1Value">해당</strong><em data-role="c1Sub"></em></div>
+        <div><span data-role="c2Label">2027-01-01 종이팩 분리배출</span><strong data-role="c2Value">의무 대상</strong><em data-role="c2Sub"></em></div>
+        <div><span data-role="c3Label">배출 방법</span><strong data-role="c3Value">4단계</strong><em data-role="c3Sub"></em></div>
+      </div>
+      <p class="pp-break" data-role="breakdown"></p>
+    </div>
+
+    <div class="pp-callout" data-role="callout" hidden></div>
+
+    <div class="pp-warn">
+      <b>주의 · 일반 폐지·종량제 봉투에 넣으면 재활용 안 됨</b>
+      종이팩은 종이류와 재활용 공정이 달라 섞이면 대부분 소각돼요. 종이팩만 따로 모아 전용 수거함이나 별도 수거봉투에 넣어 주세요.
+    </div>
+
+    <div class="pp-check-wrap">
+      <div class="pp-block-title"><b>우유팩·두유팩 배출 4단계 체크리스트</b><span data-role="stepCount">0/4 단계 완료</span></div>
+      <div class="pp-checks">
+        <label class="pp-check"><input type="checkbox" data-step="1"><span class="box" aria-hidden="true">✓</span><span class="txt"><b>1단계 비우기</b>팩에 남은 음료를 비웁니다.<small>내용물이 남지 않게 합니다.</small></span></label>
+        <label class="pp-check"><input type="checkbox" data-step="2"><span class="box" aria-hidden="true">✓</span><span class="txt"><b>2단계 헹구기</b>물로 안쪽을 헹굽니다.<small>음료 찌꺼기를 없앱니다.</small></span></label>
+        <label class="pp-check"><input type="checkbox" data-step="3"><span class="box" aria-hidden="true">✓</span><span class="txt"><b>3단계 펼치기·납작하게</b>말리지 말고 펼치거나 납작하게 누릅니다.<small>빨대·뚜껑·비닐처럼 다른 재질의 부속품은 먼저 떼어냅니다.</small></span></label>
+        <label class="pp-check"><input type="checkbox" data-step="4"><span class="box" aria-hidden="true">✓</span><span class="txt"><b>4단계 따로 배출</b>종이팩 전용 수거함이나 별도 수거봉투에 넣습니다.<small>일반 폐지·종량제 봉투와 섞지 않습니다.</small></span></label>
+      </div>
+      <p class="pp-checknote">일반팩(우유·냉장 주스 등)과 멸균팩(두유·상온 보관 주스 등)은 나누지 말고 <b>함께 배출</b>합니다. 헹군 뒤 별도 건조 없이 바로 펼치거나 납작하게 눌러 배출하면 됩니다.</p>
+    </div>
+
+    <div class="pp-badges-title"><b>꼭 확인하세요</b><span>기준일 2026-12-28 · 기후에너지환경부 2026-12-27 보도자료</span></div>
+    <div class="pp-badges">
+      <div class="pp-badge-item"><i>1</i><div><span class="bt">2027-01-01 시행</span><span class="bd">2027년 1월 1일부터 전국 의무관리대상 공동주택에서 종이팩을 일반 폐지와 따로 배출해야 해요. 「재활용가능자원의 분리수거 등에 관한 지침」은 2026-11-17 기후에너지환경부훈령 제63호로 일부 개정돼 2027-01-01 시행됩니다.</span></div></div>
+      <div class="pp-badge-item"><i>2</i><div><span class="bt">의무관리대상 공동주택만</span><span class="bd">단독·빌라·150세대 미만은 의무 아님 → 관리사무소·행정복지센터 확인. 다만 150세대 미만이라도 입주자등 2/3 이상이 서면 동의한 단지는 의무관리대상이 될 수 있어요.</span></div></div>
+      <div class="pp-badge-item"><i>3</i><div><span class="bt">일반팩·멸균팩 함께</span><span class="bd">우유팩(일반팩)과 두유팩(멸균팩)을 나누지 않고 함께 배출해요. 일반팩용·멸균팩용 수거함을 따로 찾아다닐 필요는 없어요.</span></div></div>
+      <div class="pp-badge-item"><i>4</i><div><span class="bt">말리지 않아도 됨</span><span class="bd">물로 헹군 뒤 별도 건조 없이 펼치거나 납작하게 눌러 배출해요. 바싹 말리거나 며칠씩 건조하지 않아도 됩니다.</span></div></div>
+      <div class="pp-badge-item"><i>5</i><div><span class="bt">과태료 단속보다 계도</span><span class="bd">시행 초기에는 과태료 부과 같은 단속·적발보다 홍보·안내와 계도 중심으로 운영해요. 기준을 적용하지 않는다는 뜻은 아니에요.</span></div></div>
+    </div>
+
+    <div class="pp-info">
+      <b class="t">확인할 것</b>
+      <ul>
+        <li><b>공동주택관리법 제2조 기준</b> — 이 계산기는 입력한 세대 수와 조건으로만 의무관리대상 여부를 판정해요.</li>
+        <li><b>관리사무소·지자체 조례 확인</b> — 실제 대상 여부와 배출 방법은 단지 관리사무소와 관할 지방자치단체 안내·조례로 확인하세요.</li>
+        <li><b>수거 요일·배출 장소는 단지별로 달라요</b> — 수거함 위치·수거 요일·배출 시간은 관리사무소에 문의하세요.</li>
+        <li><b>전용 수거함이 없어도 따로 배출</b> — 배출장소가 좁은 곳은 별도 수거봉투를 활용할 수 있어요.</li>
+      </ul>
+      <p>정부 자료 기준 2026년 11월 의무관리대상 공동주택은 <b>21,820개 단지 · 12,398,711호</b>이고, 2026년 11월 말 조사를 마친 18,417개 단지 가운데 9,389개 단지(약 51%)가 이미 분리배출을 시행하고 있었어요.</p>
+    </div>
+
+    <div class="pp-table-wrap">
+      <p class="pp-table-title"><b>의무관리대상 공동주택 5가지 기준</b><span>공동주택관리법 제2조제1항제2호 · 입력한 단지 표시</span></p>
+      <div class="pp-tbwrap">
+        <table class="pp-tb">
+          <thead>
+            <tr><th>구분</th><th>법정 기준</th><th>입력한 단지</th></tr>
+          </thead>
+          <tbody>
+            <tr data-row="a"><td data-l="구분">① 세대수 (가목)</td><td data-l="법정 기준">300세대 이상의 공동주택</td><td data-l="입력한 단지" data-role="rowA">–</td></tr>
+            <tr data-row="b"><td data-l="구분">② 승강기 (나목)</td><td data-l="법정 기준">150세대 이상이며 승강기가 설치된 공동주택</td><td data-l="입력한 단지" data-role="rowB">–</td></tr>
+            <tr data-row="c"><td data-l="구분">③ 난방 (다목)</td><td data-l="법정 기준">150세대 이상이며 중앙집중식 난방방식(지역난방 포함)인 공동주택</td><td data-l="입력한 단지" data-role="rowC">–</td></tr>
+            <tr data-row="d"><td data-l="구분">④ 주상복합 (라목)</td><td data-l="법정 기준">주택 외 시설과 주택이 같은 건축물에 있고 주택이 150세대 이상인 건축물</td><td data-l="입력한 단지" data-role="rowD">–</td></tr>
+            <tr data-row="e"><td data-l="구분">⑤ 입주자등 동의 (마목)</td><td data-l="법정 기준">가~라목에 해당하지 않는 단지 중 전체 입주자등의 3분의 2 이상이 서면 동의한 공동주택</td><td data-l="입력한 단지" data-role="rowE">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-tb-note">⑤ 마목은 가~라목에 해당하지 않는 단지에만 적용돼요. 하나라도 맞으면 그 목을 사유로 의무관리대상이 됩니다.</p>
+    </div>
+
+    <div class="pp-table-wrap">
+      <p class="pp-table-title"><b>일반팩 vs 멸균팩 — 나누지 않고 함께 배출</b><span>2027년 시행 기준</span></p>
+      <div class="pp-tbwrap">
+        <table class="pp-tb">
+          <thead>
+            <tr><th>구분</th><th>주요 제품 예시</th><th>배출 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-l="구분">일반팩</td><td data-l="주요 제품 예시">우유, 냉장 주스 등(냉장 보관)</td><td data-l="배출 방법">멸균팩과 함께 배출</td></tr>
+            <tr><td data-l="구분">멸균팩</td><td data-l="주요 제품 예시">두유, 상온 보관 주스 등(상온 보관)</td><td data-l="배출 방법">일반팩과 함께 배출</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-tb-note">제품 이름만 보고 단정하지 말고 실제 포장재가 종이팩인지 확인하세요. 빨대·뚜껑·비닐은 떼어내 따로 분리합니다.</p>
+    </div>
+
+    <div class="pp-actions">
+      <button type="button" class="primary" data-act="copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+        결과 복사
+      </button>
+      <button type="button" class="embed" data-act="embed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path></svg>
+        Embed this tool
+      </button>
+    </div>
+    <div class="pp-embed" hidden>
+      <p>이 코드를 붙여 넣으면 계산기가 그 자리에 나타나요. 홈리빙랩 원문으로 연결되는 출처 링크가 함께 들어갑니다.</p>
+      <textarea readonly data-role="embedCode" aria-label="퍼가기 코드"></textarea>
+    </div>
+    <div class="pp-toast" role="status" aria-live="polite" data-role="toast" hidden></div>
+
+    <p class="pp-note">
+      <b>계산 기준</b> · 「공동주택관리법」 제2조제1항제2호(의무관리대상 공동주택) 가목~마목. 2027년 1월 1일부터 전국 의무관리대상 공동주택에서 종이팩을 일반 폐지와 따로 배출해요(「재활용가능자원의 분리수거 등에 관한 지침」, 기후에너지환경부훈령 제63호, 2026-11-17 일부 개정, 2027-01-01 시행).
+      <br><b>공식 출처</b> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795422" target="_blank" rel="noopener">기후에너지환경부 — 2026-12-27 보도자료(2027년부터 종이팩 분리배출 시행)</a> · <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288150" target="_blank" rel="noopener">국가법령정보센터 — 재활용가능자원의 분리수거 등에 관한 지침</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029452091" target="_blank" rel="noopener">국가법령정보센터 — 공동주택관리법 제2조</a>
+      <br><b>출처</b> · 기후에너지환경부 2026-12-27 보도자료·훈령 제63호
+      <br>참고용 판정이에요. 정확한 대상 여부·수거 요일·배출 장소는 관리사무소와 관할 지방자치단체(조례·안내)에서 확인하세요. · <a href="https://homelivinglab26.tistory.com/" id="ppBlogLink" target="_blank" rel="noopener">홈리빙랩</a> · 기준일 2026-12-28
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EMBED_URL = 'https://dongguri1211-svg.github.io/Pickle/paper-pack-separate-disposal-2027/';
+  /* 발행 후 확정 글 URL로 바꾸면 백링크·퍼가기 코드가 함께 갱신돼요 */
+  var BLOG_URL = 'https://homelivinglab26.tistory.com/';
+
+  var MAX_HH = 100000;
+  var state = { households: 300, elevator: false, heat: false, mixed: false, consent: false };
+  var stepsDone = 0;
+
+  function q(sel) { return document.querySelector(sel); }
+  function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function notifyHeight() {
+    if (typeof window.__ppSendHeight === 'function') {
+      try { window.__ppSendHeight(); } catch (e) {}
+    }
+  }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function digits(str) { return String(str == null ? '' : str).replace(/[^0-9]/g, ''); }
+  function clampInt(v, max) {
+    var n = parseInt(v, 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n > max) n = max;
+    return n;
+  }
+
+  function calc() {
+    var h = state.households;
+    var matched = [];   /* { code, label, clause } */
+    if (h >= 300) matched.push({ code: 'a', label: '300세대 이상', clause: '가목' });
+    if (h >= 150 && state.elevator) matched.push({ code: 'b', label: '150세대 이상 + 승강기 설치', clause: '나목' });
+    if (h >= 150 && state.heat) matched.push({ code: 'c', label: '150세대 이상 + 중앙집중식 난방(지역난방 포함)', clause: '다목' });
+    if (state.mixed) matched.push({ code: 'd', label: '주상복합(동일 건축물 주택 150세대 이상)', clause: '라목' });
+    var abcd = matched.length > 0;
+    if (!abcd && state.consent) matched.push({ code: 'e', label: '입주자등 2/3 이상 서면 동의', clause: '마목' });
+    var isMandatory = matched.length > 0;
+    return {
+      households: h, isMandatory: isMandatory, matched: matched, abcd: abcd,
+      consentIgnored: abcd && state.consent
+    };
+  }
+
+  function condText() {
+    return '세대 수 ' + won(state.households) + '세대 · 승강기 ' + (state.elevator ? '있음' : '없음') +
+      ' · 중앙집중식 난방(지역난방 포함) ' + (state.heat ? '해당' : '아님') +
+      ' · 주상복합 ' + (state.mixed ? '해당' : '아님') +
+      ' · 입주자등 2/3 서면동의 ' + (state.consent ? '동의함' : '아님');
+  }
+
+  function render() {
+    var r = calc();
+    var hhField = q('[data-f="households"]');
+    if (document.activeElement !== hhField) hhField.value = won(r.households);
+
+    qa('.pp-presets button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-households'), 10) === r.households));
+    });
+    qa('.pp-tog').forEach(function (row) {
+      var key = row.getAttribute('data-key');
+      var cur = !!state[key];
+      Array.prototype.slice.call(row.querySelectorAll('.pp-seg button')).forEach(function (b) {
+        b.setAttribute('aria-pressed', String((b.getAttribute('data-val') === '1') === cur));
+      });
+    });
+
+    var status = q('[data-role="status"]');
+    status.textContent = r.isMandatory ? '의무관리대상' : '의무관리대상 아님';
+    status.className = 'pp-status' + (r.isMandatory ? '' : ' is-no');
+
+    var reasons = r.matched.map(function (m) { return m.clause + ' ' + m.label; }).join(', ');
+    var clauseShort = r.matched.map(function (m) { return m.clause; }).join('·');
+    var v;
+    if (r.isMandatory) {
+      v = '입력하신 단지(' + won(r.households) + '세대)는 <em>의무관리대상 공동주택</em>이에요. 사유: <b>' + reasons + '</b>. <b>2027년 1월 1일부터 종이팩을 일반 폐지와 따로 배출</b>해야 해요.';
+    } else {
+      v = '입력하신 단지(' + won(r.households) + '세대)는 <b>의무관리대상 공동주택</b>에 해당하지 않아요. <b>2027년 1월 1일 종이팩 분리배출 의무 대상도 아니에요.</b> 단독·빌라·150세대 미만은 의무 아님 → <em>관리사무소·행정복지센터</em>에서 확인하세요.';
+    }
+    q('[data-role="verdictLine"]').innerHTML = v;
+
+    q('[data-role="c1Value"]').textContent = r.isMandatory ? '해당' : '비해당';
+    q('[data-role="c1Sub"]').textContent = r.isMandatory ? ('공동주택관리법 제2조 ' + clauseShort) : '제2조 가~마목 미해당';
+    q('[data-role="c2Value"]').textContent = r.isMandatory ? '의무 대상' : '의무 아님';
+    q('[data-role="c2Sub"]').textContent = r.isMandatory ? '일반 폐지·종량제 봉투와 분리' : '관리사무소·지자체 안내 확인';
+    q('[data-role="c3Value"]').textContent = '4단계';
+    q('[data-role="c3Sub"]').textContent = r.isMandatory ? '비우기→헹구기→펼치기→따로' : '권장 — 따로 배출 습관';
+
+    var br = condText() + ' → ';
+    if (r.isMandatory) {
+      br += '공동주택관리법 제2조제1항제2호 <b>' + reasons + '</b> 해당';
+      if (r.consentIgnored) br += ' (이미 가~라목에 해당해 마목 서면동의는 따로 보지 않아요)';
+    } else {
+      br += '공동주택관리법 제2조제1항제2호 가~마목 어디에도 해당하지 않음';
+    }
+    q('[data-role="breakdown"]').innerHTML = br;
+
+    /* highlight matching rows in the criteria table */
+    var codeMap = { a: 'rowA', b: 'rowB', c: 'rowC', d: 'rowD', e: 'rowE' };
+    var hit = {};
+    r.matched.forEach(function (m) { hit[m.code] = true; });
+    qa('table.pp-tb tbody tr[data-row]').forEach(function (tr) {
+      var c = tr.getAttribute('data-row');
+      tr.classList.toggle('now', !!hit[c]);
+      var cell = tr.querySelector('[data-role="' + codeMap[c] + '"]');
+      if (cell) cell.textContent = hit[c] ? '✓ 해당' : '–';
+    });
+
+    /* dynamic callouts */
+    var rows = [];
+    if (r.isMandatory) {
+      rows.push('<b>공동주택관리법 제2조제1항제2호 ' + reasons + '에 해당해요.</b> 2027년 1월 1일부터 종이팩을 일반 폐지와 따로 배출해야 해요. 관리사무소에서 수거함·봉투 위치를 확인하세요.');
+      rows.push('<b>일반 폐지·종량제 봉투에 넣으면 재활용 안 됨.</b> 종이팩은 종이류와 재활용 공정이 달라 섞이면 대부분 소각돼요. 종이팩 전용 수거함이나 별도 수거봉투에 따로 배출하세요.');
+      rows.push('수거 요일·배출 시간·수거함 위치는 단지마다 달라요. 관리사무소와 관할 행정복지센터 안내를 확인하세요.');
+    } else {
+      rows.push('<b>단독·빌라·150세대 미만은 의무 아님 → 관리사무소·행정복지센터 확인.</b> 이 계산기 입력값 기준으로는 의무관리대상 공동주택의 5가지 기준 어디에도 해당하지 않아요.');
+      if (r.households < 150) {
+        rows.push('150세대 미만이라도 <b>입주자등 2/3 이상이 서면으로 동의</b>하면 의무관리대상(마목)이 될 수 있어요. 해당된다면 위 조건에서 \'동의함\'으로 바꿔 확인하세요.');
+      } else {
+        rows.push('150세대 이상이어도 승강기가 없고 중앙집중식 난방도 아니며, 주상복합·2/3 서면동의에도 해당하지 않으면 의무 대상이 아니에요.');
+      }
+      rows.push('의무 대상이 아니어도 종이팩을 일반 폐지와 따로 배출하는 습관은 권장돼요. 단독주택은 이 제도의 대상이 아니에요.');
+    }
+    var callout = q('[data-role="callout"]');
+    callout.innerHTML = rows.map(function (s) { return '<div class="callout-row">' + s + '</div>'; }).join('');
+    callout.hidden = false;
+
+    buildEmbed();
+    notifyHeight();
+  }
+
+  function updateSteps() {
+    var boxes = qa('.pp-checks input[type="checkbox"]');
+    stepsDone = boxes.filter(function (b) { return b.checked; }).length;
+    boxes.forEach(function (b) {
+      var label = b.closest('.pp-check');
+      if (label) label.classList.toggle('done', b.checked);
+    });
+    var t = q('[data-role="stepCount"]');
+    if (stepsDone === 4) t.textContent = '4/4 단계 완료 · 바로 배출할 수 있어요';
+    else t.textContent = stepsDone + '/4 단계 완료';
+  }
+
+  function buildEmbed() {
+    var code = '<iframe src="' + EMBED_URL + '" width="100%" height="1300" frameborder="0" scrolling="no" style="width:100%;border:0;overflow:hidden" loading="lazy" title="종이팩 분리배출 의무 대상 판정 계산기"></iframe>\n' +
+      '<p style="font-size:12px;color:#6c7c85;margin:6px 0 0">계산기 출처: <a href="' + BLOG_URL + '" target="_blank" rel="noopener">홈리빙랩</a></p>';
+    if (q('[data-role="embedCode"]')) q('[data-role="embedCode"]').value = code;
+  }
+
+  function summaryText() {
+    var r = calc();
+    var lines = [];
+    lines.push('[종이팩 분리배출 의무 대상 판정 · 기준일 2026-12-28]');
+    lines.push('- 단지 세대 수: ' + won(r.households) + '세대');
+    lines.push('- 승강기 설치: ' + (state.elevator ? '있음' : '없음'));
+    lines.push('- 중앙집중식 난방(지역난방 포함): ' + (state.heat ? '해당' : '아님'));
+    lines.push('- 주상복합(동일 건축물 주택 150세대 이상): ' + (state.mixed ? '해당' : '아님'));
+    lines.push('- 입주자등 2/3 이상 서면동의: ' + (state.consent ? '동의함' : '아님·모름'));
+    if (r.isMandatory) {
+      lines.push('- 의무관리대상 공동주택: 해당 (' + r.matched.map(function (m) { return m.clause + ' ' + m.label; }).join(', ') + ')');
+      lines.push('- 2027-01-01 종이팩 분리배출: 의무 대상 — 일반 폐지와 따로 배출');
+    } else {
+      lines.push('- 의무관리대상 공동주택: 비해당 (공동주택관리법 제2조제1항제2호 가~마목 미해당)');
+      lines.push('- 2027-01-01 종이팩 분리배출: 의무 아님 — 관리사무소·행정복지센터 확인');
+    }
+    lines.push('- 배출 4단계: 비우기 → 헹구기 → 펼치기·납작하게 → 전용 수거함·별도 수거봉투 (체크리스트 ' + stepsDone + '/4)');
+    lines.push('- 일반팩(우유팩)과 멸균팩(두유팩)은 나누지 않고 함께 배출, 헹군 뒤 말리지 않아도 됩니다.');
+    lines.push('※ 주의: 일반 폐지·종량제 봉투에 넣으면 재활용 안 됨. 단독·빌라·150세대 미만은 의무 아님 → 관리사무소·행정복지센터 확인. 수거 요일·배출 장소는 단지별로 다릅니다.');
+    lines.push('출처: ' + BLOG_URL + ' · 기후에너지환경부 2026-12-27 보도자료·훈령 제63호');
+    return lines.join('\n');
+  }
+
+  function toast(msg, err) {
+    var t = q('[data-role="toast"]');
+    t.textContent = msg;
+    t.className = 'pp-toast' + (err ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* events: households input */
+  var hhInput = q('[data-f="households"]');
+  hhInput.addEventListener('input', function () {
+    var d = digits(hhInput.value);
+    state.households = clampInt(d, MAX_HH);
+    var pos = hhInput.selectionStart === hhInput.value.length;
+    hhInput.value = d === '' ? '' : won(state.households);
+    if (pos) { try { hhInput.setSelectionRange(hhInput.value.length, hhInput.value.length); } catch (e) {} }
+    render();
+  });
+  hhInput.addEventListener('blur', function () {
+    if (state.households === 0) hhInput.value = '0';
+    render();
+  });
+
+  qa('.pp-presets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.households = parseInt(b.getAttribute('data-households'), 10);
+      render();
+    });
+  });
+
+  qa('.pp-tog').forEach(function (row) {
+    var key = row.getAttribute('data-key');
+    Array.prototype.slice.call(row.querySelectorAll('.pp-seg button')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state[key] = b.getAttribute('data-val') === '1';
+        render();
+      });
+    });
+  });
+
+  qa('.pp-checks input[type="checkbox"]').forEach(function (b) {
+    b.addEventListener('change', function () { updateSteps(); notifyHeight(); });
+  });
+
+  q('[data-act="copy"]').addEventListener('click', function () {
+    copyText(summaryText()).then(function (ok) {
+      if (ok) toast('판정 결과를 복사했어요. 정확한 대상 여부는 관리사무소에서 확인하세요.');
+      else toast('복사가 안 됐어요. 화면의 내용을 직접 선택해 복사해 주세요.', true);
+    });
+  });
+
+  q('[data-act="embed"]').addEventListener('click', function () {
+    var box = q('.pp-embed');
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      buildEmbed();
+      try { q('[data-role="embedCode"]').focus(); q('[data-role="embedCode"]').select(); } catch (e) {}
+    }
+  });
+  var embedCode = q('[data-role="embedCode"]');
+  embedCode.addEventListener('click', function () { try { embedCode.select(); } catch (e) {} });
+
+  updateSteps();
+  render();
+  setTimeout(notifyHeight, 0);
+})();
+</script>
+
+<script>
+(function () {
+  function contentHeight() {
+    var b = document.body, sy = window.scrollY || 0, bcs = getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++) {
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect(), mb = parseFloat(getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight() {
+    var h = contentHeight();
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  function notifyHeight() { sendHeight(); }
+  window.__ppSendHeight = sendHeight;
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'calc-widget-request-height') sendHeight();
+  });
+})();
+</script>
+</body>
+</html>
